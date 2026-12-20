@@ -33,42 +33,41 @@
                                 <div class="d-flex flex-column h-100">
                                     <div class="cl-section-label">Your Apps</div>
                                     <div class="row">
+                                         <?php
+                                            // Friendly one-line descriptions for known systems (matched by name, case-insensitive)
+                                            $clAppDescriptions = array(
+                                                'recipe management'          => 'Manage recipes and ingredients',
+                                                'hr admin'                   => 'Manage your team and HR processes',
+                                                'shifts'                     => 'View and manage work shifts',
+                                                'compliance'                 => 'Ensure compliance and policies',
+                                                'suppliers'                  => 'Manage suppliers and orders',
+                                                'temperature / calibration'  => 'Track temperature and calibration',
+                                                'temperature/calibration'    => 'Track temperature and calibration',
+                                                'cleaning'                   => 'Manage cleaning tasks and checklists',
+                                                'document management system' => 'Access and manage documents',
+                                            );
+                                         ?>
                                          <?php if(!empty($systemAssignedToThisUser)) {  ?>
-                                            <?php foreach($systemAssignedToThisUser as $system)  {  ?>  
+                                            <?php foreach($systemAssignedToThisUser as $system)  {
+                                                $clSysColor = (isset($system['system_color']) && $system['system_color'] != '') ? $system['system_color'] : '#6366f1';
+                                                $clSysName  = isset($system['system_name']) ? $system['system_name'] : '';
+                                                $clKey      = strtolower(trim($clSysName));
+                                                $clSysDesc  = isset($clAppDescriptions[$clKey]) ? $clAppDescriptions[$clKey] : 'Open '.$clSysName;
+                                            ?>
                                             
                                         <div class="col-xl-6 col-md-6">
                                             <?php if(isset($system['custom_redirect_url']) && $system['custom_redirect_url'] !=''){ ?>
-                                            <a href="<?php echo $system['custom_redirect_url']; ?>">
+                                            <a class="cl-app-link" href="<?php echo $system['custom_redirect_url']; ?>">
                                             <?php } else { ?>
-                                            <a href="/<?php echo $system['slug']; ?>/<?php echo $system['system_id']; ?>">
+                                            <a class="cl-app-link" href="/<?php echo $system['slug']; ?>/<?php echo $system['system_id']; ?>">
                                             <?php } ?>
                                             
-                                            <div class="card card-animate overflow-hidden" style="background-color: #1a2f52;">
-                                                <div class="position-absolute start-0" style="z-index: 0;">
-                                                    <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120" fill="">
-                                                        <style>
-                                                            .s0 {
-                                                                opacity: .05;
-                                                                fill: var(--vz-info)c
-                                                            }
-                                                        </style>
-                                                        <path id="Shape 8" class="s0" d="m189.5-25.8c0 0 20.1 46.2-26.7 71.4 0 0-60 15.4-62.3 65.3-2.2 49.8-50.6 59.3-57.8 61.5-7.2 2.3-60.8 0-60.8 0l-11.9-199.4z" />
-                                                    </svg>
+                                            <div class="cl-app-card" style="--cl-accent:<?php echo htmlspecialchars($clSysColor, ENT_QUOTES, 'UTF-8'); ?>;">
+                                                <div class="cl-app-text">
+                                                    <h6 class="cl-app-title"><?php echo htmlspecialchars($clSysName, ENT_QUOTES, 'UTF-8'); ?></h6>
+                                                    <p class="cl-app-desc"><?php echo htmlspecialchars($clSysDesc, ENT_QUOTES, 'UTF-8'); ?></p>
                                                 </div>
-                                                <div class="card-body" style="z-index:1 ;">
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="flex-grow-1 overflow-hidden">
-                                                            <p class="text-uppercase fw-bold text-muted text-truncate mb-3"> <?php echo $system['system_name']; ?></p>
-                                                        </div>
-                                                        
-                                                    </div>
-                                                    <div class="flex-shrink-0">
-                                                    <h4 class="fs-50 fw-semibold ff-secondary mb-0">
-                                                    <i class="<?php echo (isset($system['system_icon']) && $system['system_icon'] !='' ? $system['system_icon'] : 'bx bx-laptop'); ?> fs-50" style="color:<?php echo $system['system_color']; ?>;font-size: 45px;"></i>
-                                                     </h4>
-                                                        </div>
-                                                        
-                                                </div><!-- end card body -->
+                                                <i class="bx bx-chevron-right cl-app-chev"></i>
                                             </div>
                                              </a>
                                         </div>
@@ -504,20 +503,30 @@ input:checked + .slider:before {
 /* Section labels */
 #checklistPage .cl-section-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#9ca3af;margin-bottom:.85rem;}
 
-/* App system tiles */
-#checklistPage .card.card-animate{
-    background:linear-gradient(145deg,#20254f 0%,#2c3270 100%)!important;
-    border-radius:18px!important;border:1px solid rgba(255,255,255,.06);
-    box-shadow:0 4px 14px rgba(16,24,64,.12);
-    transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s;
-    position:relative;overflow:hidden;
+/* App system tiles -> light cards with colored left accent (matches reference) */
+#checklistPage .cl-app-link{display:block;text-decoration:none;height:100%;}
+#checklistPage .cl-app-card{
+    position:relative;display:flex;align-items:center;gap:.6rem;
+    background:#fff;border:1px solid #eef0f4;border-left:4px solid var(--cl-accent,#6366f1);
+    border-radius:12px;padding:1.15rem 1rem;margin-bottom:.9rem;min-height:82px;
+    box-shadow:0 1px 3px rgba(16,24,64,.05);
+    transition:transform .22s cubic-bezier(.4,0,.2,1),box-shadow .22s,border-color .22s;
 }
-#checklistPage .card.card-animate::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6366f1,#06b6a4);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:2;}
-#checklistPage .card.card-animate:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,24,64,.28);}
-#checklistPage .card.card-animate:hover::after{transform:scaleX(1);}
-#checklistPage .card.card-animate .card-body{padding:1.25rem 1.25rem 1.4rem;}
-#checklistPage .card.card-animate .text-muted{color:#c7cbe6!important;font-size:.78rem;letter-spacing:.04em;}
-#checklistPage .card.card-animate .flex-shrink-0 h4{margin-top:.35rem;}
+#checklistPage .cl-app-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 26px rgba(16,24,64,.12);
+}
+#checklistPage .cl-app-text{flex-grow:1;min-width:0;}
+#checklistPage .cl-app-title{
+    margin:0 0 .15rem;font-size:.9rem;font-weight:700;color:#1a2f52;letter-spacing:-.01em;
+    line-height:1.25;overflow-wrap:anywhere;word-break:break-word;
+}
+#checklistPage .cl-app-desc{
+    margin:0;font-size:.76rem;color:#6b7280;line-height:1.3;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+#checklistPage .cl-app-chev{flex-shrink:0;color:#c4c9d4;font-size:1.3rem;transition:color .2s,transform .2s;}
+#checklistPage .cl-app-card:hover .cl-app-chev{color:var(--cl-accent,#6366f1);transform:translateX(2px);}
 
 /* White panels (Today's Checklist / role checklists / My Tasks) */
 #checklistPage .card.card-height-100{

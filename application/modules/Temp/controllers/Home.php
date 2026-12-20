@@ -145,6 +145,25 @@ error_reporting(E_ALL);
     $toDate = date('Y-m-d',strtotime(trim($dateParts[1])));
    
 
+    // Guard against a reversed range (flatpickr normally prevents it, but the route
+    // can also be hit directly with an encoded range in the URL).
+    if($fromDate > $toDate){
+        $swap = $fromDate; $fromDate = $toDate; $toDate = $swap;
+    }
+
+    // Maximum span the history grid will render. One column is drawn per day, so an
+    // unbounded range would build a table hundreds of columns wide. 31 covers a full
+    // calendar month; raise this constant if a longer span is ever needed.
+    $maxHistoryDays = 31;
+    // DateTime::diff on date-only values is exact across daylight-saving changes,
+    // which a (strtotime - strtotime)/86400 calculation is not.
+    $daysInRange = (int) (new DateTime($fromDate))->diff(new DateTime($toDate))->days + 1;
+    if($daysInRange > $maxHistoryDays){
+        $this->session->set_flashdata('historyError','Please select a range of '.$maxHistoryDays.' days or less. You selected '.$daysInRange.' days.');
+        redirect('Temp/home/tempHistory');
+        return;
+    }
+
     $uniqueDates = array();
     $currentDate = $fromDate;
     while ($currentDate <= $toDate) {
@@ -155,7 +174,9 @@ error_reporting(E_ALL);
     $data['dateRange'] = $dateRange;
     $data['site_id'] = $site_id;  
     
-       $data['EquipListForDash'] = $this->temp_model->get_allEquipForDash($site_id); 
+       // TRUE = ignore the CURDATE()-based schedule filter. Weekly/monthly equipment must
+       // appear for the whole range, not only when today matches its schedule day.
+       $data['EquipListForDash'] = $this->temp_model->get_allEquipForDash($site_id,TRUE); 
        $data['weeklyTempData'] = $this->temp_model->fetchTempViewHistoryData($fromDate,$toDate,$site_id);
     //   echo "<pre>"; print_r($data['weeklyTempData']); exit;
     
@@ -168,8 +189,9 @@ error_reporting(E_ALL);
       	$this->load->view('general/footer');
       	
       } else {
-    // Handle invalid input or display an error message
-      echo "Invalid date range format";
+    // Invalid / missing range - send the user back to the picker with a message
+      $this->session->set_flashdata('historyError','Invalid date range format. Please pick a from and to date.');
+      redirect('Temp/home/tempHistory');
      }
 
        

@@ -156,6 +156,8 @@ $route['HR/prep'] = 'Prep/index';
 $route['HR/prep/add'] = 'Prep/add';
 $route['HR/rosterView/(:any)'] = 'Roster/rosterView/$1';
 $route['HR/rosterView/(:any)/(:any)'] = 'Roster/rosterView/$1/$2';
+// day-at-a-glance roster (date + employee filter come in as query params)
+$route['HR/dailyRosterView/(:any)'] = 'Roster/dailyRosterView/$1';
 $route['HR/recreateRoster'] = 'Roster/recreateRoster';
 $route['HR/fetchRosterByWeek'] = 'Roster/fetchRosterByWeek'; 
 // view by team member UI

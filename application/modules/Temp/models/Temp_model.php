@@ -101,10 +101,29 @@ if (!empty($records)) {
 		    
 		}
 		
-		public function get_allEquipForDash($site_id=''){
+		// $ignoreSchedule = TRUE returns every active piece of equipment regardless of its
+		// weekly/monthly schedule. The schedule filter is anchored to CURDATE(), so it is only
+		// meaningful for the "today" dashboard - a history range spans many days and must not
+		// be filtered by whatever happens to be scheduled today.
+		public function get_allEquipForDash($site_id='',$ignoreSchedule=FALSE){
 		    $siteFilter = '';
 		    if($site_id != ''){
 		        $siteFilter = " AND TEMP_prepArea.site_id = ".$site_id;
+		    }
+		    $scheduleFilter = "
+    AND (
+        (TEMP_eqipment.schedule_at = 0)
+        OR (
+            TEMP_eqipment.schedule_at = 1
+            AND DAYOFWEEK(CURDATE()) = DAYOFWEEK(TEMP_eqipment.schedule_date)
+        )
+        OR (
+            TEMP_eqipment.schedule_at = 2
+            AND DAYOFMONTH(CURDATE()) = DAYOFMONTH(TEMP_eqipment.schedule_date)
+        )
+    )";
+		    if($ignoreSchedule){
+		        $scheduleFilter = '';
 		    }
 		    $query = $this->tenantDb->query("SELECT 
     TEMP_eqipment.*, 
@@ -122,21 +141,7 @@ WHERE
     AND TEMP_eqipment.location_id = ".$this->selected_location_id."
     AND TEMP_eqipment.status = 1
     ".$siteFilter."
-    AND (
-        (TEMP_eqipment.schedule_at = 0)
-        OR (
-            TEMP_eqipment.schedule_at = 1 
-            AND (
-                DAYOFWEEK(CURDATE()) = DAYOFWEEK(TEMP_eqipment.schedule_date)
-            )
-        )
-        OR (
-            TEMP_eqipment.schedule_at = 2 
-            AND (
-                DAYOFMONTH(CURDATE()) = DAYOFMONTH(TEMP_eqipment.schedule_date)
-            )
-        )
-    )
+    ".$scheduleFilter."
 ORDER BY TEMP_eqipment.sort_order ASC;");
 		   // Fetch equipment and prep area data
 

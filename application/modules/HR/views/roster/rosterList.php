@@ -98,6 +98,11 @@
                                             <i class="fa-solid fa-eye"></i>
                                             <span>View</span>
                                         </a>
+
+                                        <a href="/HR/dailyRosterView/<?php echo $roster['roster_id']; ?>" class="px-3 py-1.5 rounded-md text-white font-medium text-xs transition bg-indigo-600 hover:bg-indigo-700">
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                            <span>View Daily Roster</span>
+                                        </a>
                                         
                                         <?php if(!isset($roleId) || $roleId != 4) { ?>
                                         <button class="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-md font-medium text-xs transition shadow-sm" onclick="showRosterRecreateModal(<?php echo $roster['roster_id'] ?>)">

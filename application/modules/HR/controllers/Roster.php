@@ -1230,6 +1230,207 @@ class Roster extends MY_Controller {
 
 
 
+
+    /**
+     * Day-at-a-glance roster: one row per employee with their shifts drawn on an
+     * hour grid. Reached from the roster list ("View Daily Roster" button).
+     * Day navigation is bounded by the roster's own week.
+     *
+     * Query params: date=Y-m-d (selected day), emp=<emp_id> (filter), ajax=1
+     * (return just the fragment so the arrows/filter can swap without a reload).
+     */
+    public function dailyRosterView($roster_id = 0)
+    {
+        $roster_id = (int) $roster_id;
+
+        // The roster must exist and belong to the location the user is working in.
+        $rosterRow = $this->common_model->fetchRecordsDynamically(
+            'HR_roster', '', ['roster_id' => $roster_id, 'is_deleted' => 0]
+        );
+        if (empty($rosterRow) || (string) $rosterRow[0]['location_id'] !== (string) $this->location_id) {
+            $this->session->set_flashdata('error_message', 'Roster not found.');
+            redirect('HR/roster');
+            return;
+        }
+        $roster = $rosterRow[0];
+
+        $weekStart = date('Y-m-d', strtotime($roster['start_date']));
+        $weekEnd   = !empty($roster['end_date'])
+            ? date('Y-m-d', strtotime($roster['end_date']))
+            : date('Y-m-d', strtotime($weekStart . ' +6 days'));
+        if ($weekEnd < $weekStart) { $weekEnd = $weekStart; }
+
+        // Every day of the roster week - drives the arrows and the day strip.
+        $weekDates = [];
+        $cursor = $weekStart;
+        while ($cursor <= $weekEnd && count($weekDates) < 31) {
+            $weekDates[] = $cursor;
+            $cursor = date('Y-m-d', strtotime($cursor . ' +1 day'));
+        }
+
+        // Selected day: the requested date, else today when it falls inside the
+        // roster week, else the first day of the roster. Always clamped to the week.
+        $selected = $this->input->get('date');
+        $selected = $selected ? date('Y-m-d', strtotime($selected)) : '';
+        if (!$selected) {
+            $today = date('Y-m-d');
+            $selected = ($today >= $weekStart && $today <= $weekEnd) ? $today : $weekStart;
+        }
+        if ($selected < $weekStart) { $selected = $weekStart; }
+        if ($selected > $weekEnd)   { $selected = $weekEnd; }
+
+        $pos = array_search($selected, $weekDates, true);
+        $prevDate = ($pos !== false && $pos > 0) ? $weekDates[$pos - 1] : '';
+        $nextDate = ($pos !== false && $pos < count($weekDates) - 1) ? $weekDates[$pos + 1] : '';
+
+        // Role 4 (employee) only ever sees their own line, same rule as rosterView().
+        $empFilter = trim((string) $this->input->get('emp'));
+        if ((int) $this->roleId === 4) {
+            $user_id = $this->ion_auth->user()->row()->id;
+            $empData = $this->common_model->fetchRecordsDynamically('HR_employee', ['emp_id'], ['userId' => $user_id]);
+            $empFilter = isset($empData[0]['emp_id']) ? (string) $empData[0]['emp_id'] : '';
+        }
+
+        // Role names, for the "(Role)" under each employee.
+        $posMap = [];
+        foreach ((array) $this->common_model->fetchRecordsDynamically('HR_emp_position', ['position_id', 'position_name'], ['is_deleted' => 0]) as $p) {
+            $posMap[$p['position_id']] = $p['position_name'];
+        }
+        // Prep area names, shown on the shift tooltip.
+        $areaMap = [];
+        foreach ((array) $this->common_model->fetchRecordsDynamically('HR_prepArea', ['id', 'prep_name'], ['is_deleted' => 0]) as $a) {
+            $areaMap[$a['id']] = $a['prep_name'];
+        }
+
+        // Everyone rostered anywhere in this roster - populates the filter dropdown
+        // so it always lines up with the roster being viewed.
+        $rosterEmployees = $this->tenantDb
+            ->distinct()
+            ->select('rd.employee_id, CONCAT_WS(" ", e.first_name, e.last_name) AS emp_name')
+            ->from('HR_roster_details rd')
+            ->join('HR_employee e', 'e.emp_id = rd.employee_id', 'left')
+            ->where('rd.roster_id', $roster_id)
+            ->where('rd.is_deleted', 0)
+            ->order_by('e.first_name', 'ASC')
+            ->get()->result_array();
+
+        // Shifts for the selected day.
+        $this->tenantDb->select('rd.*, CONCAT_WS(" ", e.first_name, e.last_name) AS emp_name, e.primary_position');
+        $this->tenantDb->from('HR_roster_details rd');
+        $this->tenantDb->join('HR_employee e', 'e.emp_id = rd.employee_id', 'left');
+        $this->tenantDb->where('rd.roster_id', $roster_id);
+        $this->tenantDb->where('rd.roster_date', $selected);
+        $this->tenantDb->where('rd.is_deleted', 0);
+        if ($empFilter !== '') {
+            $this->tenantDb->where('rd.employee_id', (int) $empFilter);
+        }
+        $this->tenantDb->order_by('rd.shift_start_time', 'ASC');
+        $shiftRows = $this->tenantDb->get()->result_array();
+
+        // Group into one row per employee and work out the span the grid must cover.
+        $rows    = [];
+        $minuteLo = null;
+        $minuteHi = null;
+
+        foreach ($shiftRows as $r) {
+            $empId = $r['employee_id'];
+
+            $startMin = $this->minutesFromTime($r['shift_start_time']);
+            $endMin   = $this->minutesFromTime($r['shift_end_time']);
+            if ($startMin === null || $endMin === null) { continue; }
+            // Shift running past midnight: the end belongs to the next day.
+            if ($endMin <= $startMin) { $endMin += 1440; }
+
+            $breakStart = $this->minutesFromTime($r['break_start_time']);
+            $breakMins  = (int) ($r['break_duration'] ?? 0);
+            if ($breakStart !== null && $breakStart < $startMin) { $breakStart += 1440; }
+            // Only draw a break we can actually place inside the shift.
+            $hasPlacedBreak = ($breakStart !== null && $breakMins > 0
+                               && $breakStart >= $startMin && ($breakStart + $breakMins) <= $endMin);
+
+            $roleName = '';
+            if (!empty($r['position_id']) && isset($posMap[$r['position_id']])) {
+                $roleName = $posMap[$r['position_id']];
+            } elseif (!empty($r['primary_position']) && isset($posMap[$r['primary_position']])) {
+                $roleName = $posMap[$r['primary_position']];
+            }
+
+            if (!isset($rows[$empId])) {
+                $rows[$empId] = [
+                    'emp_id' => $empId,
+                    'name'   => trim((string) $r['emp_name']) !== '' ? $r['emp_name'] : ('Employee #' . $empId),
+                    'role'   => $roleName,
+                    'shifts' => [],
+                ];
+            }
+            if ($rows[$empId]['role'] === '' && $roleName !== '') {
+                $rows[$empId]['role'] = $roleName;
+            }
+
+            $rows[$empId]['shifts'][] = [
+                'start_min'    => $startMin,
+                'end_min'      => $endMin,
+                'label'        => substr($r['shift_start_time'], 0, 5) . "\xe2\x80\x93" . substr($r['shift_end_time'], 0, 5),
+                'break_start'  => $hasPlacedBreak ? $breakStart : null,
+                'break_mins'   => $breakMins,
+                'break_type'   => $r['break_type'],
+                'area'         => isset($areaMap[$r['prep_area_id']]) ? $areaMap[$r['prep_area_id']] : '',
+                'task'         => $r['task_description'],
+            ];
+
+            $minuteLo = ($minuteLo === null) ? $startMin : min($minuteLo, $startMin);
+            $minuteHi = ($minuteHi === null) ? $endMin   : max($minuteHi, $endMin);
+        }
+        $rows = array_values($rows);
+
+        // Hour grid: whole hours either side of the day's shifts, at least 8 columns
+        // wide so a single short shift does not stretch across the whole screen.
+        if ($minuteLo === null) {
+            $gridStartHour = 6;
+            $gridEndHour   = 18;
+        } else {
+            $gridStartHour = (int) floor($minuteLo / 60);
+            $gridEndHour   = (int) ceil($minuteHi / 60);
+            if ($gridEndHour - $gridStartHour < 8) {
+                $gridEndHour = $gridStartHour + 8;
+            }
+        }
+
+        $data = [
+            'rosterId'        => $roster_id,
+            'rosterName'      => $roster['rosterName'],
+            'weekStart'       => $weekStart,
+            'weekEnd'         => $weekEnd,
+            'weekDates'       => $weekDates,
+            'selectedDate'    => $selected,
+            'prevDate'        => $prevDate,
+            'nextDate'        => $nextDate,
+            'empFilter'       => $empFilter,
+            'rosterEmployees' => $rosterEmployees,
+            'rows'            => $rows,
+            'gridStartHour'   => $gridStartHour,
+            'gridEndHour'     => $gridEndHour,
+            'roleId'          => $this->roleId,
+        ];
+
+        if ($this->input->get('ajax')) {
+            $this->load->view('roster/dailyRoster', $data);
+            return;
+        }
+        $this->load->view('general/header');
+        $this->load->view('roster/dailyRoster', $data);
+        $this->load->view('general/footer');
+    }
+
+    /** "HH:MM:SS" -> minutes since midnight, or null when there is no usable time. */
+    private function minutesFromTime($time)
+    {
+        if (empty($time)) { return null; }
+        $parts = explode(':', $time);
+        if (count($parts) < 2) { return null; }
+        return ((int) $parts[0]) * 60 + ((int) $parts[1]);
+    }
+
    private function getEmployeeName($emp_id) {
   $employee = $this->common_model->fetchRecordsDynamically('HR_employee', ['first_name', 'last_name'], ['emp_id' => $emp_id]);
 

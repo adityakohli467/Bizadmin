@@ -1,7 +1,4 @@
 <style>
-.table td {
-    width: 10%; 
-}
 /* CSS to make the table header fixed */
 .fixed-table-header {
     position: -webkit-sticky;
@@ -11,6 +8,44 @@
     background-color: #fff; /* Background color of the fixed header */
 }
 
+/* ---- Temperature grid: one column per day, so it must scroll sideways ---- */
+/* A month is up to 31 date columns. Columns size to their content and the wrapper
+   scrolls horizontally; the equipment-name column is pinned so you can still tell
+   which row you are reading. */
+.tempViewT {
+    width: auto;
+    min-width: 100%;
+}
+.tempViewT th,
+.tempViewT td {
+    white-space: nowrap;
+}
+.tempViewT thead th:not(:first-child) {
+    text-align: center;
+    font-size: 12px;
+}
+.tempViewT thead th:first-child,
+.tempViewT tbody td:first-child {
+    position: -webkit-sticky;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 190px;
+    background-color: #fff;
+}
+.tempViewT thead th:first-child {
+    z-index: 3;
+    background-color: #f3f6f9;
+}
+/* The prep-area banner spans every column, so it must not be pinned */
+.tempViewT .prepHeadRow {
+    position: static !important;
+}
+.tempViewT td input {
+    width: 72px;
+    min-width: 72px;
+    text-align: center;
+}
 </style>
 
 <!--preloader-->
@@ -57,14 +92,10 @@
                                        <?php if(isset($weeklyTempData) && !empty($weeklyTempData)) {  ?>
                                     <div class="table-responsive table-card">
                                         <?php $dateCount = 0; foreach($uniqueDates as $dateToFind) {  ?>
-                                        <?php 
-                                             $isDateExist = array_filter($weeklyTempData, function ($dayData) use ($dateToFind) {
-                                               return array_filter($dayData, function ($equipData) use ($dateToFind) {
-                                                 return $equipData['date_entered'] == $dateToFind;
-                                                });
-                                               });
-                                              
-                                               
+                                        <?php
+                                             // $weeklyTempData is keyed [date_entered][equip_id] by
+                                             // Temp_model::fetchTempViewHistoryData(), so this is a direct lookup.
+                                             $isDateExist = !empty($weeklyTempData[$dateToFind]);
                                                 ?>
                                         <?php if(!empty($isDateExist)) {   ?>        
                                         <h4 class="card-title mb-0 flex-grow-1 text-faded mt-4 mb-4 px-4 text-center allViewT d-none"><?php echo date('d-m-Y',strtotime($dateToFind)) ?></h4>
@@ -79,21 +110,13 @@
                             <?php $equipIdToFind = $Equip['id']; ?> 
                            <?php 
                            
-                            $filteredData = array();
-                            
-                            foreach($weeklyTempData as $dayData){
-                              foreach($dayData as $equipData){    
-                               if($equipData['date_entered'] == $dateToFind && $equipData['equip_id'] == $equipIdToFind){
-                              $filteredData[] =   $equipData;  
-                               } 
-                                }
-                            }   
-                             
-                             if(!empty($filteredData)){
-                             foreach ($filteredData as $key => $value) {
-                               $attachments =  (isset($value['attachment']) && $value['attachment'] !='' ? unserialize($value['attachment']) : '');
-                       
-                             }
+                            $rowData = isset($weeklyTempData[$dateToFind][$equipIdToFind])
+                                       ? $weeklyTempData[$dateToFind][$equipIdToFind]
+                                       : array();
+
+                             if(!empty($rowData)){
+                               $attachments = (isset($rowData['attachment']) && $rowData['attachment'] != ''
+                                               ? unserialize($rowData['attachment']) : '');
                                      ?>                   
                                                    
                              <div id="attachmentEquipModal_<?php echo $equipIdToFind; ?>" class="modal fade" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
@@ -174,27 +197,11 @@
                                               <?php $equipIdToFind = $Equip['id']; ?>
                                               
                                               <?php 
-                                              $filteredData = array();
-                                              
-                                                  
-                                               
-                                               foreach($weeklyTempData as $dayData){
-                                               foreach($dayData as $equipData){    
-                                                  if($equipData['date_entered'] == $dateToFind && $equipData['equip_id'] == $equipIdToFind){
-                                                  $filteredData[] =   $equipData;  
-                                                  } 
-                                               }
-                                               }
-                                                // echo $dateToFind;
-                                                // echo $equipIdToFind;
-                                                // echo $equipIdToFind;
-                                                //  echo "<pre>";print_r($PrepAreavalue); exit;
-                                                
-                                              
-                                                if(!empty($filteredData)){
-                                                   foreach ($filteredData as $value) {
-                                                    
-                                                      
+                                              $value = isset($weeklyTempData[$dateToFind][$equipIdToFind])
+                                                       ? $weeklyTempData[$dateToFind][$equipIdToFind]
+                                                       : array();
+
+                                                if(!empty($value)){
                                                    $equip_time  = (isset($value['equip_time']) ? $value['equip_time'] :'');
                                                    $entered_time  = (isset($value['entered_time']) ? $value['entered_time'] :'');
                                                    $equipTemp  = (isset($value['equip_temp']) ? $value['equip_temp'] :'');
@@ -202,9 +209,8 @@
                                                    $entered_by  = (isset($value['entered_by']) ? $value['entered_by'] :'');
                                                    $staffComment = (isset($value['staff_comments']) ? $value['staff_comments'] :'');
                                                    $managerComment = (isset($value['manager_comments']) ? $value['manager_comments'] :'');
-                                                    $attachments = (isset($value['attachment']) ? unserialize($value['attachment']) :'');    
-                                                   }
-                                                  
+                                                   $attachments = (isset($value['attachment']) && $value['attachment'] != ''
+                                                                   ? unserialize($value['attachment']) : '');
                                                 }else{
                                                   $equip_time = '';  $entered_time ='';$correctedTemp='';
                                                   $equipTemp = ''; $entered_by = '';
@@ -248,41 +254,27 @@
                                             <thead class="table-light">
                                                 <tr class="text-muted">
                                                 <th scope="col">Equipment</th>    
-                                                 <?php  foreach($uniqueDates as $dateToFind) {  ?>    
-                                                 <th scope="col" ><?php echo date('d-m-Y',strtotime($dateToFind)) ?></th>
-                                                   <?php }   ?> 
+                                                 <?php  foreach($uniqueDates as $dateToFind) {  ?>
+                                                 <th scope="col" ><?php echo date('d M',strtotime($dateToFind)) ?><br><span class="text-muted fw-normal"><?php echo date('D',strtotime($dateToFind)) ?></span></th>
+                                                   <?php }   ?>  
                                                     </tr>
                                                     </thead>
                                           <?php   foreach($EquipListForDash as $EquipList) {    ?>          
                                                 <tbody class="tbodySite" >
-   <th colspan="8" class="text-black w-100 " style="background-color: #07070b2e;"> <b><?php echo $EquipList['prep_name']; ?></b></th> 
-     <?php  foreach($EquipList['equipments'] as $Equip) {  ?> 
+   <!-- colspan covers the equipment column plus one column per day in the range -->
+   <th colspan="<?php echo count($uniqueDates) + 1; ?>" class="prepHeadRow text-black w-100 " style="background-color: #07070b2e;"> <b><?php echo $EquipList['prep_name']; ?></b></th>
+     <?php  foreach($EquipList['equipments'] as $Equip) {  ?>
      <?php $equipIdToFind = $Equip['id']; ?>
       <tr>
             <td><?php echo (isset($Equip['equip_name']) ? $Equip['equip_name'] : ''); ?></td>
-          <?php foreach($uniqueDates as $dateToFind) {  ?> 
-           <?php 
-           $filteredData = array();
-            foreach($weeklyTempData as $dayData){
-             foreach($dayData as $equipData){    
-             if($equipData['date_entered'] == $dateToFind && $equipData['equip_id'] == $equipIdToFind){
-             $filteredData[] =   $equipData;  
-             } 
-            }
-           }
-            //  echo "<pre>"; print_r($weeklyTempData); exit;   
-         if(!empty($filteredData)){
-            
-            foreach ($filteredData as $key => $value) {
-             $equipTemp  = $value['equip_temp'];
-             $recordTempId  = $value['id'];
-             $site_id  = $value['site_id'];
-             $prep_id  = $value['prep_id'];
-             $equip_id  = $value['equip_id'];
-             } 
-            }else{
-            $equipTemp = ''; $site_id='';$prep_id='';$equip_id='';
-            }        
+          <?php foreach($uniqueDates as $dateToFind) {  ?>
+           <?php
+           // Direct [date][equip_id] lookup. The previous nested scan walked every record
+           // in the range once per cell, which does not scale to a month-wide grid.
+           $cellData = isset($weeklyTempData[$dateToFind][$equipIdToFind])
+                       ? $weeklyTempData[$dateToFind][$equipIdToFind]
+                       : array();
+           $equipTemp = (isset($cellData['equip_temp']) ? $cellData['equip_temp'] : '');
              ?>
           <td><input type="text" name="temp_<?php echo $EquipList['site_id'] ?>_<?php echo $EquipList['prep_id'] ?>_<?php echo $equipIdToFind ?>_<?php echo $dateToFind; ?>" value="<?php echo $equipTemp; ?>"></td>
           <?php }   ?> 
