@@ -45,14 +45,33 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 .dr-day .label{padding:8px 14px;border:1px solid #e2e8f0;border-radius:8px;font-weight:600;color:#1a1a1a;background:#fff;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;}
 .dr-day .label i{color:#64748b;}
 /* Employee filter - several people can be picked at once */
-.dr-filterbox{min-width:260px;max-width:460px;}
+.dr-filterbox{min-width:300px;max-width:560px;flex:1 1 300px;}
+.dr-filter-row{display:flex;align-items:flex-start;gap:8px;}
+.dr-filter-row .select2-container{flex:1 1 auto;min-width:0;}
 .dr-filterbox select{width:100%;}
 .dr-filter-native{min-height:38px;width:100%;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1a1a1a;font-size:.88rem;padding:6px 10px;}
 .dr-filter-native:focus{outline:none;border-color:var(--dr-teal);}
-.dr-wrap .select2-container--default .select2-selection--multiple{min-height:38px;border:1px solid #e2e8f0;border-radius:8px;}
-.dr-wrap .select2-container--default.select2-container--focus .select2-selection--multiple{border-color:var(--dr-teal);}
-.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice{background:#e6f5f3;border:1px solid #b8e2dc;color:#155d55;border-radius:6px;font-size:.82rem;}
-.dr-hint{font-size:.76rem;color:#94a3b8;margin-top:4px;}
+.dr-clear{height:38px;flex:0 0 auto;white-space:nowrap;border:1px solid #e2e8f0;background:#fff;color:#475569;border-radius:8px;padding:0 13px;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.dr-clear:hover{border-color:var(--dr-teal);color:var(--dr-teal);}
+.dr-hint{font-size:.76rem;color:#94a3b8;margin-top:5px;}
+.dr-hint b{color:#25A69A;font-weight:700;}
+
+/* select2 multi-select, dressed to match the rest of the toolbar */
+.dr-wrap .select2-container--default .select2-selection--multiple{min-height:38px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:1px 6px;}
+.dr-wrap .select2-container--default.select2-container--focus .select2-selection--multiple,
+.dr-wrap .select2-container--default.select2-container--open .select2-selection--multiple{border-color:var(--dr-teal);box-shadow:0 0 0 3px rgba(37,166,154,.12);}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__rendered{padding:0;}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__placeholder{color:#94a3b8;line-height:34px;font-size:.88rem;}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice{background:#e6f5f3;border:1px solid #b8e2dc;color:#155d55;border-radius:999px;font-size:.8rem;font-weight:600;padding:1px 10px 1px 7px;margin:4px 5px 4px 0;line-height:1.7;}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice__remove{color:#2a8378;margin-right:6px;font-weight:700;}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover{color:#0f5248;}
+.dr-wrap .select2-container--default .select2-search--inline .select2-search__field{margin-top:8px;font-size:.86rem;}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__clear{margin-top:6px;margin-right:6px;color:#94a3b8;font-size:1.1rem;}
+/* The dropdown panel is appended to <body>, so it cannot be scoped to .dr-wrap */
+.dr-dd{border-color:#e2e8f0!important;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(16,40,80,.10);}
+.dr-dd .select2-results__option{font-size:.86rem;padding:8px 12px;}
+.dr-dd .select2-results__option--highlighted[aria-selected]{background:#25A69A!important;}
+.dr-dd .select2-results__option[aria-selected=true]{background:#e6f5f3;color:#155d55;font-weight:600;}
 
 .dr-legend{display:flex;align-items:center;gap:18px;margin-bottom:12px;font-size:.85rem;color:#475569;}
 .dr-legend .k{display:inline-flex;align-items:center;gap:7px;}
@@ -126,8 +145,10 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 
     <?php if ((int) $roleId !== 4) { ?>
     <div class="dr-filterbox">
+        <div class="dr-filter-row">
         <select class="dr-filter-native" id="drEmpFilter" multiple
                 data-placeholder="All employees"
+                data-applied="<?php echo htmlspecialchars($empFilter); ?>"
                 data-date="<?php echo $selectedDate; ?>">
             <?php foreach ($rosterEmployees as $re) {
                 $reName = trim((string) $re['emp_name']);
@@ -139,7 +160,19 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
                 </option>
             <?php } ?>
         </select>
-        <div class="dr-hint">Pick one or more employees. Leave empty for everyone.</div>
+        <?php if (!empty($empFilterIds)) { ?>
+            <button type="button" class="dr-clear" onclick="drClearEmps()" title="Remove the filter and show everyone">
+                <i class="fa-solid fa-xmark"></i> Show all
+            </button>
+        <?php } ?>
+        </div>
+        <div class="dr-hint">
+            <?php if (!empty($empFilterIds)) { ?>
+                Filtered to <b><?php echo count($empFilterIds); ?></b> of <?php echo count($rosterEmployees); ?> rostered employees.
+            <?php } else { ?>
+                Pick one or more employees. Leave empty for everyone.
+            <?php } ?>
+        </div>
     </div>
     <?php } ?>
 </div>
@@ -235,6 +268,15 @@ if (typeof window.drBaseUrl === 'undefined') {
     window.drBaseUrl = '<?php echo site_url('HR/dailyRosterView/' . (int) $rosterId); ?>';
 }
 
+// "5,2" and "2,5" mean the same filter - compare them as sorted sets.
+function drNormCsv(csv){
+    return (csv || '').split(',')
+        .map(function(x){ return x.trim(); })
+        .filter(function(x){ return x !== ''; })
+        .sort(function(a, b){ return a - b; })
+        .join(',');
+}
+
 function drSelectedEmps(){
     var sel = document.getElementById('drEmpFilter');
     if (!sel) { return ''; }
@@ -270,32 +312,52 @@ function drLoadDay(date, emp){
         .catch(function(){ if (l) { l.classList.remove('show'); } });
 }
 
+// Reload only when the picked set differs from what the server actually
+// rendered. data-applied comes from the server on every render, so this can
+// never drift out of step the way a locally remembered "previous value" can.
+function drApplyEmpFilter(){
+    var sel = document.getElementById('drEmpFilter');
+    if (!sel) { return; }
+    if (drNormCsv(drSelectedEmps()) === drNormCsv(sel.getAttribute('data-applied'))) { return; }
+    drLoadDay(sel.getAttribute('data-date'), drSelectedEmps());
+}
+
+// Always-available escape hatch back to every employee.
+function drClearEmps(){
+    var sel = document.getElementById('drEmpFilter');
+    if (!sel) { return; }
+    drLoadDay(sel.getAttribute('data-date'), '');
+}
+
 function drInit(){
     var sel = document.getElementById('drEmpFilter');
     if (!sel) { return; }
-    var date = sel.getAttribute('data-date');
 
     // select2 ships with the app (loaded from the footer) and gives a tag-style
-    // multi select. Reload when the dropdown closes rather than on every tick,
-    // so several people can be picked in one go.
+    // multi select.
     if (window.jQuery && jQuery.fn && jQuery.fn.select2) {
         var $sel = jQuery(sel);
         if ($sel.hasClass('select2-hidden-accessible')) { $sel.select2('destroy'); }
-        $sel.select2({ placeholder: 'All employees', allowClear: true, width: '100%' });
-        // Only reload if the picked set actually changed while the menu was open.
-        var before = '';
-        $sel.on('select2:open', function(){ before = drSelectedEmps(); });
-        $sel.on('select2:close', function(){
-            if (drSelectedEmps() !== before) { drLoadDay(date); }
+        $sel.select2({
+            placeholder: 'All employees',
+            allowClear: true,
+            width: '100%',
+            closeOnSelect: false,
+            dropdownCssClass: 'dr-dd'
         });
-        // Clearing the whole selection fires change without opening the menu.
-        $sel.on('change.drclear', function(){
-            if (drSelectedEmps() === '' && before !== '') { before = ''; drLoadDay(date, ''); }
+        // While the menu is open the user may still be picking, so hold off until
+        // it closes. Any change with the menu shut - removing a chip, hitting the
+        // clear cross - applies straight away.
+        $sel.on('change', function(){
+            var s2 = $sel.data('select2');
+            if (s2 && typeof s2.isOpen === 'function' && s2.isOpen()) { return; }
+            drApplyEmpFilter();
         });
+        $sel.on('select2:close', function(){ setTimeout(drApplyEmpFilter, 0); });
     } else {
         // No select2 - the native multi select still works (ctrl/cmd click).
-        sel.size = Math.min(6, Math.max(3, sel.options.length));
-        sel.onchange = function(){ drLoadDay(date); };
+        sel.size = Math.min(8, Math.max(4, sel.options.length));
+        sel.onchange = drApplyEmpFilter;
     }
 }
 
