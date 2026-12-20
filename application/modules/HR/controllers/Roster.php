@@ -1283,13 +1283,22 @@ class Roster extends MY_Controller {
         $prevDate = ($pos !== false && $pos > 0) ? $weekDates[$pos - 1] : '';
         $nextDate = ($pos !== false && $pos < count($weekDates) - 1) ? $weekDates[$pos + 1] : '';
 
+        // Employee filter: a comma separated list of ids, so several people can be
+        // picked at once. Anything that is not a plain number is dropped.
+        $empIds = [];
+        foreach (explode(',', (string) $this->input->get('emp')) as $v) {
+            $v = trim($v);
+            if ($v !== '' && ctype_digit($v)) { $empIds[] = (int) $v; }
+        }
+        $empIds = array_values(array_unique($empIds));
+
         // Role 4 (employee) only ever sees their own line, same rule as rosterView().
-        $empFilter = trim((string) $this->input->get('emp'));
         if ((int) $this->roleId === 4) {
             $user_id = $this->ion_auth->user()->row()->id;
             $empData = $this->common_model->fetchRecordsDynamically('HR_employee', ['emp_id'], ['userId' => $user_id]);
-            $empFilter = isset($empData[0]['emp_id']) ? (string) $empData[0]['emp_id'] : '';
+            $empIds = isset($empData[0]['emp_id']) ? [(int) $empData[0]['emp_id']] : [];
         }
+        $empFilter = implode(',', $empIds);
 
         // Role names, for the "(Role)" under each employee.
         $posMap = [];
@@ -1321,8 +1330,8 @@ class Roster extends MY_Controller {
         $this->tenantDb->where('rd.roster_id', $roster_id);
         $this->tenantDb->where('rd.roster_date', $selected);
         $this->tenantDb->where('rd.is_deleted', 0);
-        if ($empFilter !== '') {
-            $this->tenantDb->where('rd.employee_id', (int) $empFilter);
+        if (!empty($empIds)) {
+            $this->tenantDb->where_in('rd.employee_id', $empIds);
         }
         $this->tenantDb->order_by('rd.shift_start_time', 'ASC');
         $shiftRows = $this->tenantDb->get()->result_array();
@@ -1406,6 +1415,7 @@ class Roster extends MY_Controller {
             'prevDate'        => $prevDate,
             'nextDate'        => $nextDate,
             'empFilter'       => $empFilter,
+            'empFilterIds'    => $empIds,
             'rosterEmployees' => $rosterEmployees,
             'rows'            => $rows,
             'gridStartHour'   => $gridStartHour,

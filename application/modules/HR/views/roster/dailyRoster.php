@@ -20,11 +20,12 @@ if (!function_exists('dr_hour_label')) {
 
 $gridMinutes = max(60, ($gridEndHour - $gridStartHour) * 60);
 $gridOrigin  = $gridStartHour * 60;
-$hourCount   = $gridEndHour - $gridStartHour;
+$hourCount    = max(1, $gridEndHour - $gridStartHour);
+$empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 ?>
 <div id="dailyRoster" class="dr-wrap">
 <style>
-.dr-wrap{--dr-teal:#25A69A;--dr-navy:#1a2f52;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
+.dr-wrap{--dr-teal:#25A69A;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
 .dr-loader{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;z-index:9999;}
 .dr-loader.show{display:flex;}
 .dr-spin{width:46px;height:46px;border:4px solid #d7eee9;border-top-color:var(--dr-teal);border-radius:50%;animation:drspin .8s linear infinite;}
@@ -43,8 +44,15 @@ $hourCount   = $gridEndHour - $gridStartHour;
 .dr-day .btn-nav:disabled{opacity:.4;cursor:not-allowed;}
 .dr-day .label{padding:8px 14px;border:1px solid #e2e8f0;border-radius:8px;font-weight:600;color:#1a1a1a;background:#fff;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;}
 .dr-day .label i{color:#64748b;}
-.dr-filter{min-width:210px;height:38px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1a1a1a;font-size:.88rem;padding:0 12px;}
-.dr-filter:focus{outline:none;border-color:var(--dr-teal);}
+/* Employee filter - several people can be picked at once */
+.dr-filterbox{min-width:260px;max-width:460px;}
+.dr-filterbox select{width:100%;}
+.dr-filter-native{min-height:38px;width:100%;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1a1a1a;font-size:.88rem;padding:6px 10px;}
+.dr-filter-native:focus{outline:none;border-color:var(--dr-teal);}
+.dr-wrap .select2-container--default .select2-selection--multiple{min-height:38px;border:1px solid #e2e8f0;border-radius:8px;}
+.dr-wrap .select2-container--default.select2-container--focus .select2-selection--multiple{border-color:var(--dr-teal);}
+.dr-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice{background:#e6f5f3;border:1px solid #b8e2dc;color:#155d55;border-radius:6px;font-size:.82rem;}
+.dr-hint{font-size:.76rem;color:#94a3b8;margin-top:4px;}
 
 .dr-legend{display:flex;align-items:center;gap:18px;margin-bottom:12px;font-size:.85rem;color:#475569;}
 .dr-legend .k{display:inline-flex;align-items:center;gap:7px;}
@@ -52,25 +60,28 @@ $hourCount   = $gridEndHour - $gridStartHour;
 .dr-sw.work{background:#bfdbfe;border:1px solid #93c5fd;}
 .dr-sw.brk{background:#fed7aa;border:1px solid #fdba74;}
 
-.dr-card{border:1px solid #eef2f6;border-radius:10px;background:#fff;overflow:hidden;}
-.dr-scroll{overflow-x:auto;}
-.dr-inner{min-width:900px;}
+.dr-card{border:1px solid #eef2f6;border-radius:10px;background:#fff;}
+/* The one scroll container: sideways for the hours, down for the employees.
+   .dr-inner MUST carry an explicit width - without it the extra hour columns
+   overflow the container and are clipped with no scrollbar at all. */
+.dr-scroll{overflow:auto;max-height:calc(100vh - 290px);min-height:300px;border-radius:10px;}
+.dr-inner{width:calc(var(--dr-name-w) + (var(--dr-cols) * var(--dr-colw)));min-width:100%;}
 .dr-row{display:flex;border-bottom:1px solid #f0f3f7;}
 .dr-row:last-child{border-bottom:0;}
-.dr-row.head{background:#f8fafc;}
-.dr-name{flex:0 0 230px;padding:12px 16px;border-right:1px solid #eef2f6;background:#fff;position:sticky;left:0;z-index:2;}
-.dr-row.head .dr-name{background:#f8fafc;font-weight:700;color:#1a2f52;display:flex;align-items:center;}
+.dr-row.head{background:#f8fafc;position:sticky;top:0;z-index:5;}
+.dr-name{flex:0 0 var(--dr-name-w);width:var(--dr-name-w);padding:12px 16px;border-right:1px solid #eef2f6;background:#fff;position:sticky;left:0;z-index:2;}
+.dr-row.head .dr-name{background:#f8fafc;font-weight:700;color:#1a2f52;display:flex;align-items:center;z-index:6;}
 .dr-name .n{font-weight:700;color:#1a2f52;font-size:.92rem;line-height:1.25;}
 .dr-name .r{color:#64748b;font-size:.8rem;margin-top:2px;}
-.dr-track{flex:1;position:relative;min-width:0;}
+.dr-track{flex:1 1 auto;position:relative;min-width:0;}
 
 .dr-hours{display:flex;height:100%;}
-.dr-hours .h{flex:1 0 0;min-width:64px;border-left:1px solid #eef2f6;padding:12px 0;text-align:center;font-size:.78rem;color:#64748b;font-weight:600;}
+.dr-hours .h{flex:1 1 0;min-width:0;border-left:1px solid #eef2f6;padding:12px 0;text-align:center;font-size:.78rem;color:#64748b;font-weight:600;}
 .dr-hours .h:first-child{border-left:0;}
 
 .dr-lane{position:relative;height:72px;}
 .dr-lane .cols{position:absolute;inset:0;display:flex;}
-.dr-lane .cols span{flex:1 0 0;min-width:64px;border-left:1px solid #f2f5f9;}
+.dr-lane .cols span{flex:1 1 0;min-width:0;border-left:1px solid #f2f5f9;}
 .dr-lane .cols span:first-child{border-left:0;}
 
 .dr-bar{position:absolute;top:18px;height:36px;background:#bfdbfe;border:1px solid #93c5fd;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:.8rem;font-weight:600;color:#1e3a5f;white-space:nowrap;overflow:hidden;z-index:1;}
@@ -79,8 +90,8 @@ $hourCount   = $gridEndHour - $gridStartHour;
 
 .dr-empty{padding:40px 16px;text-align:center;color:#94a3b8;font-size:.92rem;}
 
-@media(max-width:991px){.dr-wrap{padding:16px 14px 40px;}.dr-name{flex-basis:170px;}}
-@media(max-width:575px){.dr-toolbar{flex-direction:column;align-items:stretch;}.dr-filter{width:100%;}.dr-day{justify-content:space-between;}}
+@media(max-width:991px){.dr-wrap{padding:16px 14px 40px;--dr-name-w:170px;}.dr-scroll{max-height:calc(100vh - 230px);}}
+@media(max-width:575px){.dr-toolbar{flex-direction:column;align-items:stretch;}.dr-filterbox{max-width:none;min-width:0;}.dr-day{justify-content:space-between;}}
 </style>
 
 <div class="dr-loader" id="drLoader"><div class="dr-spin"></div></div>
@@ -114,18 +125,22 @@ $hourCount   = $gridEndHour - $gridStartHour;
     </div>
 
     <?php if ((int) $roleId !== 4) { ?>
-    <select class="dr-filter" id="drEmpFilter" onchange="drLoadDay('<?php echo $selectedDate; ?>', this.value)">
-        <option value="">All employees</option>
-        <?php foreach ($rosterEmployees as $re) {
-            $reName = trim((string) $re['emp_name']);
-            if ($reName === '') { $reName = 'Employee #' . $re['employee_id']; }
-            ?>
-            <option value="<?php echo (int) $re['employee_id']; ?>"
-                <?php echo ((string) $empFilter === (string) $re['employee_id']) ? 'selected' : ''; ?>>
-                <?php echo htmlspecialchars($reName); ?>
-            </option>
-        <?php } ?>
-    </select>
+    <div class="dr-filterbox">
+        <select class="dr-filter-native" id="drEmpFilter" multiple
+                data-placeholder="All employees"
+                data-date="<?php echo $selectedDate; ?>">
+            <?php foreach ($rosterEmployees as $re) {
+                $reName = trim((string) $re['emp_name']);
+                if ($reName === '') { $reName = 'Employee #' . $re['employee_id']; }
+                ?>
+                <option value="<?php echo (int) $re['employee_id']; ?>"
+                    <?php echo in_array((int) $re['employee_id'], $empFilterIds, true) ? 'selected' : ''; ?>>
+                    <?php echo htmlspecialchars($reName); ?>
+                </option>
+            <?php } ?>
+        </select>
+        <div class="dr-hint">Pick one or more employees. Leave empty for everyone.</div>
+    </div>
     <?php } ?>
 </div>
 
@@ -139,11 +154,11 @@ $hourCount   = $gridEndHour - $gridStartHour;
     <?php if (empty($rows)) { ?>
         <div class="dr-empty">
             <i class="fa-solid fa-calendar-xmark" style="font-size:22px;display:block;margin-bottom:8px;"></i>
-            No shifts rostered for <?php echo date('l, j F Y', strtotime($selectedDate)); ?><?php echo $empFilter !== '' ? ' for this employee' : ''; ?>.
+            No shifts rostered for <?php echo date('l, j F Y', strtotime($selectedDate)); ?><?php echo !empty($empFilterIds) ? ' for the selected employee(s)' : ''; ?>.
         </div>
     <?php } else { ?>
     <div class="dr-scroll">
-        <div class="dr-inner">
+        <div class="dr-inner" style="--dr-cols:<?php echo (int) $hourCount; ?>;">
 
             <div class="dr-row head">
                 <div class="dr-name">Employee (Role)</div>
@@ -213,33 +228,81 @@ $hourCount   = $gridEndHour - $gridStartHour;
 </div>
 
 <script>
-function drLoadDay(date, emp){
-    if(!date){ return; }
-    if(typeof emp === 'undefined'){
-        var sel = document.getElementById('drEmpFilter');
-        emp = sel ? sel.value : '';
+// Defined once on the full page load. The AJAX swap below replaces the markup
+// but not this script (an injected <script> tag does not execute), so anything
+// that must run again after a swap lives in drInit().
+if (typeof window.drBaseUrl === 'undefined') {
+    window.drBaseUrl = '<?php echo site_url('HR/dailyRosterView/' . (int) $rosterId); ?>';
+}
+
+function drSelectedEmps(){
+    var sel = document.getElementById('drEmpFilter');
+    if (!sel) { return ''; }
+    var out = [];
+    for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].selected) { out.push(sel.options[i].value); }
     }
+    return out.join(',');
+}
+
+function drLoadDay(date, emp){
+    if (!date) { return; }
+    if (typeof emp === 'undefined') { emp = drSelectedEmps(); }
+
     var l = document.getElementById('drLoader');
-    if(l){ l.classList.add('show'); }
+    if (l) { l.classList.add('show'); }
 
-    var url = '<?php echo site_url('HR/dailyRosterView/' . (int) $rosterId); ?>'
-            + '?ajax=1&date=' + encodeURIComponent(date)
-            + '&emp=' + encodeURIComponent(emp || '');
+    var qs = '?ajax=1&date=' + encodeURIComponent(date) + '&emp=' + encodeURIComponent(emp || '');
 
-    fetch(url)
+    fetch(window.drBaseUrl + qs)
         .then(function(r){ return r.text(); })
         .then(function(html){
             var wrap = document.getElementById('dailyRoster');
             wrap.outerHTML = html;
+            drInit();
             // Keep the address bar in step so the day can be bookmarked / refreshed.
-            if(window.history && window.history.replaceState){
-                window.history.replaceState({}, '',
-                    '<?php echo site_url('HR/dailyRosterView/' . (int) $rosterId); ?>'
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, '', window.drBaseUrl
                     + '?date=' + encodeURIComponent(date)
                     + (emp ? '&emp=' + encodeURIComponent(emp) : ''));
             }
         })
-        .catch(function(){ if(l){ l.classList.remove('show'); } });
+        .catch(function(){ if (l) { l.classList.remove('show'); } });
+}
+
+function drInit(){
+    var sel = document.getElementById('drEmpFilter');
+    if (!sel) { return; }
+    var date = sel.getAttribute('data-date');
+
+    // select2 ships with the app (loaded from the footer) and gives a tag-style
+    // multi select. Reload when the dropdown closes rather than on every tick,
+    // so several people can be picked in one go.
+    if (window.jQuery && jQuery.fn && jQuery.fn.select2) {
+        var $sel = jQuery(sel);
+        if ($sel.hasClass('select2-hidden-accessible')) { $sel.select2('destroy'); }
+        $sel.select2({ placeholder: 'All employees', allowClear: true, width: '100%' });
+        // Only reload if the picked set actually changed while the menu was open.
+        var before = '';
+        $sel.on('select2:open', function(){ before = drSelectedEmps(); });
+        $sel.on('select2:close', function(){
+            if (drSelectedEmps() !== before) { drLoadDay(date); }
+        });
+        // Clearing the whole selection fires change without opening the menu.
+        $sel.on('change.drclear', function(){
+            if (drSelectedEmps() === '' && before !== '') { before = ''; drLoadDay(date, ''); }
+        });
+    } else {
+        // No select2 - the native multi select still works (ctrl/cmd click).
+        sel.size = Math.min(6, Math.max(3, sel.options.length));
+        sel.onchange = function(){ drLoadDay(date); };
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', drInit);
+} else {
+    drInit();
 }
 </script>
 </div>
