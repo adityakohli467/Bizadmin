@@ -46,6 +46,13 @@
         }
   
     </style>
+ <style>
+        /* One gap below the fixed 70px top bar for every HR page. Theme pages get it
+           through .page-content; custom layouts opt in with .hr-top. */
+        :root{ --hr-top: 94px; }
+        [data-layout=horizontal] .page-content{ margin-top:0 !important; padding-top:var(--hr-top) !important; }
+        .hr-top{ margin-top:0 !important; padding-top:var(--hr-top) !important; }
+    </style>
 </head>
 <body data-base-url="<?php echo base_url(); ?>">
 

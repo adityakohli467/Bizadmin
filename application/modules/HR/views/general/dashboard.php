@@ -55,8 +55,12 @@
     .empv3 .main{flex:1;padding:0 20px 20px 20px;display:flex;flex-direction:column;gap:16px;min-width:0;}
     .empv3 .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
     .empv3 .stat-card{background:#fff;border-radius:0;border:.5px solid #e2e8f0;padding:16px 18px;}
-    .empv3 .stat-num{font-size:28px;font-weight:600;color:#1a2f52;}
-    .empv3 .stat-label{font-size:12px;color:#64748b;margin-top:3px;}
+    /* One pale tint per card; the label sits above the figure */
+    .empv3 .stat-card.tint-leave{background:#FCF1F3;}
+    .empv3 .stat-card.tint-shifts{background:#F4F1FA;}
+    .empv3 .stat-card.tint-hours{background:#EFF5FB;}
+    .empv3 .stat-num{font-size:28px;font-weight:600;color:#1a2f52;line-height:1.1;}
+    .empv3 .stat-label{font-size:12px;font-weight:600;color:#64748b;margin-bottom:6px;}
     .empv3 .stat-present{font-size:18px;font-weight:600;color:#0F6E56;}
     .empv3 .stat-present.absent{color:#b91c1c;}
     .empv3 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
@@ -129,7 +133,7 @@
 <div class="bg-[#F4F6F9] font-inter">
 
 
-<main class="w-full pb-8" style="padding-top:90px;">
+<main class="w-full pb-8 hr-top" style="padding-top:90px;">
     <?php
     $w = $employeeProfileWidgetData ?? [];
     $employee_name     = ucfirst($w['employee_name'] ?? 'User');
@@ -242,9 +246,9 @@
        <div class="main">
 
         <div class="stat-row">
-         <a href="<?= base_url('HR/myLeaves') ?>" class="stat-card" style="text-decoration:none;color:inherit;cursor:pointer;"><div class="stat-num"><?= (int) ($leaveRequestCount ?? 0) ?></div><div class="stat-label">Leave requests <i class="fa-solid fa-arrow-right" style="font-size:10px;margin-left:4px;"></i></div></a>
-         <div class="stat-card"><div class="stat-num"><?= (int) ($upcomingShiftsCount ?? 0) ?></div><div class="stat-label">Upcoming shifts</div></div>
-         <div class="stat-card"><div class="stat-num"><?= htmlspecialchars($hours_this_week) ?></div><div class="stat-label">Hours this week</div></div>
+         <a href="<?= base_url('HR/myLeaves') ?>" class="stat-card tint-leave" style="text-decoration:none;color:inherit;cursor:pointer;"><div class="stat-label">Leave Requests <i class="fa-solid fa-arrow-right" style="font-size:10px;margin-left:4px;"></i></div><div class="stat-num"><?= (int) ($leaveRequestCount ?? 0) ?></div></a>
+         <div class="stat-card tint-shifts"><div class="stat-label">Upcoming Shifts</div><div class="stat-num"><?= (int) ($upcomingShiftsCount ?? 0) ?></div></div>
+         <div class="stat-card tint-hours"><div class="stat-label">Hours This Week</div><div class="stat-num"><?= htmlspecialchars($hours_this_week) ?></div></div>
         </div>
 
          

@@ -32,10 +32,14 @@
     .mgrv3 .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
     .mgrv3 .stat-card{background:#fff;border-radius:0;border:.5px solid #e2e8f0;padding:16px 18px;box-shadow:none;}
     .mgrv3 .stat-card.alert{border:.5px solid #e2e8f0;}
-    .mgrv3 .stat-ic{font-size:20px;height:24px;line-height:24px;margin-bottom:8px;display:block;}
-    .mgrv3 .stat-num{font-size:28px;font-weight:600;color:#1a2f52;}
+    /* One pale tint per card; the label sits above the figure and there is no icon */
+    .mgrv3 .stat-card.tint-birthday{background:#F4F1FA;}
+    .mgrv3 .stat-card.tint-tasks{background:#EFF5FB;}
+    .mgrv3 .stat-card.tint-break{background:#FBF4EE;}
+    .mgrv3 .stat-card.tint-leave{background:#FCF1F3;}
+    .mgrv3 .stat-num{font-size:28px;font-weight:600;color:#1a2f52;line-height:1.1;}
     .mgrv3 .stat-num.red{color:#dc2626;}
-    .mgrv3 .stat-label{font-size:12px;color:#64748b;margin-top:3px;}
+    .mgrv3 .stat-label{font-size:12px;font-weight:600;color:#64748b;margin-bottom:6px;}
     .mgrv3 .two-col{display:grid;grid-template-columns:3fr 2fr;gap:14px;}
     .mgrv3 .card{background:#fff;border-radius:0;border:.5px solid #e2e8f0;padding:18px 20px;box-shadow:none;}
     .mgrv3 .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;}
@@ -53,8 +57,8 @@
     .mgrv3 .feed-t{font-size:12px;font-weight:600;color:#1e293b;}
     .mgrv3 .feed-s{font-size:11px;color:#94a3b8;margin-top:2px;}
     .mgrv3 .feed-empty{font-size:12px;color:#94a3b8;text-align:center;padding:24px 0;}
-    .mgrv3 .add-btn{display:block;width:100%;background:#25A69A;border:none;border-radius:9px;padding:9px;font-size:12px;color:#fff;font-weight:600;margin-top:12px;text-align:center;cursor:pointer;text-decoration:none;}
-    .mgrv3 .add-btn:hover{background:#0F6E56;color:#fff;}
+    .mgrv3 .hdr-btn{display:inline-flex;align-items:center;gap:5px;background:#25A69A;border:none;border-radius:7px;padding:5px 11px;font-size:11px;line-height:1.5;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;}
+    .mgrv3 .hdr-btn:hover{background:#0F6E56;color:#fff;}
     .mgrv3 .ts-tbl{width:100%;border-collapse:collapse;}
     .mgrv3 .ts-tbl th{font-size:11px;color:#94a3b8;font-weight:600;text-align:left;padding:0 12px 10px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
     .mgrv3 .ts-tbl th.c,.mgrv3 .ts-tbl td.c{text-align:center;}
@@ -94,7 +98,7 @@
     $feedCount = count($incident_reports) + count($injury_reports) + count($pending_leaves) + count($birthdays_today);
 ?>
 
-<main class="w-full pb-8" style="padding-top:90px;">
+<main class="w-full pb-8 hr-top" style="padding-top:90px;">
  <div class="mgrv3">
    <div class="layout">
 
@@ -135,25 +139,21 @@
 
      <!-- Quick glance stat cards -->
      <div class="stat-row">
-      <div class="stat-card">
-       <i class="fa-solid fa-cake-candles stat-ic" style="color:#a855f7;"></i>
-       <div class="stat-num"><?= count($birthdays_today) ?></div>
+      <div class="stat-card tint-birthday">
        <div class="stat-label">Today's Birthdays</div>
+       <div class="stat-num"><?= count($birthdays_today) ?></div>
       </div>
-      <div class="stat-card">
-       <i class="fa-solid fa-circle-check stat-ic" style="color:#22c55e;"></i>
-       <div class="stat-num"><?= (int) ($task_summary['completed_today'] ?? 0) ?></div>
+      <div class="stat-card tint-tasks">
        <div class="stat-label">Tasks Completed</div>
+       <div class="stat-num"><?= (int) ($task_summary['completed_today'] ?? 0) ?></div>
       </div>
-      <div class="stat-card">
-       <i class="fa-solid fa-mug-hot stat-ic" style="color:#f97316;"></i>
+      <div class="stat-card tint-break">
+       <div class="stat-label">Employees on Break</div>
        <div class="stat-num"><?= (int) $employee_on_break_count ?></div>
-       <div class="stat-label">Employee on Break</div>
       </div>
-      <div class="stat-card ">
-       <i class="fa-solid fa-calendar-minus stat-ic" style="color:#ef4444;"></i>
-       <div class="stat-num red"><?= count($pending_leaves) ?></div>
+      <div class="stat-card tint-leave">
        <div class="stat-label">Leave Requests</div>
+       <div class="stat-num red"><?= count($pending_leaves) ?></div>
       </div>
      </div>
 
@@ -161,7 +161,10 @@
      <div class="two-col">
 
       <div class="card">
-       <div class="card-hdr"><div class="card-title">What's Happening</div></div>
+       <div class="card-hdr">
+        <div class="card-title">What's Happening</div>
+        <a class="hdr-btn" href="<?= base_url('HR/memo') ?>"><i class="fa-solid fa-plus"></i> Add Memo</a>
+       </div>
        <div class="feed">
         <?php if ($feedCount > 0): ?>
          <?php foreach ($incident_reports as $inc): ?>
@@ -192,7 +195,6 @@
          <div class="feed-empty">Nothing new to report today.</div>
         <?php endif; ?>
        </div>
-       <a class="add-btn" href="<?= base_url('HR/memo') ?>"><i class="fa-solid fa-plus me-1"></i> Add Memo</a>
       </div>
 
       <div class="card">

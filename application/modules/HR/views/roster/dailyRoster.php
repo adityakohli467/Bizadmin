@@ -23,7 +23,7 @@ $gridOrigin  = $gridStartHour * 60;
 $hourCount    = max(1, $gridEndHour - $gridStartHour);
 $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 ?>
-<div id="dailyRoster" class="dr-wrap">
+<div id="dailyRoster" class="dr-wrap hr-top">
 <style>
 .dr-wrap{--dr-teal:#25A69A;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
 .dr-loader{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;z-index:9999;}

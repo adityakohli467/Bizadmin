@@ -26,7 +26,7 @@ if (!empty($upcoming)) {
     $nextShift = date('D, j M', strtotime($u['date'])) . ', ' . mr_fmt_time($u['start']);
 }
 ?>
-<div id="myRoster" class="mr-wrap">
+<div id="myRoster" class="mr-wrap hr-top">
 <style>
 .mr-wrap{--mr-teal:#25A69A;--mr-navy:#1a2f52;padding:90px 24px 48px;max-width:none;width:100%;margin:0;color:#1a1a1a;}
 .mr-loader{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;z-index:9999;}

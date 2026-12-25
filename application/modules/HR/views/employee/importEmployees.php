@@ -230,7 +230,7 @@
         }
     </style>
 </head>
-<body>
+<body class="hr-top">
     <div class="import-container">
         <div class="import-header">
             <h2>Import Employees from CSV</h2>

@@ -29,7 +29,7 @@
 </head>
 <body class="bg-gray-50 font-inter">
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hr-top">
 
         <!-- Page Header -->
         <section class="mb-8">

@@ -184,7 +184,7 @@
     
     </style>
 </head>
-<body class="bg-gray-50 font-sans mb-5 mt-5">
+<body class="bg-gray-50 font-sans mb-5 hr-top">
     <div id="loader-overlay">
     <div class="spinner"></div>
 </div>

@@ -61,17 +61,23 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
         .content{padding:12px 12px 28px;display:flex;flex-direction:column;gap:10px;}
 
         .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-        .stat-card{background:#fff;border-radius:10px;border:.5px solid #e2e8f0;padding:11px 12px;display:flex;align-items:center;gap:10px;}
+        .stat-card{background:#fff;border-radius:10px;border:.5px solid #e2e8f0;padding:11px 12px;}
         .stat-card.alert{border:1px solid #fecaca;}
-        .stat-ic{font-size:18px;width:24px;text-align:center;flex-shrink:0;}
-        .stat-num{font-size:18px;font-weight:600;color:#1a2f52;line-height:1;}
+        /* One pale tint per card; the label sits above the figure and there is no icon */
+        .stat-card.tint-birthday{background:#F4F1FA;}
+        .stat-card.tint-tasks{background:#EFF5FB;}
+        .stat-card.tint-break{background:#FBF4EE;}
+        .stat-card.tint-leave{background:#FCF1F3;}
+        .stat-num{font-size:18px;font-weight:600;color:#1a2f52;line-height:1.1;}
         .stat-num.red{color:#dc2626;}
-        .stat-label{font-size:10px;color:#64748b;margin-top:3px;line-height:1.2;}
+        .stat-label{font-size:10px;font-weight:600;color:#64748b;margin-bottom:5px;line-height:1.2;}
 
         .card{background:#fff;border-radius:12px;border:.5px solid #e2e8f0;padding:14px;}
         .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
         .card-title{font-size:12px;font-weight:600;color:#1e293b;}
         .card-link{font-size:11px;color:#25A69A;font-weight:500;cursor:pointer;text-decoration:none;}
+        .hdr-btn{display:inline-flex;align-items:center;gap:4px;background:#25A69A;border:none;border-radius:6px;padding:4px 9px;font-size:10px;line-height:1.5;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;}
+        .hdr-btn:hover,.hdr-btn:active{background:#0F6E56;color:#fff;}
 
         .qs-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid #f8fafc;}
         .qs-row:last-child{border-bottom:none;}
@@ -135,21 +141,21 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
 
         <!-- Quick glance stats -->
         <div class="stat-grid">
-            <div class="stat-card">
-                <i class="fa-solid fa-cake-candles stat-ic" style="color:#a855f7;"></i>
-                <div><div class="stat-num"><?= count($birthdays_today) ?></div><div class="stat-label">Today's birthdays</div></div>
+            <div class="stat-card tint-birthday">
+                <div class="stat-label">Today's Birthdays</div>
+                <div class="stat-num"><?= count($birthdays_today) ?></div>
             </div>
-            <div class="stat-card">
-                <i class="fa-solid fa-circle-check stat-ic" style="color:#22c55e;"></i>
-                <div><div class="stat-num"><?= (int) ($task_summary['completed_today'] ?? 0) ?></div><div class="stat-label">Tasks completed</div></div>
+            <div class="stat-card tint-tasks">
+                <div class="stat-label">Tasks Completed</div>
+                <div class="stat-num"><?= (int) ($task_summary['completed_today'] ?? 0) ?></div>
             </div>
-            <div class="stat-card">
-                <i class="fa-solid fa-mug-hot stat-ic" style="color:#f97316;"></i>
-                <div><div class="stat-num"><?= (int) $employee_on_break_count ?></div><div class="stat-label">Employee on break</div></div>
+            <div class="stat-card tint-break">
+                <div class="stat-label">Employees on Break</div>
+                <div class="stat-num"><?= (int) $employee_on_break_count ?></div>
             </div>
-            <div class="stat-card ">
-                <i class="fa-solid fa-calendar-minus stat-ic" style="color:#ef4444;"></i>
-                <div><div class="stat-num red"><?= count($pending_leaves) ?></div><div class="stat-label">Leave requests</div></div>
+            <div class="stat-card tint-leave">
+                <div class="stat-label">Leave Requests</div>
+                <div class="stat-num red"><?= count($pending_leaves) ?></div>
             </div>
         </div>
 
@@ -163,7 +169,10 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
 
         <!-- What's happening -->
         <div class="card">
-            <div class="card-hdr"><div class="card-title">What's Happening</div></div>
+            <div class="card-hdr">
+                <div class="card-title">What's Happening</div>
+                <a class="hdr-btn" href="<?= base_url('HR/memo') ?>"><i class="fa-solid fa-plus"></i> Add Memo</a>
+            </div>
             <?php if ($feedCount > 0): ?>
                 <?php foreach ($incident_reports as $inc): ?>
                     <div class="feed-item red"><i class="fa-solid fa-triangle-exclamation"></i><div><div class="feed-t">New incident report</div><div class="feed-s"><?= htmlspecialchars(trim(($inc->first_name ?? '') . ' ' . ($inc->last_name ?? ''))) ?></div></div></div>

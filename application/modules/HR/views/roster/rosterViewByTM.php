@@ -21,9 +21,9 @@
 }
     </style>
 </head>
-<body class="bg-gray-50 font-sans">
+<body class="bg-gray-50 font-sans hr-top">
     <div class="flex h-screen overflow-hidden">
-        <div class="flex-1 flex flex-col overflow-hidden mt-5">
+        <div class="flex-1 flex flex-col overflow-hidden">
             <!-- Header -->
             <header class="bg-white border-b border-gray-200 py-3 px-4 md:px-6">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-3">

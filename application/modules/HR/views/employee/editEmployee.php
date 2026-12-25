@@ -198,6 +198,34 @@
         display:flex; align-items:center; justify-content:flex-end; gap:10px;
         margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--bz-line);
     }
+    /* <button> and <input type="button"> size differently by default, which is
+       what made the Save / Cancel pair look off; pin both to one box. */
+    .emp-form-footer .btn{
+        display:inline-flex; align-items:center; justify-content:center;
+        min-height:42px; line-height:1.5; margin:0;
+    }
+    /* section heading sitting directly in a .row gets no gutter padding, so it
+       hangs 12px left of the fields below it */
+    .main-content .row > .sectionTitle,
+    .main-content .row > h5,
+    .main-content .row > small{
+        padding-left: calc(var(--bs-gutter-x, 1.5rem) * .5);
+        padding-right: calc(var(--bs-gutter-x, 1.5rem) * .5);
+    }
+    /* Policies / induction "View Document" buttons */
+    .main-content .btn-policy-view{
+        background-color: var(--bz-blue) !important;
+        border-color: var(--bz-blue) !important;
+        color: #fff !important;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    .main-content .btn-policy-view:hover,
+    .main-content .btn-policy-view:focus{
+        background-color: var(--bz-blue-2) !important;
+        border-color: var(--bz-blue-2) !important;
+        color: #fff !important;
+    }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 991.98px){
@@ -227,7 +255,7 @@
 </style>
 
 <div class="main-content">
-    <div class="page-content" style="margin-top: 0px;">
+    <div class="page-content">
         <div class="container-fluid">
 
             <div class="row">
@@ -292,7 +320,7 @@
                                             <h4 class="sectionTitle">Personal Details</h4>
 
                                             <!-- First Row: Title, First Name, Last Name, Preferred Name -->
-                                            <div class="col-lg-2 col-md-3">
+                                            <div class="col-lg-3 col-md-6">
                                                 <label for="title" class="form-label">Title:</label>
                                                 <select class="form-select" id="title" name="title">
                                                     <option value="">Select</option>
@@ -305,19 +333,19 @@
                                                 <span class="fieldError" id="title_error"></span>
                                             </div>
 
-                                            <div class="col-lg-3 col-md-3">
+                                            <div class="col-lg-3 col-md-6">
                                                 <label for="first_name" class="control-label">First Name:<span>*</span></label>
                                                 <input type="text" id="first_name" class="form-control" name="first_name" value="<?php echo isset($employee['first_name']) ? htmlspecialchars($employee['first_name']) : ''; ?>" autocomplete="off">
                                                 <span class="fieldError" id="first_name_error"></span>
                                             </div>
 
-                                            <div class="col-lg-3 col-md-3">
+                                            <div class="col-lg-3 col-md-6">
                                                 <label for="last_name" class="control-label">Last Name:<span>*</span></label>
                                                 <input type="text" class="form-control" id="last_name" name="last_name" value="<?php echo isset($employee['last_name']) ? htmlspecialchars($employee['last_name']) : ''; ?>" autocomplete="off">
                                                 <span class="fieldError" id="last_name_error"></span>
                                             </div>
 
-                                            <div class="col-lg-4 col-md-3">
+                                            <div class="col-lg-3 col-md-6">
                                                 <label for="preferred_name" class="control-label">Preferred Name:</label>
                                                 <input type="text" id="preferred_name" class="form-control" name="preferred_name" value="<?php echo isset($employee['preferred_name']) ? htmlspecialchars($employee['preferred_name']) : ''; ?>" autocomplete="off">
                                             </div>
@@ -353,7 +381,7 @@
                                                 <small class="text-muted">Leave blank to keep current password</small>
                                             </div>
 
-                                            <div class="col-lg-9 col-md-6">
+                                            <div class="col-lg-9 col-md-12">
                                                 <label for="heighest_acd_achmts" class="form-label">Highest Academic Qualifications:</label>
                                                 <textarea class="form-control" rows="2" name="heighest_acd_achmts" id="heighest_acd_achmts"><?php echo isset($employee['heighest_acd_achmts']) ? htmlspecialchars($employee['heighest_acd_achmts']) : ''; ?></textarea>
                                             </div>
@@ -361,7 +389,7 @@
                                             <!-- Address Section -->
                                             <h5 class="fw-bold text-black">Residential Address</h5>
 
-                                            <div class="col-lg-12 col-md-12">
+                                            <div class="col-lg-6 col-md-8">
                                                 <label for="address" class="form-label">Address:</label>
                                                 <input type="text" class="form-control" id="address" name="address" value="<?php echo isset($employee['address']) ? htmlspecialchars($employee['address']) : ''; ?>">
                                             </div>
@@ -436,12 +464,36 @@
  
                                             <div class="col-lg-3 col-md-6">
                                                 <label for="hired_on" class="control-label">Hired On:</label>
-                                                <input readonly type="text" id="hired_on" class="form-control" name="created_at" value="<?php echo isset($employee['date_modified']) ? htmlspecialchars(date('d-m-Y', strtotime($employee['date_modified']))) : ''; ?>">
+                                                <?php
+                                                // MySQL returns '0000-00-00' for a date that was never set. It is not
+                                                // empty(), and strtotime() turns it into FALSE, which date() then renders
+                                                // as 01-01-1970. Screen it out so the field just stays blank.
+                                                $hiredOnValue = '';
+                                                if (isset($employee['date_modified'])) {
+                                                    $rawHiredOn = trim((string) $employee['date_modified']);
+                                                    if ($rawHiredOn !== '' && strpos($rawHiredOn, '0000-00-00') !== 0) {
+                                                        $tsHiredOn = strtotime($rawHiredOn);
+                                                        if ($tsHiredOn !== false) { $hiredOnValue = date('d-m-Y', $tsHiredOn); }
+                                                    }
+                                                }
+                                                ?>
+                                                <input readonly type="text" id="hired_on" class="form-control" name="created_at" value="<?php echo htmlspecialchars($hiredOnValue); ?>">
                                             </div>
                                              <?php if($this->roleId != 4) { ?>
                                             <div class="col-lg-3 col-md-6">
                                                 <label for="effective_start_date" class="control-label">Effective Start Date:</label>
-                                                <input  type="text" id="effective_start_date" class="form-control" name="effective_start_date" value="<?php echo isset($employee['effective_start_date']) ? htmlspecialchars(date('d-m-Y', strtotime($employee['effective_start_date']))) : ''; ?>">
+                                                <?php
+                                                // Same '0000-00-00' guard as Hired On above.
+                                                $effStartValue = '';
+                                                if (isset($employee['effective_start_date'])) {
+                                                    $rawEffStart = trim((string) $employee['effective_start_date']);
+                                                    if ($rawEffStart !== '' && strpos($rawEffStart, '0000-00-00') !== 0) {
+                                                        $tsEffStart = strtotime($rawEffStart);
+                                                        if ($tsEffStart !== false) { $effStartValue = date('Y-m-d', $tsEffStart); }
+                                                    }
+                                                }
+                                                ?>
+                                                <input type="date" id="effective_start_date" class="form-control" name="effective_start_date" value="<?php echo htmlspecialchars($effStartValue); ?>">
                                             </div>
                                           <?php }  ?>
                                             <div class="col-lg-3 col-md-6">
@@ -721,7 +773,9 @@
                                             </div>
                                         <?php } ?>
 
-                                        <input type="button" name="contact_submit" id="save_continue_work" class="btn btn-success btn-ph" value="SAVE">
+                                        <div class="emp-form-footer">
+                                            <input type="button" name="contact_submit" id="save_continue_work" class="btn btn-success btn-ph" value="SAVE">
+                                        </div>
                                     </form>
                                 </div>
                                 <div class="tab-pane fade" id="v-pills-onboarding" role="tabpanel" aria-labelledby="v-pills-onboarding-tab">
@@ -941,7 +995,9 @@
                                                     <!--</div>-->
                                                 </div>
 
-                                                <input type="button" rel="bankDetails" name="contact_submit" id="save_continue_emergency" class="btn btn-success btn-ph" value="SAVE">
+                                                <div class="emp-form-footer">
+                                                    <input type="button" rel="bankDetails" name="contact_submit" id="save_continue_emergency" class="btn btn-success btn-ph" value="SAVE">
+                                                </div>
                                             </form>
                                         </div>
 
@@ -1341,7 +1397,9 @@
                                                 </div>
 
                                                 <!--button-->
-                                                <input type="button" value="SAVE" rel="superAnnuation" name="contact_submit" id="save_continue_tax" class="btn btn-success btn-ph">
+                                                <div class="emp-form-footer">
+                                                    <input type="button" value="SAVE" rel="superAnnuation" name="contact_submit" id="save_continue_tax" class="btn btn-success btn-ph">
+                                                </div>
                                             </form>
                                         </div>
 
@@ -1435,7 +1493,9 @@
                                                     </div>
                                                 </div>
 
-                                                <input type="button" rel="privacyPolicy" name="contact_submit" id="save_continue_annuation" class="btn btn-success btn-ph" value="SAVE →">
+                                                <div class="emp-form-footer">
+                                                    <input type="button" rel="privacyPolicy" name="contact_submit" id="save_continue_annuation" class="btn btn-success btn-ph" value="SAVE →">
+                                                </div>
                                             </form>
                                         </div>
 
@@ -1463,7 +1523,7 @@
                                                                 </h5>
 
                                                                 <div class="mb-3">
-                                                                    <a class="btn btn-success btn-sm"
+                                                                    <a class="btn btn-policy-view btn-sm"
                                                                        href="<?php echo base_url() . 'uploaded_files/' . $this->session->userdata('tenantIdentifier') . '/HR/JobDescr/job_10114.pdf'; ?>"
                                                                        target="_blank">
                                                                         <i class="fas fa-eye me-1"></i> View Document
@@ -1493,7 +1553,7 @@
                                                                 </h5>
 
                                                                 <div class="mb-3">
-                                                                    <a class="btn btn-success btn-sm"
+                                                                    <a class="btn btn-policy-view btn-sm"
                                                                        href="<?php echo base_url() . 'uploaded_files/' . $this->session->userdata('tenantIdentifier') . '/HR/JobDescr/job_10114.pdf'; ?>"
                                                                        target="_blank">
                                                                         <i class="fas fa-eye me-1"></i> View Document
@@ -1531,7 +1591,7 @@
                                                                             </h5>
 
                                                                             <div class="mb-3">
-                                                                                <a class="btn btn-success btn-sm"
+                                                                                <a class="btn btn-policy-view btn-sm"
                                                                                    href="<?php echo base_url() . 'uploaded_files/' . $this->session->userdata('tenantIdentifier') . '/HR/JobDescr/' . htmlspecialchars($fileName); ?>"
                                                                                    target="_blank">
                                                                                     <i class="fas fa-eye me-1"></i> View Document

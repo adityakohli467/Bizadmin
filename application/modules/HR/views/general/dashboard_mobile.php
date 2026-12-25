@@ -134,8 +134,12 @@ $empId = $empId ?? '';
 
         .stat-row{display:flex;gap:7px;}
         .stat-card{flex:1;background:#fff;border-radius:10px;border:.5px solid #e2e8f0;padding:10px 7px;text-align:center;}
-        .stat-num{font-size:20px;font-weight:500;color:#1a2f52;}
-        .stat-label{font-size:10px;color:#64748b;margin-top:2px;line-height:1.3;}
+        /* One pale tint per card; the label sits above the figure */
+        .stat-card.tint-leave{background:#FCF1F3;}
+        .stat-card.tint-shifts{background:#F4F1FA;}
+        .stat-card.tint-hours{background:#EFF5FB;}
+        .stat-num{font-size:20px;font-weight:500;color:#1a2f52;line-height:1.2;}
+        .stat-label{font-size:10px;font-weight:600;color:#64748b;margin-bottom:4px;line-height:1.3;}
         .stat-present{font-size:13px;font-weight:500;color:#0F6E56;}
         .stat-present.off{color:#94a3b8;}
 
@@ -248,11 +252,11 @@ $empId = $empId ?? '';
     <div class="content">
 
         <div class="stat-row">
-            <a href="<?= base_url('HR/myLeaves') ?>" class="stat-card" style="text-decoration:none;color:inherit;"><div class="stat-num"><?= $leaveReqCount ?></div><div class="stat-label">Leave requests</div></a>
-            <div class="stat-card"><div class="stat-num"><?= $upcomingShifts ?></div><div class="stat-label">Upcoming shifts</div></div>
-            <div class="stat-card">
+            <a href="<?= base_url('HR/myLeaves') ?>" class="stat-card tint-leave" style="text-decoration:none;color:inherit;"><div class="stat-label">Leave Requests</div><div class="stat-num"><?= $leaveReqCount ?></div></a>
+            <div class="stat-card tint-shifts"><div class="stat-label">Upcoming Shifts</div><div class="stat-num"><?= $upcomingShifts ?></div></div>
+            <div class="stat-card tint-hours">
+                <div class="stat-label">Attendance Today</div>
                 <div class="stat-present <?= $shift_started ? '' : 'off' ?>"><?= $shift_started ? 'Active' : 'Off' ?></div>
-                <div class="stat-label">Attendance today</div>
             </div>
         </div>
 

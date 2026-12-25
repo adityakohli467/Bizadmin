@@ -30,7 +30,7 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
     #modalContent p, #modalContent h3 { color:#111827 !important; }
 </style>
 
-<main class="leave-dash w-full pb-8" style="padding-top:90px; padding-bottom:60px;">
+<main class="leave-dash w-full pb-8 hr-top" style="padding-top:90px; padding-bottom:60px;">
   <div class="px-8">
 
     <!-- Page header -->

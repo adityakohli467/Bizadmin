@@ -6,6 +6,34 @@
         display: block;
         font-size: 13px;
     }
+    /* "Onboarding email sent" chip. Doubling the class beats Bootstrap's own
+       .badge colour rule without needing !important. */
+    .badge.badge-onboard-sent {
+        background-color: #F4F1FA;
+        color: #5b4b8a;
+        border: 1px solid #e4ddf2;
+        font-weight: 600;
+    }
+    /* Email column reads as plain black text, not a themed link */
+    a.email,
+    a.email:hover,
+    a.email:focus {
+        color: #000;
+    }
+    a.email:hover {
+        text-decoration: underline;
+    }
+    /* Name is plain black until hovered, then takes the theme's own link
+       colour (the same variable the theme applies to every other anchor). */
+    a.first_name {
+        color: #000;
+        text-decoration: none;
+    }
+    a.first_name:hover,
+    a.first_name:focus {
+        color: rgba(var(--vz-link-color-rgb), 1);
+        text-decoration: underline;
+    }
 </style>
 
 <div class="main-content">
@@ -102,9 +130,17 @@
                     <!-- removing this line wont send onboarding mail so do not remove this or modify send onboaridng mail code in JS at bottom of this page -->
                     <td><a class="email" href="/HR/Employee/edit/<?php echo $empList['emp_id']; ?>"><?php echo $empList['email']; ?></a></td>
                     <td><?php
-                      $rawDate = !empty($empList['effective_start_date']) ? $empList['effective_start_date'] : (!empty($empList['created_at']) ? $empList['created_at'] : '');
-                      $ts = $rawDate ? strtotime($rawDate) : false;
-                      echo ($ts && $ts > 0) ? date('d-m-Y', $ts) : '-';
+                      // MySQL hands back '0000-00-00' for a date that was never set.
+                      // It is not empty(), so it has to be screened out explicitly
+                      // before falling back to the created date.
+                      $hireDate = '';
+                      foreach (array('effective_start_date', 'created_at') as $dateField) {
+                        $candidate = isset($empList[$dateField]) ? trim((string) $empList[$dateField]) : '';
+                        if ($candidate === '' || strpos($candidate, '0000-00-00') === 0) { continue; }
+                        $ts = strtotime($candidate);
+                        if ($ts !== false) { $hireDate = date('d-m-Y', $ts); break; }
+                      }
+                      echo $hireDate !== '' ? $hireDate : '-';
                     ?></td>
                     <td><?php echo $empList['phone']; ?></td>
                     <td>
@@ -119,9 +155,9 @@
                           $status_text = '';
                           break;
                         case 1:
-                          $status_class = 'badge bg-warning';
+                          $status_class = 'badge badge-onboard-sent';
                           $status_text = 'Onboarding email sent';
-                          break;  
+                          break;    
                         case 2:
                           $status_class = 'badge bg-secondary';
                           $status_text = 'Viewed Email';
@@ -443,7 +479,7 @@
                                         <select class="form-control" name="employee_type" id="employee_type">
                                            <option value="1">Full Time</option>
 <option value="2">Part Time</option>
-<option value="3">Casual</option>
+<option value="3" selected>Casual</option>
 <option value="4">Full Time Fixed Term</option>
 <option value="5">Part Time Fixed Term</option>
                                         </select>
@@ -684,7 +720,7 @@ function addRecordToEmployeeTable(type) {
 
             // Onboarding status badge: only "onboard" sends the email
             let onboardingStatus = (type === 'onboard')
-                ? '<span class="badge bg-warning">Onboarding email sent</span>'
+                ? '<span class="badge badge-onboard-sent">Onboarding email sent</span>'
                 : '<span></span>';
 
             // Build the new row HTML

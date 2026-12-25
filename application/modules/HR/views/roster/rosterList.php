@@ -9,7 +9,7 @@
 </head>
 <body class="bg-gray-100">
 
-<main id="main-content" class="px-6 py-10">
+<main id="main-content" class="px-6 py-10 hr-top">
     <div id="roster-container" class="max-w-7xl mx-auto bg-white rounded-lg shadow-md p-6">
         
         <?php if ($this->session->flashdata('success_message')): ?>

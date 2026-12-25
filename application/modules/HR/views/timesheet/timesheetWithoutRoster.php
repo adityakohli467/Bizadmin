@@ -26,7 +26,7 @@ tfoot {
 
 
 
-<main id="main-content" class="px-6 py-6 mt-5">
+<main id="main-content" class="px-6 py-6 hr-top">
     <?php $monday = new DateTime('monday this week'); ?>
   <?php $date_text = $monday->format('d M') . ' - ' . $monday->modify('+6 days')->format('d M'); ?>  
    <!-- PAGE HEADING -->
