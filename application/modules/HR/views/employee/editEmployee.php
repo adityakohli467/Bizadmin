@@ -204,6 +204,13 @@
         display:inline-flex; align-items:center; justify-content:center;
         min-height:42px; line-height:1.5; margin:0;
     }
+    /* custom.min.css styles .btn.btn-success.btn-ph as a floated, full-width block
+       with a 28px top margin and square corners; undo that inside the footer. */
+    .main-content .emp-form-footer .btn.btn-success.btn-ph{
+        display:inline-flex !important; float:none; margin:0;
+        width:auto; max-width:none; min-width:140px;
+        border-radius:10px; font-weight:600;
+    }
     /* section heading sitting directly in a .row gets no gutter padding, so it
        hangs 12px left of the fields below it */
     .main-content .row > .sectionTitle,
@@ -251,6 +258,7 @@
         }
         .emp-form-footer{ flex-direction: column-reverse; }
         .emp-form-footer .btn{ width:100%; }
+        .main-content .emp-form-footer .btn.btn-success.btn-ph{ width:100%; }
     }
 </style>
 
