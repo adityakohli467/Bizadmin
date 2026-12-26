@@ -10,7 +10,7 @@
     .mgrv3 .sidebar{width:260px;flex-shrink:0;background:#fff;border-right:.5px solid #e2e8f0;padding:20px 20px 20px 20px;display:flex;flex-direction:column;gap:18px;margin-left:20px;box-shadow:none;}
     .mgrv3 .profile-block{text-align:center;padding-bottom:16px;border-bottom:.5px solid #f1f5f9;}
     .mgrv3 .av-wrap{position:relative;width:64px;height:64px;margin:0 auto 10px;}
-    .mgrv3 .av-circle{width:64px;height:64px;border-radius:50%;border:2.5px solid #25A69A;background:#0F6E56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600;}
+    .mgrv3 .av-circle{width:64px;height:64px;border-radius:50%;border:2.5px solid #B9A3EA;background:#E4DAF8;display:flex;align-items:center;justify-content:center;color:#4B2E83;font-size:18px;font-weight:600;}
     .mgrv3 .online-dot{width:12px;height:12px;background:#22c55e;border-radius:50%;border:2.5px solid #fff;position:absolute;bottom:2px;right:2px;}
     .mgrv3 .p-name{font-size:15px;font-weight:600;color:#1e293b;}
     .mgrv3 .p-sub{font-size:12px;color:#94a3b8;margin-top:3px;}
