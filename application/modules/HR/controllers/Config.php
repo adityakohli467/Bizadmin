@@ -185,43 +185,44 @@ if(isset($superConfig[0]['data']) && $superConfig[0]['data'] !='') {
     }
     
     function addPositionSetting(){
-     $data = []; 
-    // fetch all existing position , to compare & match if some position has been deleted in recent ajax post , if yes, than mark that id as deleted in Database
-     $conditions = array('status' => '1', 'is_deleted' => '0','location_id' => $this->location_id);
-     $fieldsToFetch = array('position_id');
-     $positionConfigData = $this->common_model->fetchRecordsDynamically('HR_emp_position',$fieldsToFetch,$conditions);
-     if(isset($positionConfigData) && isset($_POST['position_id'])){
-         $existingPids = array_column($positionConfigData,'position_id');
-         $postedPids  = $_POST['position_id'];
-         $positiontoDelete = array_diff($existingPids, $postedPids);
-         if(isset($positiontoDelete) && !empty($positiontoDelete)){
-       $this->common_model->commonBulkRecordDelete('HR_emp_position',$positiontoDelete,'position_id');       
-         }
-        
-     }
-   
-   foreach ($_POST['position_name'] as $key => $position_name) {
+        $names = (array) $this->input->post('position_name');
+        $types = (array) $this->input->post('position_type');
+        $ids   = (array) $this->input->post('position_id');   // one per row, '' for a new row
 
-    $data = [
-        'position_name' => $position_name,
-        'position_type' => $_POST['position_type'][$key]
-    ];
+        $conditions = array('status' => '1', 'is_deleted' => '0', 'location_id' => $this->location_id);
+        $existing = $this->common_model->fetchRecordsDynamically('HR_emp_position', array('position_id'), $conditions);
 
-    if (isset($_POST['position_id'][$key])) { 
-        $position_id = $_POST['position_id'][$key];
-        $this->common_model->commonRecordUpdate('HR_emp_position', 'position_id', $position_id, $data);
+        // Positions no longer on the form are soft deleted: a database trigger
+        // blocks hard deletes on HR_emp_position.
+        $toDelete = array_diff(array_column($existing, 'position_id'), $ids);
+        if (!empty($toDelete)) {
+            $this->tenantDb->where_in('position_id', array_values($toDelete))
+                           ->update('HR_emp_position', array('is_deleted' => 1));
+        }
 
-    } else {
-        $data['location_id'] = $this->location_id; 
-        $data['date_added'] = date('Y-m-d');
-        $data['status'] = 1;
-        $this->common_model->commonRecordCreate('HR_emp_position', $data);
-    }
-}
+        $savedIds = array();
+        foreach ($names as $key => $name) {
+            $id   = isset($ids[$key]) ? (int) $ids[$key] : 0;
+            $data = array(
+                'position_name' => trim($name),
+                'position_type' => isset($types[$key]) ? $types[$key] : 'boh'
+            );
 
-       
-     
-        
+            if ($data['position_name'] !== '') {
+                if ($id) {
+                    $this->common_model->commonRecordUpdate('HR_emp_position', 'position_id', $id, $data);
+                } else {
+                    $data['location_id'] = $this->location_id;
+                    $data['date_added']  = date('Y-m-d');
+                    $data['status']      = 1;
+                    $id = $this->common_model->commonRecordCreate('HR_emp_position', $data);
+                }
+            }
+            $savedIds[] = $id ? $id : '';
+        }
+
+        // ids go back in row order so a second Save updates instead of duplicating
+        echo json_encode(array('status' => 'success', 'ids' => $savedIds));
     }
     
      function addPayrollType(){

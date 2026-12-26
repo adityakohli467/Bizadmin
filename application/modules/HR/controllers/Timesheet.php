@@ -2352,9 +2352,9 @@ error_reporting(E_ALL);
         $conditions = ['location_id' => $this->location_id];
         $data['empLists']  = $this->employee_model->employeeList('', '', true);
     
-        $data['positionLists'] = $this->common_model->fetchRecordsDynamically('HR_emp_position', '', $conditions);
+        $data['positionLists'] = $this->common_model->fetchRecordsDynamically('HR_emp_position', '', $conditions + ['is_deleted' => 0]);
         $data['prepAreaLists'] = $this->common_model->fetchRecordsDynamically('HR_prepArea', '', $conditions);
-        $data['positions'] = $this->common_model->fetchRecordsDynamically('HR_emp_position', '', $conditions);
+        $data['positions'] = $this->common_model->fetchRecordsDynamically('HR_emp_position', '', $conditions + ['is_deleted' => 0]);
         $data['dateRange'] = $dateRange;
         $data['timesheetId'] = $timesheetId;
         

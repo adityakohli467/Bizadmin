@@ -21,6 +21,19 @@ class Memo extends MY_Controller {
       $positionFields = ['position_id','position_name'];
       $data['positionLists'] = $this->common_model->fetchRecordsDynamically('HR_emp_position',$positionFields,$conditions);
       $data['empLists'] = $this->common_model->fetchRecordsDynamically('HR_employee',$empFields,$conditions);
+      // Newest first, with the recipients of individually addressed memos.
+      $memos = $this->common_model->fetchRecordsDynamically('HR_memo','',$conditions);
+      $data['memoLists'] = !empty($memos) ? $memos : [];
+      usort($data['memoLists'], function ($a, $b) { return $b['memo_id'] <=> $a['memo_id']; });
+
+      $data['memoRecipients'] = [];
+      if (!empty($data['memoLists'])) {
+          $rows = $this->tenantDb->where_in('memo_id', array_column($data['memoLists'], 'memo_id'))
+                                 ->get('HR_memo_to_employee')->result_array();
+          foreach ($rows as $row) {
+              $data['memoRecipients'][$row['memo_id']][] = $row['emp_id'];
+          }
+      }
       $this->load->view('general/header');
 	  $this->load->view('memo/memoList',$data);
 	  $this->load->view('general/footer');

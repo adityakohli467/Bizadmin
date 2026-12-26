@@ -233,6 +233,7 @@
                  <tr>
                     <td class="gap-2 d-flex">
 
+    <input type="hidden" name="position_id[]" value="">
     <input type="text" name="position_name[]" class="form-control" />
     <select name="position_type[]" class="form-select ms-2" required>
         <option value="boh">BOH</option>
@@ -241,6 +242,7 @@
 </td>
 
                     <td><button class="btn btn-success add-Positionrow" type="button">+</button></td>
+                    <td><button type="button" class="btn btn-danger remove-Positionrow">-</button></td>
                 </tr>  
                <?php  } ?>
                
@@ -683,13 +685,19 @@
 
      // Remove row on minus button click
      $('form').on('click', '.remove-row, .remove-Positionrow,.remove-Payrolltyperow', function () {
-     $(this).closest('tr').remove();
+     const row = $(this).closest('tr');
+     // keep one position row on screen, otherwise there is no "+" left to add with
+     if ($(this).hasClass('remove-Positionrow') && row.siblings('tr').length === 0) {
+         row.find('input').val('');
+         return;
+     }
+     row.remove();
      });
             
         // for adding new positions
      $('form').on('click', '.add-Positionrow', function () {
              let newRow = '<tr>';
-          newRow += `<td class="gap-2 d-flex"><input type="text" name="position_name[]" class="form-control" placeholder="Enter position name" />;
+          newRow += `<td class="gap-2 d-flex"><input type="hidden" name="position_id[]" value=""><input type="text" name="position_name[]" class="form-control" placeholder="Enter position name" />;
             <select name="position_type[]" class="form-select ms-2" required>
              <option value="boh">BOH</option>
             <option value="foh">FOH</option>
@@ -838,8 +846,17 @@
            "url" : "/HR/Config/positionSetting",
            "method" :"post",
            "data" :formData,
+           "dataType" :"json",
            "success" :function(response){
-             $(".savePositionSettingsBtn").html('Save');;
+             $('#positionSettingsForm input[name="position_id[]"]').each(function(i){
+                 $(this).val(response.ids[i]);
+             });
+             $(".savePositionSettingsBtn").html('Saved');
+             setTimeout(function(){ $(".savePositionSettingsBtn").html('Save'); }, 1500);
+           },
+           "error" :function(){
+             $(".savePositionSettingsBtn").html('Save');
+             alert('Positions could not be saved. Please try again.');
            }
        });  
   }

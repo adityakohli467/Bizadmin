@@ -33,7 +33,7 @@ class Injury extends MY_Controller {
        $data_user['location_id'] = $this->location_id; 
 
        $this->common_model->commonRecordCreate('HR_Injury_Report',$data_user); 
-       redirect('HR/compliance/InjuryR');
+       redirect('HR/compliance/injuryR');
         }else if($id !=''){
             // Edit Data
         $conditions = array('Injury_Report_id'=>$id);
