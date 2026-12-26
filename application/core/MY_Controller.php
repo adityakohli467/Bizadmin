@@ -213,7 +213,7 @@ class MY_Controller extends MX_Controller
         $this->phpmailer->SMTPAuth = true;
         $this->phpmailer->Username = $emailSettings->smtp_username;
         $this->phpmailer->Password = $emailSettings->smtp_pass;
-        $this->phpmailer->SMTPSecure = 'tls';
+        $this->phpmailer->SMTPSecure = 'ssl';
         $this->phpmailer->CharSet = 'UTF-8'; 
 	}
     public function setSmtpSettings(){
@@ -226,7 +226,7 @@ class MY_Controller extends MX_Controller
         $this->phpmailer->SMTPAuth = true;
         $this->phpmailer->Username = $this->session->userdata('smtp_username');
         $this->phpmailer->Password = $this->session->userdata('smtp_pass');
-        $this->phpmailer->SMTPSecure = 'tls';
+        $this->phpmailer->SMTPSecure = 'ssl';
         $this->phpmailer->CharSet = 'UTF-8';  
     }
     // $to = ['recipient1@example.com', 'recipient2@example.com'];

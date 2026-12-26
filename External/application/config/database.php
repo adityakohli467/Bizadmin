@@ -317,3 +317,46 @@ $db['beirut'] = array(
 	'save_queries' => TRUE
 );
 
+$db['pulse'] = array(
+	'dsn'	=> '',
+	'hostname' => 'localhost',
+	'username' => 'bizadminau_pulsegreen',
+	'password' => ';p)LnF%S-yK-rh-i',
+	'database' => 'bizadminau_pulsegreen',
+	'dbdriver' => 'mysqli',
+	'dbprefix' => '',
+	'pconnect' => FALSE,
+	'db_debug' => (ENVIRONMENT !== 'production'),
+	'cache_on' => FALSE,
+	'cachedir' => '',
+	'char_set' => 'utf8',
+	'dbcollat' => 'utf8_general_ci',
+	'swap_pre' => '',
+	'encrypt' => FALSE,
+	'compress' => FALSE,
+	'stricton' => FALSE,
+	'failover' => array(),
+	'save_queries' => TRUE
+);
+$db['jorge'] = array(
+	'dsn'	=> '',
+	'hostname' => 'localhost',
+	'username' => 'bizadminau_jorge',
+	'password' => 't3%Kzoht~]qlwsS4',
+	'database' => 'bizadminau_jorge',
+	'dbdriver' => 'mysqli',
+	'dbprefix' => '',
+	'pconnect' => FALSE,
+	'db_debug' => (ENVIRONMENT !== 'production'),
+	'cache_on' => FALSE,
+	'cachedir' => '',
+	'char_set' => 'utf8',
+	'dbcollat' => 'utf8_general_ci',
+	'swap_pre' => '',
+	'encrypt' => FALSE,
+	'compress' => FALSE,
+	'stricton' => FALSE,
+	'failover' => array(),
+	'save_queries' => TRUE
+);
+
