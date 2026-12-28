@@ -25,12 +25,9 @@
                     <td>
                      <ul class="list-inline hstack gap-2 mb-0">
                          <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="View/Edit">
-                        <a class="text-success d-inline-block" href="<?php echo '/HR/reimbursement/AddReimbursement/'.$reportList['Employee_reimbursement_id'] ?>">
-                            <i class="ri-pencil-fill fs-16"></i></a></li>
+                        <a class="btn btn-sm btn-primary" href="<?php echo '/HR/reimbursement/AddReimbursement/'.$reportList['Employee_reimbursement_id'] ?>">Edit</a></li>
                           <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Delete">
-                            <a class="text-danger d-inline-block remove-item-btn" onclick="deleteRecord(this,<?php echo $reportList['Employee_reimbursement_id']; ?>)">
-                              <i class="ri-delete-bin-5-fill fs-16"></i>
-                            </a>
+                            <a class="btn btn-sm btn-danger remove-item-btn" onclick="deleteRecord(this,<?php echo $reportList['Employee_reimbursement_id']; ?>)">Delete</a>
                           </li>
                         </ul>
                      

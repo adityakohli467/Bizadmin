@@ -49,11 +49,11 @@
                       <td data-order="<?php echo $start_datetime->format('Y-m-d'); ?>"><?php echo $week_range; ?></td>
                       <td>
                         <ul class="list-inline hstack gap-2 mb-0">
-                          <li class="list-inline-item"><a href="/HR/rosterView/<?php echo $rid; ?>" class="text-success d-inline-block" title="View"><i class="ri-eye-fill fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="/HR/dailyRosterView/<?php echo $rid; ?>" class="text-success d-inline-block" title="View Daily Roster"><i class="ri-calendar-todo-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/rosterView/<?php echo $rid; ?>" title="View">View</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/dailyRosterView/<?php echo $rid; ?>" title="View Daily Roster">Daily Roster</a></li>
                           <?php if (!isset($roleId) || $roleId != 4) { ?>
-                          <li class="list-inline-item"><a href="#" class="text-success d-inline-block" title="Recreate" onclick="showRosterRecreateModal(<?php echo $rid; ?>); return false;"><i class="ri-file-copy-fill fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="#" class="text-danger remove-item-btn d-inline-block" title="Delete" data-rel-id="<?php echo $rid; ?>"><i class="ri-delete-bin-5-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="#" title="Recreate" onclick="showRosterRecreateModal(<?php echo $rid; ?>); return false;">Recreate</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-danger remove-item-btn" href="#" title="Delete" data-rel-id="<?php echo $rid; ?>">Delete</a></li>
                           <?php } ?>
                         </ul>
                       </td>

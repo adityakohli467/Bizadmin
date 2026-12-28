@@ -35,13 +35,13 @@
                       <td>
                         <ul class="list-inline hstack gap-2 mb-0">
                           <?php if (isset($generalConfigData['timesheetWORoster_toggle']) && $generalConfigData['timesheetWORoster_toggle'] == 1) { ?>
-                          <li class="list-inline-item"><a href="/HR/viewTimesheetWithoutRoster/<?php echo $t["id"]; ?>" class="text-success d-inline-block" title="View"><i class="ri-eye-fill fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="/HR/addTimesheetWithoutRoster/<?php echo $t["id"]; ?>" class="text-success d-inline-block" title="Edit"><i class="ri-pencil-fill fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="#" class="text-success d-inline-block" title="Recreate" onclick="showTimesheetRecreateModal(<?php echo $t["id"]; ?>); return false;"><i class="ri-file-copy-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/viewTimesheetWithoutRoster/<?php echo $t["id"]; ?>" title="View">View</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/addTimesheetWithoutRoster/<?php echo $t["id"]; ?>" title="Edit">Edit</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="#" title="Recreate" onclick="showTimesheetRecreateModal(<?php echo $t["id"]; ?>); return false;">Recreate</a></li>
                           <?php } ?>
-                          <li class="list-inline-item"><a href="/HR/viewWeeklyTimesheet/<?php echo $date_from; ?>/<?php echo $date_to; ?>" class="text-success d-inline-block" title="Manage Timesheets"><i class="ri-time-fill fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="/HR/Timesheet/payrollCalculation/<?php echo $t["id"]; ?>" class="text-success d-inline-block" title="Payroll"><i class="ri-calculator-fill fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="/HR/Timesheet/downloadWeeklyReport/<?php echo $date_from; ?>/<?php echo $date_to; ?>" class="text-success d-inline-block" title="Download Report"><i class="ri-download-2-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/viewWeeklyTimesheet/<?php echo $date_from; ?>/<?php echo $date_to; ?>" title="Manage Timesheets">Manage</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/Timesheet/payrollCalculation/<?php echo $t["id"]; ?>" title="Payroll">Payroll</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary" href="/HR/Timesheet/downloadWeeklyReport/<?php echo $date_from; ?>/<?php echo $date_to; ?>" title="Download Report">Report</a></li>
                         </ul>
                       </td>
                     </tr>

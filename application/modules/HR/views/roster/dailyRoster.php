@@ -25,7 +25,7 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 ?>
 <div id="dailyRoster" class="dr-wrap hr-top">
 <style>
-.dr-wrap{--dr-teal:#4C38B3;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
+.dr-wrap{--dr-teal:#4C38B3;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;--dr-gutter:30px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
 .dr-loader{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;z-index:9999;}
 .dr-loader.show{display:flex;}
 .dr-spin{width:46px;height:46px;border:4px solid #d7eee9;border-top-color:var(--dr-teal);border-radius:50%;animation:drspin .8s linear infinite;}
@@ -84,7 +84,7 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
    .dr-inner MUST carry an explicit width - without it the extra hour columns
    overflow the container and are clipped with no scrollbar at all. */
 .dr-scroll{overflow:auto;max-height:calc(100vh - 290px);min-height:300px;border-radius:10px;}
-.dr-inner{width:calc(var(--dr-name-w) + (var(--dr-cols) * var(--dr-colw)));min-width:100%;}
+.dr-inner{width:calc(var(--dr-name-w) + (var(--dr-cols) * var(--dr-colw)) + (2 * var(--dr-gutter)));min-width:100%;}
 .dr-row{display:flex;border-bottom:1px solid #f0f3f7;}
 .dr-row:last-child{border-bottom:0;}
 .dr-row.head{background:#f8fafc;position:sticky;top:0;z-index:5;}
@@ -92,19 +92,20 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 .dr-row.head .dr-name{background:#f8fafc;font-weight:700;color:#1a2f52;display:flex;align-items:center;z-index:6;}
 .dr-name .n{font-weight:700;color:#1a2f52;font-size:.92rem;line-height:1.25;}
 .dr-name .r{color:#64748b;font-size:.8rem;margin-top:2px;}
-.dr-track{flex:1 1 auto;position:relative;min-width:0;}
+.dr-track{flex:1 1 auto;position:relative;min-width:0;margin:0 var(--dr-gutter);}
 
 .dr-hours{display:flex;height:100%;}
-.dr-hours .h{flex:1 1 0;min-width:0;border-left:1px solid #eef2f6;padding:12px 0;text-align:left;padding-left:5px;font-size:.78rem;color:#64748b;font-weight:600;white-space:nowrap;}
-.dr-hours .h:last-child{display:flex;justify-content:space-between;padding-right:5px;}
-.dr-hours .h:first-child{border-left:0;}
+/* each label is centred on the grid line where that hour starts, so a bar begins and ends directly under its times */
+.dr-hours .h{flex:1 1 0;min-width:0;position:relative;padding:12px 0;font-size:.78rem;color:#64748b;font-weight:600;white-space:nowrap;}
+.dr-hours .h span{display:inline-block;transform:translateX(-50%);}
+.dr-hours .h span.end{position:absolute;right:0;top:12px;transform:translateX(50%);}
 
 .dr-lane{position:relative;height:72px;}
 .dr-lane .cols{position:absolute;inset:0;display:flex;}
 .dr-lane .cols span{flex:1 1 0;min-width:0;border-left:1px solid #f2f5f9;}
-.dr-lane .cols span:first-child{border-left:0;}
+.dr-lane .cols span:last-child{border-right:1px solid #f2f5f9;}
 
-.dr-bar{position:absolute;top:18px;height:36px;background:#bfdbfe;border:1px solid #93c5fd;border-radius:6px;display:flex;align-items:center;padding:0 6px;font-size:.8rem;font-weight:600;color:#1e3a5f;white-space:nowrap;overflow:hidden;z-index:1;}
+.dr-bar{box-sizing:border-box;position:absolute;top:18px;height:36px;background:#bfdbfe;border:1px solid #93c5fd;border-radius:6px;display:flex;align-items:center;padding:0 6px;font-size:.8rem;font-weight:600;color:#1e3a5f;white-space:nowrap;overflow:hidden;z-index:1;}
 .dr-break{position:absolute;top:18px;height:36px;background:#fed7aa;border:1px solid #fdba74;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;color:#7c4a11;z-index:2;overflow:hidden;}
 .dr-nobreak{margin-left:3px;font-weight:500;color:#1e3a5f;opacity:.75;}
 

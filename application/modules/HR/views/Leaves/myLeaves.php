@@ -91,7 +91,7 @@ foreach ($leaves as $lv) {
                       <td class="text-wrap"><?php echo htmlspecialchars($note); ?></td>
                       <td>
                         <?php if ($st == 1) { ?>
-                        <a href="#" data-id="<?php echo $lv['id']; ?>" class="cancel-leave-btn text-danger" title="Cancel Request"><i class="ri-close-circle-fill fs-16"></i></a>
+                        <a class="btn btn-sm btn-danger cancel-leave-btn" href="#" data-id="<?php echo $lv['id']; ?>" title="Cancel Request">Cancel</a>
                         <?php } ?>
                       </td>
                     </tr>

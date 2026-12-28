@@ -77,10 +77,10 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
                       <td><div class="text-truncate" style="max-width:220px;" title="<?php echo htmlspecialchars($r['leaveComments'] ?? ''); ?>"><?php echo htmlspecialchars($r['leaveComments'] ?? ''); ?></div></td>
                       <td>
                         <ul class="list-inline hstack gap-2 mb-0">
-                          <li class="list-inline-item"><a href="#" class="text-success details-btn d-inline-block" title="View Details" data-id="<?php echo $rid; ?>"><i class="ri-eye-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary details-btn" href="#" title="View Details" data-id="<?php echo $rid; ?>">View</a></li>
                           <?php if ($st == 1) { ?>
-                          <li class="list-inline-item"><a href="#" class="text-success approve-btn d-inline-block" title="Approve" data-id="<?php echo $rid; ?>"><i class="ri-check-line fs-16"></i></a></li>
-                          <li class="list-inline-item"><a href="#" class="text-danger reject-btn d-inline-block" title="Reject" data-id="<?php echo $rid; ?>"><i class="ri-close-line fs-16"></i></a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-primary approve-btn" href="#" title="Approve" data-id="<?php echo $rid; ?>">Approve</a></li>
+                          <li class="list-inline-item"><a class="btn btn-sm btn-danger reject-btn" href="#" title="Reject" data-id="<?php echo $rid; ?>">Reject</a></li>
                           <?php } ?>
                         </ul>
                       </td>

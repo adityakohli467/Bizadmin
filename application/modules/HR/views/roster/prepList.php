@@ -50,12 +50,10 @@
                                                             <td>
                                                              <div class="d-flex gap-2">
                                                                     <div class="edit">
-                                                                        <a  onclick="showEditModal('<?php echo $prep['prep_name']; ?>',<?php echo $prep['site_id']; ?>,<?php echo $prep['id']; ?>,'<?php echo $prep['color']; ?>')" class="text-primary d-inline-block edit-item-btn">
-                                                                            <i class="ri-pencil-fill fs-16"></i></a>
+                                                                        <a class="btn btn-sm btn-primary edit-item-btn"  onclick="showEditModal('<?php echo $prep['prep_name']; ?>',<?php echo $prep['site_id']; ?>,<?php echo $prep['id']; ?>,'<?php echo $prep['color']; ?>')">Edit</a>
                                                                     </div>
                                                                     <div class="remove">
-                                                                        <a class="text-danger remove-item-btn "  data-rel-id="<?php echo  $prep['id']; ?>">
-                                                                              <i class="ri-delete-bin-5-fill fs-16"></i></a>
+                                                                        <a class="btn btn-sm btn-danger remove-item-btn"  data-rel-id="<?php echo  $prep['id']; ?>">Delete</a>
                                                                     </div>
                                                                 </div>
                                                             </td>

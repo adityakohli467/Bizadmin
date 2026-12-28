@@ -114,7 +114,7 @@
                     <th>Contact Number</th>
                      <th>Onboarding Status</th>
                     <th>Stress Profile</th>
-                     <th>Action</th>
+                     <th class="all">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -184,20 +184,14 @@
                     <td>
                     <ul class="list-inline hstack gap-2 mb-0">
                         <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
-                         <a class="text-success"  href="/HR/Employee/edit/<?php echo $empList['emp_id']; ?>"  class="text-primary d-inline-block edit-item-btn">
-                         <i class="ri-pencil-fill fs-16"></i>
-                         </a>
+                         <a class="btn btn-sm btn-primary edit-item-btn"  href="/HR/Employee/edit/<?php echo $empList['emp_id']; ?>">Edit</a>
                          </li>
                          <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
-                          <a class="text-danger d-inline-block remove-item-btn"  href="#" onclick="deleteEmployee(this,<?php echo $empList['emp_id']; ?>,<?php echo $empList['userId']; ?>)">
-                         <i class="ri-delete-bin-5-fill fs-16"></i>
-                         </a>
+                          <a class="btn btn-sm btn-danger remove-item-btn"  href="#" onclick="deleteEmployee(this,<?php echo $empList['emp_id']; ?>,<?php echo $empList['userId']; ?>)">Delete</a>
                          </li>
                           <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Send Onboarding Email">
-                          <a class="text-primary d-inline-block" href="#"
-   onclick="confirmSendOnboarding(this, <?php echo $empList['emp_id']; ?>)">
-   <i class="ri-mail-send-fill fs-16"></i>
-</a>
+                          <a class="btn btn-sm btn-primary" href="#"
+   onclick="confirmSendOnboarding(this, <?php echo $empList['emp_id']; ?>)">Send Email</a>
 
                          </li>
                         </ul>      
@@ -226,7 +220,7 @@
                     <th>Stress Profile</th>
                     <th>Status</th>
                   
-                    <th>Action</th>
+                    <th class="all">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -249,9 +243,7 @@
                     </td>
                    
                     <td>
-                     <a class="text-success d-inline-block" onclick="reHire(this,<?php echo $empList['emp_id']; ?>)">
-                       <i class="ri-recycle-fill fs-16"></i>
-                     </a>
+                     <a class="btn btn-sm btn-primary" onclick="reHire(this,<?php echo $empList['emp_id']; ?>)">Rehire</a>
                     </td>
                   </tr>
                   <?php }  } ?>
@@ -275,7 +267,7 @@
                     <th>Company Name</th>
                     <th>Status</th>
                     
-                    <th>Action</th>
+                    <th class="all">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -300,14 +292,10 @@
                     <td>
                     <ul class="list-inline hstack gap-2 mb-0">
                         <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
-                         <a class="text-success"  href="/HR/editContractor/<?php echo $contractorList['emp_id']; ?>"  class="text-primary d-inline-block edit-item-btn">
-                         <i class="ri-pencil-fill fs-16"></i>
-                         </a>
+                         <a class="btn btn-sm btn-primary edit-item-btn"  href="/HR/editContractor/<?php echo $contractorList['emp_id']; ?>">Edit</a>
                          </li>
                          <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
-                          <a class="text-danger d-inline-block remove-item-btn"  href="#" onclick="deleteEmployee(this,<?php echo $contractorList['emp_id']; ?>,<?php echo $contractorList['userId']; ?>)">
-                         <i class="ri-delete-bin-5-fill fs-16"></i>
-                         </a>
+                          <a class="btn btn-sm btn-danger remove-item-btn"  href="#" onclick="deleteEmployee(this,<?php echo $contractorList['emp_id']; ?>,<?php echo $contractorList['userId']; ?>)">Delete</a>
                          </li>
                         </ul>     
                         
@@ -334,7 +322,7 @@
                     <th>Company Name</th>
                     <th>Status</th>
                     
-                    <th>Action</th>
+                    <th class="all">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -359,14 +347,10 @@
                     <td>
                     <ul class="list-inline hstack gap-2 mb-0">
                         <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
-                         <a class="text-success"  href="/HR/editContractor/<?php echo $contractorList['emp_id']; ?>"  class="text-primary d-inline-block edit-item-btn">
-                         <i class="ri-pencil-fill fs-16"></i>
-                         </a>
+                         <a class="btn btn-sm btn-primary edit-item-btn"  href="/HR/editContractor/<?php echo $contractorList['emp_id']; ?>">Edit</a>
                          </li>
                          <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
-                          <a class="text-danger d-inline-block remove-item-btn"  href="#" onclick="deleteEmployee(this,<?php echo $contractorList['emp_id']; ?>,<?php echo $contractorList['userId']; ?>)">
-                         <i class="ri-delete-bin-5-fill fs-16"></i>
-                         </a>
+                          <a class="btn btn-sm btn-danger remove-item-btn"  href="#" onclick="deleteEmployee(this,<?php echo $contractorList['emp_id']; ?>,<?php echo $contractorList['userId']; ?>)">Delete</a>
                          </li>
                         </ul>     
                         
@@ -741,19 +725,13 @@ function addRecordToEmployeeTable(type) {
                     <td>
                         <ul class="list-inline hstack gap-2 mb-0">
                             <li class="list-inline-item edit" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Edit">
-                                <a class="text-success" href="/HR/Employee/edit/${empId}" class="text-primary d-inline-block edit-item-btn">
-                                    <i class="ri-pencil-fill fs-16"></i>
-                                </a>
+                                <a class="btn btn-sm btn-primary edit-item-btn" href="/HR/Employee/edit/${empId}">Edit</a>
                             </li>
                             <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Remove">
-                                <a class="text-danger d-inline-block remove-item-btn" href="#" onclick="deleteEmployee(this, ${empId}, ${formObj.userId || 0})">
-                                    <i class="ri-delete-bin-5-fill fs-16"></i>
-                                </a>
+                                <a class="btn btn-sm btn-danger remove-item-btn" href="#" onclick="deleteEmployee(this, ${empId}, ${formObj.userId || 0})">Delete</a>
                             </li>
                             <li class="list-inline-item" data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-placement="top" title="Send Onboarding Email">
-                                <a class="text-primary d-inline-block" href="#" onclick="confirmSendOnboarding(this, ${empId})">
-                                    <i class="ri-mail-send-fill fs-16"></i>
-                                </a>
+                                <a class="btn btn-sm btn-primary" href="#" onclick="confirmSendOnboarding(this, ${empId})">Send Email</a>
                             </li>
                         </ul>
                     </td>

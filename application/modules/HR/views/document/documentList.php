@@ -45,14 +45,10 @@
                                                         <td>
                                                             <div class="d-flex gap-2">
                                                                 <div class="edit">
-                                                                    <a onclick="showEditModal('<?php echo $documentList['doc_name']; ?>', <?php echo $documentList['role_id']; ?>, <?php echo $documentList['id']; ?>, '<?php echo $documentList['color']; ?>')" class="text-primary d-inline-block edit-item-btn">
-                                                                        <i class="ri-pencil-fill fs-16"></i>
-                                                                    </a>
+                                                                    <a class="btn btn-sm btn-primary edit-item-btn" onclick="showEditModal('<?php echo $documentList['doc_name']; ?>', <?php echo $documentList['role_id']; ?>, <?php echo $documentList['id']; ?>, '<?php echo $documentList['color']; ?>')">Edit</a>
                                                                 </div>
                                                                 <div class="remove">
-                                                                    <a class="text-danger remove-item-btn" data-rel-id="<?php echo $documentList['id']; ?>">
-                                                                        <i class="ri-delete-bin-5-fill fs-16"></i>
-                                                                    </a>
+                                                                    <a class="btn btn-sm btn-danger remove-item-btn" data-rel-id="<?php echo $documentList['id']; ?>">Delete</a>
                                                                 </div>
                                                             </div>
                                                         </td>

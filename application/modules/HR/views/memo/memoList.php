@@ -95,11 +95,11 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                       <td>
                         <ul class="list-inline hstack gap-2 mb-0">
                           <li class="list-inline-item">
-                            <a href="#" class="text-success d-inline-block memo-view" title="View" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#viewMemoModal"><i class="ri-eye-fill fs-16"></i></a>
+                            <a class="btn btn-sm btn-primary memo-view" href="#" title="View" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#viewMemoModal">View</a>
                           </li>
                           <?php if ($canManageMemos) { ?>
                           <li class="list-inline-item">
-                            <a href="#" class="text-danger d-inline-block memo-delete" title="Remove" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#removeItemModal"><i class="ri-delete-bin-5-fill fs-16"></i></a>
+                            <a class="btn btn-sm btn-danger memo-delete" href="#" title="Remove" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#removeItemModal">Delete</a>
                           </li>
                           <?php } ?>
                         </ul>
