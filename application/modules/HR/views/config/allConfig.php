@@ -1,4 +1,4 @@
-<div class="main-content">
+<div class="main-content hr-form">
             <div class="page-content">
                 <div class="container-fluid">
                     <h1 class="hr-title">Settings</h1>

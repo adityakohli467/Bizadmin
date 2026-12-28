@@ -7,7 +7,7 @@
         --bz-blue:   #1a2f52;
         --bz-blue-2: #25406f;
         --bz-green:  #4C38B3;
-        --bz-green-d:#1f8f85;
+        --bz-green-d:#3D2C91;
         --bz-line:   #e5e7eb;
         --bz-muted:  #6b7280;
         --bz-bg:     #f5f7fa;
@@ -54,7 +54,7 @@
         background: #fff;
         border: 1px solid var(--bz-line);
         border-radius: 14px;
-        padding: 18px 14px;
+        padding: 10px;
     }
     .step-wizard .step{
         flex: 1 1 0;
@@ -72,10 +72,10 @@
     .step-wizard .step:not(:last-child)::after{
         content:'';
         position:absolute;
-        top: 25px;
-        left: calc(50% + 28px);
-        width: calc(100% - 56px);
-        height: 3px;
+        top: 13px;
+        left: calc(50% + 18px);
+        width: calc(100% - 36px);
+        height: 2px;
         border-radius: 3px;
         background-color: var(--bz-line);
         z-index: 0;
@@ -85,13 +85,13 @@
         background-color: var(--bz-blue);
     }
     .step .icon-circle{
-        width: 50px; height: 50px;
+        width: 28px; height: 28px;
         border-radius: 50%;
         background-color: #eef1f6;
         color: var(--bz-blue);
         display:flex; align-items:center; justify-content:center;
-        margin: 0 auto 10px;
-        font-size: 18px; font-weight: 700;
+        margin: 0 auto 6px;
+        font-size: 12px; font-weight: 700;
         position: relative; z-index: 1;
         border: 2px solid transparent;
         transition: all .2s ease;
@@ -133,7 +133,7 @@
     .main-content .form-control:focus,
     .main-content .form-select:focus{
         border-color: var(--bz-green);
-        box-shadow: 0 0 0 .18rem rgba(37,166,154,.18);
+        box-shadow: 0 0 0 .18rem rgba(76,56,179,.18);
     }
     .control-label span,
     .fieldError{ color: #dc3545; }
@@ -244,16 +244,13 @@
         /* Keep all steps in ONE compact row on mobile */
         .step-wizard{ flex-wrap: nowrap; gap: 2px; padding: 10px 4px; }
         .step-wizard .step{ flex: 1 1 0; min-width: 0; padding: 0 2px; }
-        .step .icon-circle{
-            width: 30px; height: 30px;
-            font-size: 12px; margin-bottom: 5px;
-        }
+        .step .icon-circle{ width: 24px; height: 24px; font-size: 10px; margin-bottom: 4px; }
         .step .label{ font-size: 10px; line-height: 1.15; }
         .step .step-desc{ display: none; }            /* hide descriptions to keep it tiny */
         .step-wizard .step:not(:last-child)::after{
-            top: 15px;
-            left: calc(50% + 18px);
-            width: calc(100% - 36px);
+            top: 11px;
+            left: calc(50% + 15px);
+            width: calc(100% - 30px);
             height: 2px;
         }
         .emp-form-footer{ flex-direction: column-reverse; }
@@ -262,7 +259,7 @@
     }
 </style>
 
-<div class="main-content">
+<div class="main-content hr-form">
     <div class="page-content">
         <div class="container-fluid">
 

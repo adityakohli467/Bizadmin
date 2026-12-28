@@ -1,4 +1,4 @@
-<div class="main-content">
+<div class="main-content hr-form">
  <style>
  .timesheet-record td.child.ct-font-td {
     height: 39px;

@@ -116,3 +116,79 @@ body .hover\:text-blue-700:hover, body .hover\:text-blue-800:hover, body .hover\
 body .ring-blue-500, body .ring-indigo-500, body .ring-orange-500 { --tw-ring-color:#4C38B3 !important; }
 body .to-amber-100, body .to-blue-200 { --tw-gradient-to:#EFF5FB !important; }
 body .to-indigo-600 { --tw-gradient-to:#3D2C91 !important; }
+
+/* =====================================================================
+ * Forms (reference: Employee Details). Applies to form pages (.hr-form)
+ * and to every modal, so fields, buttons and date pickers match.
+ * ===================================================================== */
+body .emp-page-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+body .pageSubtitle { color:#6b7280; font-size:14px; margin:0; }
+body .hr-form .card { border:1px solid #e5e7eb; border-radius:16px; box-shadow:0 1px 3px rgba(16,24,40,.06); }
+body .hr-form .card-body { padding:clamp(16px, 2.5vw, 28px); }
+body .hr-form .sectionTitle { font-size:18px !important; font-weight:800 !important; color:var(--hr-ink) !important; margin:8px 0 12px; }
+
+body .hr-form label, body .hr-form .form-label, body .hr-form .control-label,
+body .modal label, body .modal .form-label { font-size:13px; font-weight:600; color:var(--hr-ink); margin-bottom:5px; }
+body .hr-form .form-check-label, body .modal .form-check-label { font-weight:500; }
+body .hr-form .control-label span, body .hr-form .fieldError { color:#dc3545; }
+
+body .hr-form .form-control, body .hr-form .form-select,
+body .modal .form-control, body .modal .form-select {
+    border:1px solid #e5e7eb; border-radius:10px; padding:9px 12px; font-size:14px; min-height:42px;
+}
+body .hr-form .form-control:focus, body .hr-form .form-select:focus,
+body .modal .form-control:focus, body .modal .form-select:focus {
+    border-color:var(--hr-violet); box-shadow:0 0 0 .18rem rgba(76,56,179,.18);
+}
+body .hr-form input[readonly].form-control, body .modal input[readonly].form-control { background-color:#fff; }
+
+/* date fields: same box as other fields, with a calendar icon like a native date input */
+body .hr-form input[data-provider="flatpickr"], body .modal input[data-provider="flatpickr"],
+body .hr-form input.flatpickr-input[readonly], body .modal input.flatpickr-input[readonly] {
+    cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23111827' stroke-width='1.6'%3E%3Crect x='2' y='3' width='12' height='11' rx='1.5'/%3E%3Cpath d='M2 6.5h12M5 1.5v3M11 1.5v3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
+}
+body .flatpickr-day.selected, body .flatpickr-day.selected:hover { background:var(--hr-violet); border-color:var(--hr-violet); }
+body .flatpickr-months .flatpickr-month, body .flatpickr-weekdays, body span.flatpickr-weekday,
+body .flatpickr-current-month .flatpickr-monthDropdown-months { background:var(--hr-violet); color:#fff; }
+
+/* Save / Cancel / Back */
+body .emp-form-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid #e5e7eb; }
+body .hr-form .emp-form-footer .btn, body .hr-form .emp-page-head .btn, body .modal .modal-footer .btn {
+    display:inline-flex !important; align-items:center; justify-content:center; gap:4px;
+    float:none; width:auto; max-width:none; min-width:120px; min-height:42px; margin:0;
+    padding:9px 22px !important; border-radius:10px !important; font-size:13px !important; font-weight:600 !important;
+}
+body .btn.btn-cancel, body .modal .modal-footer .btn-light {
+    background:#fff !important; border:1px solid #e5e7eb !important; color:var(--hr-ink) !important; box-shadow:none !important;
+}
+body .btn.btn-cancel:hover, body .modal .modal-footer .btn-light:hover { background:#f3f4f6 !important; }
+body .modal .modal-content { border-radius:16px; }
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 991.98px) {
+    body .main-content .card-body { overflow-x:auto; }
+    body .main-content .card-header > .d-flex { flex-wrap:wrap; }
+}
+@media (max-width: 575.98px) {
+    body .hr-title, body .pageTitle, body .dr-title, body .mr-title,
+    body .main-content .card-header > .card-title { font-size:18px !important; }
+    body .main-content .card-header { flex-direction:column; align-items:flex-start !important; gap:10px; }
+    body .emp-page-head { flex-direction:column; }
+    body .emp-form-footer { flex-direction:column-reverse; }
+    body .hr-form .emp-form-footer .btn { width:100%; }
+    body .main-content .card-body { padding:14px; }
+    body .dataTables_filter, body .dataTables_filter label, body .dataTables_filter input { width:100%; margin-left:0; text-align:left; }
+}
+
+/* report forms keep their message area in its own card body: no blank band when empty */
+body .hr-form .card-body:has(> div > .validation_text) { padding-bottom:0; padding-top:12px; }
+
+/* dashboards stack their profile panel first below 1100px: keep the heading at the very top */
+@media (max-width: 1100px) {
+    body .empv3 .main > .hr-title, body .mgrv3 .main > .hr-title { display:none; }
+    body .empv3 .layout::before, body .mgrv3 .layout::before {
+        content:'Dashboard'; display:block; padding:12px 20px; font-size:18px; font-weight:700; color:var(--hr-ink);
+    }
+}

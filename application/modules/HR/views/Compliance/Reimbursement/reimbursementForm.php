@@ -1,4 +1,4 @@
-<div class="main-content">
+<div class="main-content hr-form">
 
     <div class="page-content">
                 
@@ -11,26 +11,14 @@
                 <?php } else { ?>
                     <form class="form-horizontal" id="add_form" role="form" method="post" action="<?php echo base_url('HR/reimbursement/AddReimbursement'); ?>" enctype="multipart/form-data">
                 <?php } ?>
+            	<div class="emp-page-head">
+            	    <div>
+            	        <h3 class="pageTitle">Reimbursement Request</h3>
+            	        <p class="pageSubtitle">Claim back a work expense</p>
+            	    </div>
+            	    <button type="button" class="btn btn-cancel" onclick="history.back();"><i class="ri-arrow-left-line"></i> Back</button>
+            	</div>
             	<div class="card" id="userList">
-                    <div class="card-header border-bottom-dashed">
-
-                        <div class="row g-4 align-items-center">
-                            <div class="col-sm">
-                                <div>
-                                    <h5 class="card-title mb-0 text-black">REIMBURSEMENT REQUEST</h5>
-                                </div>
-                            </div>
-                            
-                            <div class="col-sm-auto">
-                                <div>
-                                    <a class="btn btn-success add-btn" onclick="goBack()"><i class="mdi mdi-reply align-bottom me-1"></i> Back</a>
-                                    <input type="submit" id="add_btn" class="btn btn-primary" value="Submit">
-                                   
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
                     <div class="card-body">
                         <div>
                              <span class="validation_text">
@@ -135,6 +123,12 @@
                                 </div>		
                         </div>
                        
+                    </div>
+                    <div class="card-body pt-0">
+                        <div class="emp-form-footer">
+                            <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+                            <input type="submit" id="add_btn" class="btn btn-success" value="Submit">
+                        </div>
                     </div>
                 </div>
                  </form>

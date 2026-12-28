@@ -1,7 +1,13 @@
-<div class="main-content">
+<div class="main-content hr-form">
             <div class="page-content">
                 <div class="container-fluid">
-                    <h1 class="hr-title">Add Contractor</h1>
+                    <div class="emp-page-head">
+                        <div>
+                            <h3 class="pageTitle">Add Contractor</h3>
+                            <p class="pageSubtitle">Manage contractor details, pay and documents</p>
+                        </div>
+                        <button type="button" class="btn btn-cancel" onclick="history.back();"><i class="ri-arrow-left-line"></i> Back</button>
+                    </div>
                 <div class="card">
             <div class="card-body">  
             <ul class="nav nav-tabs nav-justified mb-3 d-flex" role="tablist">
@@ -34,7 +40,7 @@
                            <input type="hidden" class="form-control"  name="userId" id="lastInsertedUserId">
                             <input type="hidden" name="positionIdToRemove" class="allPositionIdsToRemove" value="">
                 	   <div class="row gy-4">
-                	   <h4 class="text-black">Personal Details</h4>
+                	   <h4 class="sectionTitle">Personal Details</h4>
                 	  
                 		<div class="col-lg-3 col-md-6">
                 			<label for="first_name" class=" control-label">First Name:<span>*</span></label>
@@ -75,7 +81,7 @@
                                         	<span class="fieldError" id="locationIds_error"></span>
                                         </div>
                         <?php } ?>	
-                 <h4 class="text-black">Pay Details</h4>	
+                 <h4 class="sectionTitle">Pay Details</h4>	
                  
                   <div class="row">       
          <div class="col-md-12 col-sm-12 table-responsive">
@@ -140,7 +146,7 @@
         </div>  
         </div> 
 
-				  <h4 class="text-black">Address</h4>	
+				  <h4 class="sectionTitle">Address</h4>	
 				    
 					<div class="col-lg-6 col-md-12">
     <label for="address" class="form-label">Address :</label>
@@ -150,7 +156,10 @@
 
 					</div>
 			  		
-				<input type="button" name="contact_submit" id="save_continue_personal" class="btn btn-success btn-ph" value="Save and Continue" rel="emergencyDetails">		
+				<div class="emp-form-footer">
+				    <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+				    <input type="button" name="contact_submit" id="save_continue_personal" class="btn btn-success btn-ph" value="Save and Continue" rel="emergencyDetails">
+				</div>
                 	</form>
                                                 </div>
             <div class="tab-pane" id="emergencyDetails" role="emergencyDetails">
@@ -187,14 +196,17 @@
 </div>
 
                     						</div>   
-               <input type="button" rel="bankDetails" name="contact_submit" id="save_continue_emergency" class="btn btn-success btn-ph" value="Save and Continue">		
+               <div class="emp-form-footer">
+                   <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+                   <input type="button" rel="bankDetails" name="contact_submit" id="save_continue_emergency" class="btn btn-success btn-ph" value="Save and Continue">
+               </div>
                 						</form>                             
                </div>  
             <div class="tab-pane" id="companyDetails" role="tabpanel">
                       <form  role="form" id="companyDetailsForm" method="post" class="mt-4" enctype="multipart/form-data">
                          <input type="hidden" name="emp_id" class="contracterId">  
                 	   <div class="row gy-4">
-                	   <h4 class="text-black">Company Details</h4>
+                	   <h4 class="sectionTitle">Company Details</h4>
                 	  
                 		<div class="col-lg-3 col-md-6">
                 			<label for="company_name" class=" control-label">Company Name:<span>*</span></label>
@@ -221,11 +233,14 @@
                 		  </div>
                     	</div> 
                     	
-                <input type="button"  name="contact_submit" id="save_continue_company" class="btn btn-success btn-ph" value="Save and Continue">    	
+                <div class="emp-form-footer">
+                    <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+                    <input type="button"  name="contact_submit" id="save_continue_company" class="btn btn-success btn-ph" value="Save and Continue">
+                </div>
                     			</form>
                     </div>
             <div class="tab-pane" id="documentDetails" role="tabpanel">
-             <h4 class="text-black">Upload Documents</h4>    
+             <h4 class="sectionTitle">Upload Documents</h4>    
             <form  role="form" id="documentDetailsForm" method="post" action="" enctype="multipart/form-data" class="mt-3">
                <table class="table table-bordered" id="cronNotificationMailTable">
             <tbody>
@@ -241,7 +256,10 @@
 
             </tbody>
         </table>  
-         <input type="button"  name="contact_submit" id="save_continue_documents" class="btn btn-success btn-ph" value="Save and Continue"> 
+         <div class="emp-form-footer">
+             <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+             <input type="button"  name="contact_submit" id="save_continue_documents" class="btn btn-success btn-ph" value="Save and Continue">
+         </div>
         
             </form>
             

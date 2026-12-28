@@ -1,7 +1,13 @@
-<div class="main-content">
+<div class="main-content hr-form">
             <div class="page-content">
                 <div class="container-fluid">
-                    <h1 class="hr-title">Edit Contractor</h1>
+                    <div class="emp-page-head">
+                        <div>
+                            <h3 class="pageTitle">Edit Contractor</h3>
+                            <p class="pageSubtitle">Manage contractor details, pay and documents</p>
+                        </div>
+                        <button type="button" class="btn btn-cancel" onclick="history.back();"><i class="ri-arrow-left-line"></i> Back</button>
+                    </div>
                 <div class="card">
             <div class="card-body">  
             <ul class="nav nav-tabs nav-justified mb-3 d-flex" role="tablist">
@@ -29,7 +35,7 @@
                            <input type="hidden" name="emp_id" class="contracterId" value="<?php echo $contractor['emp_id']; ?>">
                             <input type="hidden" name="positionIdToRemove" class="allPositionIdsToRemove" value="">
                 	   <div class="row gy-4">
-                	   <h4 class="text-black">Personal Details</h4>
+                	   <h4 class="sectionTitle">Personal Details</h4>
                 	  
                 		<div class="col-lg-3 col-md-6">
                 			<label for="first_name" class=" control-label">First Name:<span>*</span></label>
@@ -72,7 +78,7 @@
                           <small> click in the box to view and select multiple locations</small>    
                          </div>
                         <?php } ?>	
-                 <h4 class="text-black">Pay Details</h4>	
+                 <h4 class="sectionTitle">Pay Details</h4>	
                  
                 <div class="row">       
          <div class="col-md-12 col-sm-12 table-responsive">
@@ -193,7 +199,7 @@
         </div>  
         </div> 
 
-				  <h4 class="text-black">Address</h4>	
+				  <h4 class="sectionTitle">Address</h4>	
 				   	<div class="col-lg-6 col-md-12">
     <label for="address" class="form-label">Address :</label>
     <input type="text" class="form-control" id="address" name="address" value="<?php echo $contractor['address'] ?>" placeholder="Start typing your address…" autocomplete="off">
@@ -201,7 +207,10 @@
 
 				
 					</div>
-				     <input type="button" name="contact_submit" id="save_continue_personal" class="btn btn-success btn-ph" value="Save and Continue">		
+				     <div class="emp-form-footer">
+				         <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+				         <input type="button" name="contact_submit" id="save_continue_personal" class="btn btn-success btn-ph" value="Save and Continue">
+				     </div>
                 	</form>
                                                 </div>
             <div class="tab-pane" id="emergencyDetails" role="emergencyDetails">
@@ -236,14 +245,17 @@
     <input type="text" class="form-control" id="emergency_address" name="emergency_address" value="<?php echo $contractor['emergency_address'] ?>" placeholder="Start typing your address…" autocomplete="off">
     </div>
                     						</div>   
-               <input type="button" rel="bankDetails" name="contact_submit" id="save_continue_emergency" class="btn btn-success btn-ph" value="Save and Continue">		
+               <div class="emp-form-footer">
+                   <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+                   <input type="button" rel="bankDetails" name="contact_submit" id="save_continue_emergency" class="btn btn-success btn-ph" value="Save and Continue">
+               </div>
                 						</form>                             
                </div>  
             <div class="tab-pane" id="companyDetails" role="tabpanel">
                       <form  role="form" id="companyDetailsForm" method="post" class="mt-4" enctype="multipart/form-data">
                          <input type="hidden" name="emp_id" class="contracterId" value="<?php echo $contractor['emp_id'] ?>">  
                 	   <div class="row gy-4">
-                	   <h4 class="text-black">Company Details</h4>
+                	   <h4 class="sectionTitle">Company Details</h4>
                 	  
                 		<div class="col-lg-3 col-md-6">
                 			<label for="company_name" class=" control-label">Company Name:<span>*</span></label>
@@ -267,11 +279,14 @@
                 		<textarea class="form-control" id="company_descr" name="company_descr" rows="3"><?php echo $contractor['company_descr'] ?></textarea> 
                 		  </div>
                     	</div> 
-                <input type="button"  name="contact_submit" id="save_continue_company" class="btn btn-success btn-ph" value="Save and Continue">    	
+                <div class="emp-form-footer">
+                    <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+                    <input type="button"  name="contact_submit" id="save_continue_company" class="btn btn-success btn-ph" value="Save and Continue">
+                </div>
                     			</form>
                     </div>
             <div class="tab-pane" id="documentDetails" role="tabpanel">
-             <h4 class="text-black">Upload Documents</h4>    
+             <h4 class="sectionTitle">Upload Documents</h4>    
             <form  role="form" id="documentDetailsForm"  method="post" action="" enctype="multipart/form-data" class="mt-3">
                 <input type="hidden" name="emp_id" class="contracterId" value="<?php echo $contractor['emp_id'] ?>"> 
                <table class="table table-bordered" id="documentDetailsTable">
@@ -309,7 +324,10 @@
        <div class="progress bg-success-subtle" id="progress" style="display: none;">
        <div class="progress-bar progress-bar-striped bg-success" role="progressbar" id="progress_bar" style="width: 0%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
        </div>    
-        <input type="button" name="contact_submit" id="save_continue_documents" class="btn btn-success btn-ph" value="Save and Continue">
+        <div class="emp-form-footer">
+            <button type="button" class="btn btn-cancel" onclick="history.back();">Cancel</button>
+            <input type="button" name="contact_submit" id="save_continue_documents" class="btn btn-success btn-ph" value="Save and Continue">
+        </div>
             </form>
             
             </div>  
