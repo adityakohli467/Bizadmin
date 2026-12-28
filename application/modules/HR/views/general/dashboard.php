@@ -9,7 +9,7 @@
     .empv3 .sidebar{width:260px;flex-shrink:0;background:#fff;border-right:.5px solid #e2e8f0;padding:20px;display:flex;flex-direction:column;gap:18px;}
     .empv3 .profile-block{text-align:center;padding-bottom:16px;border-bottom:.5px solid #f1f5f9;}
     .empv3 .av-wrap{position:relative;width:64px;height:64px;margin:0 auto 10px;}
-    .empv3 .av-circle{width:64px;height:64px;border-radius:50%;border:2.5px solid #25A69A;background:#0F6E56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600;}
+    .empv3 .av-circle{width:64px;height:64px;border-radius:50%;border:2.5px solid #B9A3EA;background:#E4DAF8;display:flex;align-items:center;justify-content:center;color:#4B2E83;font-size:18px;font-weight:600;}
     .empv3 .online-dot{width:12px;height:12px;background:#22c55e;border-radius:50%;border:2.5px solid #fff;position:absolute;bottom:2px;right:2px;}
     .empv3 .online-dot.off{background:#cbd5e1;}
     .empv3 .p-name{font-size:15px;font-weight:600;color:#1e293b;}
@@ -29,17 +29,20 @@
     .empv3 .qs-label{font-size:12px;color:#64748b;}
     .empv3 .qs-val{font-size:13px;font-weight:600;color:#1e293b;}
     .empv3 .qs-val.teal{color:#0F6E56;}
-    .empv3 .leave-card{background:#0F6E56;border-radius:0;padding:16px;}
-    .empv3 .lc-title{color:#9FE1CB;font-size:12px;font-weight:600;margin-bottom:12px;}
+    .empv3 .portal-links{display:flex;gap:8px;}
+    .empv3 .portal-links a{flex:1;text-align:center;background:#E4DAF8;color:#4B2E83;border:1px solid #B9A3EA;border-radius:8px;padding:9px 6px;font-size:12px;font-weight:600;text-decoration:none;}
+    .empv3 .portal-links a:hover{background:#D6C8F4;color:#4B2E83;}
+    .empv3 .leave-card{background:#E4DAF8;border-radius:0;padding:16px;}
+    .empv3 .lc-title{color:#4B2E83;font-size:12px;font-weight:600;margin-bottom:12px;}
     .empv3 .lc-row{margin-bottom:10px;}
     .empv3 .lc-row:last-of-type{margin-bottom:0;}
     .empv3 .lc-hdr{display:flex;justify-content:space-between;margin-bottom:5px;}
-    .empv3 .lc-name{font-size:12px;color:#E1F5EE;}
-    .empv3 .lc-val{font-size:12px;color:#fff;font-weight:600;}
-    .empv3 .lc-bar{height:5px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}
-    .empv3 .lc-fill{height:100%;background:#5DCAA5;border-radius:10px;}
-    .empv3 .apply-btn{display:block;width:100%;background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.25);border-radius:8px;padding:9px;font-size:12px;color:#E1F5EE;font-weight:600;margin-top:12px;text-align:center;cursor:pointer;}
-    .empv3 .apply-btn:hover{background:rgba(255,255,255,.18);}
+    .empv3 .lc-name{font-size:12px;color:#4B2E83;}
+    .empv3 .lc-val{font-size:12px;color:#4B2E83;font-weight:600;}
+    .empv3 .lc-bar{height:5px;background:#fff;border-radius:10px;overflow:hidden;}
+    .empv3 .lc-fill{height:100%;background:#7C5CC4;border-radius:10px;}
+    .empv3 .apply-btn{display:block;width:100%;background:#fff;border:.5px solid #B9A3EA;border-radius:8px;padding:9px;font-size:12px;color:#4B2E83;font-weight:600;margin-top:12px;text-align:center;cursor:pointer;}
+    .empv3 .apply-btn:hover{background:#F3EEFC;}
     .empv3 .cal-wrap{background:#fff;border-radius:0;border:.5px solid #e2e8f0;padding:18px 20px;}
     .empv3 .cal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
     .empv3 .cal-month{font-size:13px;font-weight:600;color:#1e293b;}
@@ -177,6 +180,11 @@
          <?php else: ?>
           <div class="present-pill absent"><span class="g-dot"></span>Absent</div>
          <?php endif; ?>
+        </div>
+
+        <div class="portal-links">
+         <a href="<?= base_url('HR/Employee/employeeprofile') ?>">My Profile</a>
+         <a href="<?= base_url('HR/myRoster') ?>">My Roster</a>
         </div>
 
         <div>

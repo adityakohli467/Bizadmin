@@ -23,12 +23,50 @@ class Employees extends MY_Controller {
          $user_id = $this->ion_auth->user()->row()->id;
         $empData = $this->common_model->fetchRecordsDynamically('HR_employee', ['emp_id'], ['userId'=>$user_id]);
         $this->empId = (isset($empData[0]['emp_id']) ? $empData[0]['emp_id'] : ''); // incase of superadmin 
+
+        // Everyone who is not an admin/manager may only use the self-service actions,
+        // and only on their own record. Method names are case-insensitive in PHP.
+        $selfService = ['employeelist', 'editemployee', 'submitonboardingprocessforemployee', 'save_availability', 'get_availability_for_day'];
+        if (!$this->canManageEmployees() && !in_array(strtolower($this->router->fetch_method()), $selfService, true)) {
+            show_error('You do not have permission to perform this action.', 403);
+        }
         // $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
      
     }
     
     // inserting fake/duumy employees
     
+    private function canManageEmployees()
+    {
+        return $this->ion_auth->is_admin() || $this->ion_auth->in_group(['manager']);
+    }
+
+    // True when the logged-in user may read or change this employee's record.
+    private function canAccessEmployee($empId)
+    {
+        return $this->canManageEmployees()
+            || (!empty($this->empId) && (string) $empId === (string) $this->empId);
+    }
+
+    // Drop the fields only an admin/manager may change from a self-service save.
+    private function removeEmployerOnlyFields()
+    {
+        $employerOnly = array_map('strtolower', [
+            'userId', 'onboarding_status', 'employee_type', 'effective_start_date', 'primary_position', 'emp_prep_area',
+            'stress_profile', 'tier', 'entity', 'location_id', 'location_ids', 'locationIds', 'status', 'is_deleted',
+            'is_contractor', 'created_at', 'date_deleted', 'last_updated_by', 'tracking_mail', 'face_image_url',
+            'fire_emg_completed_date', 'oh_s_completed_date', 'quality_assurance', 'job_desc', 'documentDetails',
+            'rate', 'Saturday_rate', 'Sunday_rate', 'holiday_rate', 'uniform_allowance', 'early_start', 'late_night',
+            'payroll_type_id', 'position_id', 'position_unique_id', 'positionIdToRemove',
+        ]);
+        foreach (array_keys($_POST) as $key) {
+            // Only plain column names, so quoted or dotted variants cannot slip past the list
+            if (!preg_match('/^[A-Za-z0-9_]+$/', $key) || in_array(strtolower($key), $employerOnly, true)) {
+                unset($_POST[$key]);
+            }
+        }
+    }
+
      public function seed()
     {
         $names = [
@@ -119,15 +157,11 @@ class Employees extends MY_Controller {
 	  $locationId = $this->location_id ?? 0;
 	  $data['prepAreaLists'] = $this->common_model->fetchRecordsDynamically('HR_prepArea', '', ['location_id' => $locationId]) ?? [];
 	  
-	  if($this->roleId == 4){
-	    // for employee logins only
-	  $conditions = array('userId'=>$userId); $fields = ['emp_id'];
-	  
-	  $empData = $this->common_model->fetchRecordsDynamically('HR_employee', $fields, $conditions); 
-	   
-	  $this->editEmployee($empData[0]['emp_id']);
+	  if(!$this->canManageEmployees()){
+	    // employee logins only see their own record
+	  $this->editEmployee($this->empId);
 	  }else{
-	      // for admin,manager,staff login
+	      // for admin,manager login
 	  $data['locations'] = $this->auth_model->fetchLocationsFromUserId($userId);
 	  $data['empLists'] = $this->employee_model->employeeList('','0'); // active employees list
 	  $data['inActiveEmpLists'] = $this->employee_model->employeeList('1','0'); // Inactive employees list
@@ -149,6 +183,10 @@ class Employees extends MY_Controller {
     // ---------- Defaults ----------
     $data = [];
     $empId = !empty($empId) ? $empId : ($this->empId ?? null);
+    // Employees always get their own record, whatever id is in the URL
+    if (!$this->canManageEmployees()) {
+        $empId = $this->empId;
+    }
 
     // ---------- Guard: empId ----------
     if (empty($empId)) {
@@ -611,6 +649,13 @@ $response = [
 	
 	function submitOnboardingProcessForEmployee(){
 	    $empId = $this->input->post('emp_id');
+	    if (!$this->canAccessEmployee($empId)) {
+	        echo json_encode(['status' => 'error', 'message' => 'Not authorized']);
+	        return;
+	    }
+	    if (!$this->canManageEmployees()) {
+	        $this->removeEmployerOnlyFields();
+	    }
 	    
 	    $positionIdsToRemove = json_decode($this->input->post('positionIdToRemove'));
         if (is_array($positionIdsToRemove) && !empty($positionIdsToRemove)) {
@@ -712,7 +757,7 @@ public function save_availability()
     $same_hours  = $this->input->post('same_hours') ? 1 : 0;
     $location_id = $this->location_id;
 
-    if (!$emp_id) {
+    if (!$emp_id || !$this->canAccessEmployee($emp_id)) {
         echo json_encode(["status" => "error", "message" => "Invalid employee"]);
         return;
     }
@@ -801,6 +846,10 @@ public function save_availability()
 public function get_availability_for_day()
 {
     $emp_id = $this->input->post("emp_id");
+    if (!$this->canAccessEmployee($emp_id)) {
+        echo json_encode(["status" => "error", "message" => "Not authorized"]);
+        return;
+    }
     $dayKey = $this->input->post("day_key"); // mon/tue/wed...
     $location_id = $this->location_id;
 

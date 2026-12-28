@@ -123,7 +123,7 @@ $empId = $empId ?? '';
         .av-sm{width:28px;height:28px;border-radius:50%;background:#25A69A;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;}
 
         .profile-strip{background:#1a2f52;padding:0 16px 14px;display:flex;align-items:center;gap:12px;}
-        .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #25A69A;background:#0F6E56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
+        .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #B9A3EA;background:#E4DAF8;display:flex;align-items:center;justify-content:center;color:#4B2E83;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
         .online-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
         .p-name{color:#fff;font-size:13px;font-weight:500;}
         .p-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;}
@@ -193,16 +193,19 @@ $empId = $empId ?? '';
         .qs-val{font-size:11px;font-weight:500;color:#1e293b;}
         .qs-val.green{color:#0F6E56;}
 
-        .leave-card{background:#0F6E56;border-radius:12px;padding:14px;}
-        .lc-title{color:#9FE1CB;font-size:12px;font-weight:500;margin-bottom:10px;}
+        .portal-links{display:flex;gap:8px;}
+        .portal-links a{flex:1;text-align:center;background:#E4DAF8;color:#4B2E83;border:1px solid #B9A3EA;border-radius:8px;padding:9px 6px;font-size:12px;font-weight:600;text-decoration:none;}
+        .portal-links a:hover{background:#D6C8F4;color:#4B2E83;}
+        .leave-card{background:#E4DAF8;border-radius:12px;padding:14px;}
+        .lc-title{color:#4B2E83;font-size:12px;font-weight:500;margin-bottom:10px;}
         .lc-row{margin-bottom:9px;}
         .lc-row:last-of-type{margin-bottom:0;}
         .lc-hdr{display:flex;justify-content:space-between;margin-bottom:5px;}
-        .lc-name{font-size:11px;color:#E1F5EE;}
-        .lc-val{font-size:11px;color:#fff;font-weight:500;}
-        .lc-track{height:4px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}
-        .lc-fill{height:100%;background:#5DCAA5;border-radius:10px;}
-        .apply-btn{width:100%;background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.2);border-radius:8px;padding:8px;font-size:11px;color:#E1F5EE;font-weight:500;margin-top:10px;text-align:center;cursor:pointer;}
+        .lc-name{font-size:11px;color:#4B2E83;}
+        .lc-val{font-size:11px;color:#4B2E83;font-weight:500;}
+        .lc-track{height:4px;background:#fff;border-radius:10px;overflow:hidden;}
+        .lc-fill{height:100%;background:#7C5CC4;border-radius:10px;}
+        .apply-btn{width:100%;background:#fff;border:.5px solid #B9A3EA;border-radius:8px;padding:8px;font-size:11px;color:#4B2E83;font-weight:500;margin-top:10px;text-align:center;cursor:pointer;}
 
         .offcanvas-nav .offcanvas-header{background:#1a2f52;color:#fff;}
         .offcanvas-nav .nav-link{color:#1e293b;font-size:14px;padding:12px 4px;border-bottom:.5px solid #f1f5f9;display:flex;align-items:center;gap:10px;}
@@ -250,6 +253,10 @@ $empId = $empId ?? '';
     ?>
 
     <div class="content">
+        <div class="portal-links">
+         <a href="<?= base_url('HR/Employee/employeeprofile') ?>">My Profile</a>
+         <a href="<?= base_url('HR/myRoster') ?>">My Roster</a>
+        </div>
 
         <div class="stat-row">
             <a href="<?= base_url('HR/myLeaves') ?>" class="stat-card tint-leave" style="text-decoration:none;color:inherit;"><div class="stat-label">Leave Requests</div><div class="stat-num"><?= $leaveReqCount ?></div></a>

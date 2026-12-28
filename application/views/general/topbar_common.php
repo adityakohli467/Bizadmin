@@ -46,6 +46,17 @@ foreach ($tb_settingsRoutes as $tb_k => $tb_v) {
 }
 $tb_isHr = (strcasecmp((string)$linkModule, 'HR') === 0);
 
+// Employees never pick a location, so fall back to their assigned one for display.
+$tb_locationName = $this->session->userdata('location_name');
+if (empty($tb_locationName)) {
+    $tb_locationId = $this->session->userdata('location_id');
+    if (empty($tb_locationId)) {
+        $tb_userLocations = (array) $this->session->userdata('User_location_ids');
+        $tb_locationId = reset($tb_userLocations);
+    }
+    $tb_locationName = fetchLocationNamesFromIds($tb_locationId, true);
+}
+
 // Are we on the module's dashboard landing page itself (e.g. /HR/104)?
 // Dashboard URL pattern is /Module/{system_id} with nothing after it.
 $tb_onDashboard = ($tb_systemId !== null && $tb_systemId !== ''
@@ -155,10 +166,10 @@ if ($tb_isEmployeePortal) {
             </div>
 
             <div class="d-flex align-items-center">
-                <!-- Home: always go to the checklist landing page -->
+                <!-- Home: checklist landing page; HR employees go to their own dashboard -->
                 <div class="ms-1 header-item d-none d-sm-flex">
                     <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle light-dark-mode shadow-none">
-                        <a href="<?php echo site_url('auth/checklist'); ?>" title="Home"><i class='bx bxs-home fs-22 text-white'></i></a>
+                        <a href="<?php echo $tb_isEmployeePortal ? $tb_homeUrl : site_url('auth/checklist'); ?>" title="Home"><i class='bx bxs-home fs-22 text-white'></i></a>
                     </button>
                 </div>
 
@@ -231,7 +242,7 @@ if ($tb_isEmployeePortal) {
                             <span class="text-start ms-xl-2">
                                 <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text"><?php echo ($this->session->userdata('username') != '' ? $this->session->userdata('username') : ''); ?></span>
                                 <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text">
-                                    <?php if ($this->session->userdata('location_name') != '') { ?><i class="bx bx-map"></i> <?php echo $this->session->userdata('location_name'); ?><?php } ?>
+                                    <?php if (!empty($tb_locationName)) { ?><i class="bx bx-map"></i> <?php echo htmlspecialchars($tb_locationName); ?><?php } ?>
                                 </span>
                                 <span class="d-none d-xl-block ms-1 fs-12 text-muted user-name-sub-text">
                                     <?php if ($this->session->userdata('system_id') != '') { ?><i class=" bx bx-laptop"></i> <?php echo fetchSystemNameFromId($this->session->userdata('system_id')); ?><?php } ?>

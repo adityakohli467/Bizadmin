@@ -43,7 +43,7 @@ if (!isset($ehHomeUrl) || $ehHomeUrl === '') {
     $ehHomeUrl = base_url('HR/' . $this->session->userdata('system_id'));
 }
 if (!isset($ehAvatarUrl) || $ehAvatarUrl === '') {
-    $ehAvatarUrl = base_url('HR/employees');
+    $ehAvatarUrl = base_url('HR/Employee/employeeprofile');
 }
 ?>
 <style>
