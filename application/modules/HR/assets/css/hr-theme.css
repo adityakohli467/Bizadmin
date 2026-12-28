@@ -284,3 +284,9 @@ body .pm-btn.pm-cancel:not(#x), body .swal2-actions button.swal2-cancel:not(#x) 
 }
 body .pm-btn.pm-cancel:hover:not(#x), body .swal2-actions button.swal2-cancel:hover:not(#x) { background:#d6c8f4 !important; }
 body .pm-cancel::before, body .swal2-actions button.swal2-cancel::before { content:"\2715"; font-size:12px; font-weight:700; }
+
+/* Roster shift boxes: light purple instead of green (create roster, week by area and by team member) */
+body .bg-shift-green, body .shift-cell, body .employee-row td > .space-y-1 { background-color:#E4DAF8 !important; }
+body .bg-shift-green.border-shift-border { border-color:#cfc3ee !important; }
+body .shift-cell { border-left-color:#4C38B3 !important; }
+body .employee-row td > .space-y-1 { padding:6px 8px; border-radius:8px; }
