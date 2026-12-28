@@ -82,8 +82,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-light px-3 py-1.5 text-sm" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-success px-3 py-1.5 text-sm">Recreate</button>
+                        <button type="button" class="btn btn-light px-3 py-1.5 text-sm pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success px-3 py-1.5 text-sm pm-btn">Recreate</button>
                     </div>
                 </form>
             </div>

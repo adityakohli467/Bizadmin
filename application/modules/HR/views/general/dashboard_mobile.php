@@ -428,8 +428,8 @@ include(APPPATH . 'views/general/mobile_nav_offcanvas.php');
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn text-white" style="background:#4C38B3;" id="submitLeaveRequest">
+                <button type="button" class="btn btn-secondary pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn text-white pm-btn" style="background:#4C38B3;" id="submitLeaveRequest">
                     <span class="btn-text">Submit Request</span>
                     <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                 </button>

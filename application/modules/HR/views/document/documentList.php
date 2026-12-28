@@ -107,8 +107,8 @@
                     </div>
                 </div>
                 <div class="modal-footer justify-content-end">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary submitButtonSite" onclick="addDocument()">Add</button>
+                    <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary submitButtonSite pm-btn" onclick="addDocument()">Add</button>
                 </div>
             </form>
         </div>
@@ -146,8 +146,8 @@
                     </div>
                 </div>
                 <div class="modal-footer justify-content-end">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" onclick="updateDocument()">Update</button>
+                    <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary pm-btn" onclick="updateDocument()">Update</button>
                 </div>
             </form>
         </div>
@@ -161,8 +161,8 @@
                       title: "Are you sure?",
                       icon: "warning",
                       showCancelButton: !0,
-                      confirmButtonClass: "btn btn-primary w-xs me-2 mt-2",
-                      cancelButtonClass: "btn btn-danger w-xs mt-2",
+                      confirmButtonClass: "btn btn-danger w-xs me-2 mt-2",
+                      cancelButtonClass: "btn btn-light w-xs mt-2",
                       confirmButtonText: "Yes, delete it!",
                       buttonsStyling: !1,
                       showCloseButton: !0,

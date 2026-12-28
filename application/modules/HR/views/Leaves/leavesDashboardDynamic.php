@@ -115,7 +115,7 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
         <div id="modalContent"></div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
@@ -183,8 +183,8 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-primary" id="submitAddLeave">Add Leave</button>
+        <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary pm-btn" id="submitAddLeave">Add Leave</button>
       </div>
     </div>
   </div>

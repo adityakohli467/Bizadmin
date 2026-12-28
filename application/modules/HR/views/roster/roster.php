@@ -400,9 +400,9 @@ $avatarText = $showTier ? 'T' . htmlspecialchars($empList['tier']) : (!empty($em
                                 </div>
                                 <div class="flex justify-end gap-2 mt-6">
                                     <button type="button" onclick="closeDatePicker()" 
-                                            class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">Cancel</button>
+                                            class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 pm-btn pm-cancel">Cancel</button>
                                     <button type="button" onclick="applyDateRange()" 
-                                            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Apply</button>
+                                            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 pm-btn">Apply</button>
                                 </div>
                             </div>
                         </div>
@@ -645,13 +645,11 @@ $avatarText = $showTier ? 'T' . htmlspecialchars($empList['tier']) : (!empty($em
                             <input type="hidden" id="shiftBoxName" name="shiftBoxName" value="" />
                         </div>
                         <div class="hstack gap-2 justify-content-end">
-                            <button type="button" class="btn btn-soft-danger px-3 py-1.5 text-sm" id="btn-delete-shift" data-bs-dismiss="modal">
-                                <i class="fa-solid fa-times align-bottom mr-1"></i> Close
-                            </button>
-                            <button type="button" class="btn btn-success btnAddShift px-3 py-1.5 text-sm" onclick="addEmpShift()">
+                            <button type="button" class="btn btn-soft-danger px-3 py-1.5 text-sm pm-btn pm-cancel" id="btn-delete-shift" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-success btnAddShift px-3 py-1.5 text-sm pm-btn" onclick="addEmpShift()">
                                 Add Shift
                             </button>
-                            <button type="button" class="btn btn-success btnUpdateShift px-3 py-1.5 text-sm d-none" onclick="updateEmpShift()">
+                            <button type="button" class="btn btn-success btnUpdateShift px-3 py-1.5 text-sm d-none pm-btn" onclick="updateEmpShift()">
                                 Update Shift
                             </button>
                         </div>
@@ -682,8 +680,8 @@ $avatarText = $showTier ? 'T' . htmlspecialchars($empList['tier']) : (!empty($em
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-light px-3 py-1.5 text-sm" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-success px-3 py-1.5 text-sm">Recreate</button>
+                        <button type="button" class="btn btn-light px-3 py-1.5 text-sm pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success px-3 py-1.5 text-sm pm-btn">Recreate</button>
                     </div>
                 </form>
             </div>

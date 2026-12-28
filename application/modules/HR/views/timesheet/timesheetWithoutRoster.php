@@ -473,10 +473,8 @@ $monday->modify('-6 days');
         <!-- FOOTER -->
         <div class="p-6 flex-shrink-0 border-t border-gray-200">
             <div class="flex justify-end space-x-3">
-                <button class="close-modal px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50">
-                    Cancel
-                </button>
-                <button id="saveTaskBtn" class="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium">
+                <button class="close-modal px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 pm-btn pm-cancel">Cancel</button>
+                <button id="saveTaskBtn" class="px-6 py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium pm-btn">
                     Save Tasks
                 </button>
             </div>
@@ -568,7 +566,7 @@ $monday->modify('-6 days');
 
             <div class="text-center pt-6">
                 <button onclick="document.getElementById('help-modal').classList.add('hidden'); document.getElementById('help-modal').classList.remove('flex')"
-                        class="px-8 py-3 bg-indigo-700 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-lg">
+                        class="px-8 py-3 bg-indigo-700 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-lg pm-btn">
                     Got it! Close Help
                 </button>
             </div>
@@ -597,8 +595,8 @@ $monday->modify('-6 days');
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-light px-3 py-1.5 text-sm" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-success px-3 py-1.5 text-sm">Recreate</button>
+                        <button type="button" class="btn btn-light px-3 py-1.5 text-sm pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success px-3 py-1.5 text-sm pm-btn">Recreate</button>
                     </div>
                 </form>
             </div>
@@ -617,8 +615,8 @@ $monday->modify('-6 days');
       </p>
     </div>
     <div class="p-4 border-t flex justify-end gap-3">
-      <button id="confirmRemoveCancel" class="px-4 py-2 rounded border border-gray-300">Cancel</button>
-      <button id="confirmRemoveYes" class="px-4 py-2 bg-red-500 text-white rounded">Yes, remove</button>
+      <button id="confirmRemoveCancel" class="px-4 py-2 rounded border border-gray-300 pm-btn pm-cancel">Cancel</button>
+      <button id="confirmRemoveYes" class="px-4 py-2 bg-red-500 text-white rounded pm-btn">Yes, remove</button>
     </div>
   </div>
 </div>

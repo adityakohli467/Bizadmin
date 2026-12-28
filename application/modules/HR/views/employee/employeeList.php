@@ -475,9 +475,9 @@
                                                             </form>
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <button type="button" class="btn btn-orange" data-bs-dismiss="modal">Close</button>
-                                                             <button type="button" class="btn btn-secondary save" onclick="onboardNewEmployee('save')">Save</button>
-                                                            <button type="button" class="btn btn-success onboard" onclick="onboardNewEmployee('onboard')">Onboard and send email</button>
+                                                            <button type="button" class="btn btn-orange pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                                                             <button type="button" class="btn btn-secondary save pm-btn" onclick="onboardNewEmployee('save')">Save</button>
+                                                            <button type="button" class="btn btn-success onboard pm-btn" onclick="onboardNewEmployee('onboard')">Onboard and send email</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -495,13 +495,11 @@
                                                         <p class="text-black fs-15 mb-4">Deleting an employee will make the employee profile inactive.  </p>
                                                         <div class="hstack gap-2 justify-content-center remove">
                                                             <button
-                                                                class="btn btn-link link-success fw-medium text-decoration-none"
-                                                                data-bs-dismiss="modal"><i
-                                                                    class="ri-close-line me-1 align-middle"></i>
-                                                                Close</button>
+                                                                class="btn btn-link link-success fw-medium text-decoration-none pm-btn pm-cancel"
+                                                                data-bs-dismiss="modal">Cancel</button>
                                                                 <input class="deletedRecordEmpId" type="hidden">
                                                                 <input class="deletedRecordUserId" type="hidden">
-                                                            <button class="btn btn-danger" id="delete-record">Yes,
+                                                            <button class="btn btn-danger pm-btn" id="delete-record">Yes,
                                                                 Delete It</button>
                                                         </div>
                                                     </div>

@@ -963,12 +963,10 @@
             </div>
             <div class="flex justify-end gap-2 mt-4">
                 <button onclick="closeCommentModal()" 
-                        class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
-                    Cancel
-                </button>
+                        class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 pm-btn pm-cancel">Cancel</button>
                 <button onclick="saveComment()" 
                         id="saveCommentBtn"
-                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 pm-btn">
                     <i class="fa-solid fa-save mr-1"></i>
                     Save Comment
                 </button>

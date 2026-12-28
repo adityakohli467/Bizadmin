@@ -61,13 +61,11 @@
                                                             all of the information from our database.</p>
                                                         <div class="hstack gap-2 justify-content-center remove">
                                                             <button
-                                                                class="btn btn-link link-success fw-medium text-decoration-none"
-                                                                data-bs-dismiss="modal"><i
-                                                                    class="ri-close-line me-1 align-middle"></i>
-                                                                Close</button>
+                                                                class="btn btn-link link-success fw-medium text-decoration-none pm-btn pm-cancel"
+                                                                data-bs-dismiss="modal">Cancel</button>
                                                                 <input class="deletedRecordId" type="hidden">
                                                              
-                                                            <button class="btn btn-danger" id="delete-record">Yes,
+                                                            <button class="btn btn-danger pm-btn" id="delete-record">Yes,
                                                                 Delete It</button>
                                                         </div>
                                                     </div>

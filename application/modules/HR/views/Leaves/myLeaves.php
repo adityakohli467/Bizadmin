@@ -155,8 +155,8 @@ foreach ($leaves as $lv) {
             </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" id="submitApplyLeave" class="btn btn-primary"><i class="ri-send-plane-fill"></i> <span class="btn-label">Submit Request</span></button>
+        <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" id="submitApplyLeave" class="btn btn-primary pm-btn"><i class="ri-send-plane-fill"></i> <span class="btn-label">Submit Request</span></button>
       </div>
     </div>
   </div>

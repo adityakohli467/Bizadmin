@@ -113,8 +113,8 @@
                                                     </div>
                                                     <div class="modal-footer" style="display: block;">
                                                         <div class="hstack gap-2 justify-content-end">
-                                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                                            <button type="button" class="btn btn-green submitButtonSite" onclick="addSite()">Add </button>
+                                                            <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                                                            <button type="button" class="btn btn-green submitButtonSite pm-btn" onclick="addSite()">Add </button>
                                                         </div>
                                                     </div>
                                                 </form>
@@ -150,8 +150,8 @@
                                                     </div>
                                                     <div class="modal-footer" style="display: block;">
                                                         <div class="hstack gap-2 justify-content-end">
-                                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                                            <button type="button" class="btn btn-green submitButtonSite" onclick="updateSite()">Save </button>
+                                                            <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                                                            <button type="button" class="btn btn-green submitButtonSite pm-btn" onclick="updateSite()">Save </button>
                                                         </div>
                                                     </div>
                                                 </form>
@@ -169,8 +169,8 @@
                       title: "Are you sure?",
                       icon: "warning",
                       showCancelButton: !0,
-                      confirmButtonClass: "btn btn-primary w-xs me-2 mt-2",
-                      cancelButtonClass: "btn btn-danger w-xs mt-2",
+                      confirmButtonClass: "btn btn-danger w-xs me-2 mt-2",
+                      cancelButtonClass: "btn btn-light w-xs mt-2",
                       confirmButtonText: "Yes, delete it!",
                       buttonsStyling: !1,
                       showCloseButton: !0,

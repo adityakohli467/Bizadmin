@@ -132,7 +132,7 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                         <label for="memoComments" class="form-label">Comments:</label>
                         <textarea class="form-control mb-2" name="memoComments" id="memoComments" rows="3" placeholder="Enter message"></textarea>
                         <div class="text-end">
-                            <button type="button" class="btn btn-success" onclick="addMemoComments(this)"><i class="ri-send-plane-2-fill align-bottom"></i> Reply</button>
+                            <button type="button" class="btn btn-success pm-btn" onclick="addMemoComments(this)"><i class="ri-send-plane-2-fill align-bottom"></i> Reply</button>
                         </div>
                     </form>
                     <?php } ?>
@@ -190,10 +190,10 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal"><i class="ri-delete-back-2-fill"></i> Discard</button>
+                    <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
 
                     <div class="btn-group">
-                        <button type="button" class="btn btn-success sendMemoBtn"><i class="ri-send-plane-fill"></i> Send</button>
+                        <button type="button" class="btn btn-success sendMemoBtn pm-btn"><i class="ri-send-plane-fill"></i> Send</button>
                        
                         <!--<ul class="dropdown-menu dropdown-menu-end">-->
                         <!--    <li><a class="dropdown-item" href="#"><i class="ri-timer-line text-muted me-1 align-bottom"></i> Schedule Send</a></li>-->
@@ -220,8 +220,8 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                         </div>
                     </div>
                     <div class="d-flex gap-2 justify-content-center mt-4 mb-2">
-                        <button type="button" class="btn w-sm btn-light" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn w-sm btn-danger " id="delete-record">Yes, Delete It!</button>
+                        <button type="button" class="btn w-sm btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn w-sm btn-danger  pm-btn" id="delete-record">Yes, Delete It!</button>
                     </div>
                 </div>
 

@@ -1786,8 +1786,8 @@
                                 </form>
                             </div>
                             <div class="modal-footer">
-                                <a href="javascript:void(0);" class="btn btn-link link-success shadow-none fw-medium" data-bs-dismiss="modal"><i class="ri-close-line me-1 align-middle"></i> Close</a>
-                                <button type="button" class="btn btn-primary leaveRequestBtn" onclick="requestLeave()">Request Leave</button>
+                                <a href="javascript:void(0);" class="btn btn-link link-success shadow-none fw-medium pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</a>
+                                <button type="button" class="btn btn-primary leaveRequestBtn pm-btn" onclick="requestLeave()">Request Leave</button>
                             </div>
                         </div>
                     </div>

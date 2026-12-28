@@ -441,8 +441,8 @@
                  </form>
              </div>
              <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200">
-                 <button type="button" class="leave-modal-close px-4 py-2 text-sm rounded-lg" style="background:#fff;border:1px solid #d1d5db;color:#374151;">Cancel</button>
-                 <button type="button" id="submitLeaveRequest" class="px-4 py-2 text-white text-sm rounded-lg" style="background:#4C38B3;">
+                 <button type="button" class="leave-modal-close px-4 py-2 text-sm rounded-lg pm-btn pm-cancel" style="background:#fff;border:1px solid #d1d5db;color:#374151;">Cancel</button>
+                 <button type="button" id="submitLeaveRequest" class="px-4 py-2 text-white text-sm rounded-lg pm-btn" style="background:#4C38B3;">
                      <span class="btn-text"><i class="fa-solid fa-paper-plane mr-2"></i>Submit Request</span>
                      <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                  </button>

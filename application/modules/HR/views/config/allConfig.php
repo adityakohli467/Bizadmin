@@ -606,9 +606,9 @@
                                                            
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                                            <button type="button" class="btn btn-primary createStressProfileBtn" onclick="createStressProfile()">Create</button>
-                                                            <button type="button" class="btn btn-primary updateStressProfileBtn d-none" onclick="updateStressProfile(this)">Update</button>
+                                                            <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                                                            <button type="button" class="btn btn-primary createStressProfileBtn pm-btn" onclick="createStressProfile()">Create</button>
+                                                            <button type="button" class="btn btn-primary updateStressProfileBtn d-none pm-btn" onclick="updateStressProfile(this)">Update</button>
                                                         </div>
                                                     </div><!-- /.modal-content -->
                                                 </div><!-- /.modal-dialog -->
@@ -649,9 +649,9 @@
                                            </form>
                                            </div>
                                           <div class="modal-footer">
-                                          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                          <button type="button" class="btn btn-primary addLeaveTypeBtn" onclick="addLeaveType()">Create</button>
-                                          <button type="button" class="btn btn-primary updateLeaveTypeBtn d-none" onclick="updateLeaveType(this)">Update</button>
+                                          <button type="button" class="btn btn-light pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                                          <button type="button" class="btn btn-primary addLeaveTypeBtn pm-btn" onclick="addLeaveType()">Create</button>
+                                          <button type="button" class="btn btn-primary updateLeaveTypeBtn d-none pm-btn" onclick="updateLeaveType(this)">Update</button>
                                              </div>
                                                     </div><!-- /.modal-content -->
                                                 </div><!-- /.modal-dialog -->
@@ -668,14 +668,12 @@
                                                        
                                                         <div class="hstack gap-2 justify-content-center remove">
                                                             <button
-                                                                class="btn btn-link link-success fw-medium text-decoration-none"
-                                                                data-bs-dismiss="modal"><i
-                                                                    class="ri-close-line me-1 align-middle"></i>
-                                                                Close</button>
+                                                                class="btn btn-link link-success fw-medium text-decoration-none pm-btn pm-cancel"
+                                                                data-bs-dismiss="modal">Cancel</button>
                                                             
                                                                 <input class="deletedRecordId" type="hidden">
                                                                 <input class="deletedtableName" type="hidden">
-                                                            <button class="btn btn-danger" id="delete-record" onclick="deleteRowRecord(this)">Yes,
+                                                            <button class="btn btn-danger pm-btn" id="delete-record" onclick="deleteRowRecord(this)">Yes,
                                                                 Delete It</button>
                                                         </div>
                                                     </div>

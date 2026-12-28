@@ -90,8 +90,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light px-3 py-1.5 text-sm" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-success px-3 py-1.5 text-sm">Recreate</button>
+                    <button type="button" class="btn btn-light px-3 py-1.5 text-sm pm-btn pm-cancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success px-3 py-1.5 text-sm pm-btn">Recreate</button>
                 </div>
             </form>
         </div>
@@ -158,8 +158,8 @@ $(document).on("click", ".remove-item-btn", function(e) {
         title: "Are you sure?",
         icon: "warning",
         showCancelButton: true,
-        confirmButtonClass: "btn btn-primary w-xs me-2 mt-2",
-        cancelButtonClass: "btn btn-danger w-xs mt-2",
+        confirmButtonClass: "btn btn-danger w-xs me-2 mt-2",
+        cancelButtonClass: "btn btn-light w-xs mt-2",
         confirmButtonText: "Yes, delete it!",
         buttonsStyling: false,
         showCloseButton: true,

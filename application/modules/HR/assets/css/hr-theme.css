@@ -268,3 +268,19 @@ body #confirmRemoveCancel:hover,
 body :is(#commentModal,#datePickerModal) button[class*="bg-gray"]:hover { background:#d6c8f4 !important; }
 body .modal .modal-body .remove .btn { min-height:42px; margin:0; border-radius:10px !important; }
 body .modal .modal-body .btn.btn-danger:not(#x) { min-height:42px; margin:0; padding:9px 22px !important; border-radius:10px !important; font-size:13px !important; }
+
+/* roster team list initials: orange-300 is remapped to light purple above, so the text must be dark */
+body .rounded-full.bg-orange-300.text-white { background-color:#E4DAF8 !important; color:#4B2E83 !important; font-weight:600; }
+
+/* ---------- Popup buttons: every footer button the same size, every Cancel / Close alike ---------- */
+body .pm-btn.pm-btn:not(.d-none):not(#x), body .swal2-actions button.swal2-styled:not(#x), body .swal2-actions button.btn:not(#x) {
+    display:inline-flex !important; align-items:center; justify-content:center; gap:6px;
+    height:42px !important; min-height:42px; min-width:130px; margin:0 !important; padding:0 22px !important;
+    border-radius:10px !important; font-size:13px !important; font-weight:600 !important; line-height:1 !important; vertical-align:middle;
+}
+body .swal2-actions { gap:10px; }
+body .pm-btn.pm-cancel:not(#x), body .swal2-actions button.swal2-cancel:not(#x) {
+    background:#E4DAF8 !important; border:1px solid #cfc3ee !important; color:#3D2C91 !important; text-decoration:none !important; box-shadow:none !important;
+}
+body .pm-btn.pm-cancel:hover:not(#x), body .swal2-actions button.swal2-cancel:hover:not(#x) { background:#d6c8f4 !important; }
+body .pm-cancel::before, body .swal2-actions button.swal2-cancel::before { content:"\2715"; font-size:12px; font-weight:700; }
