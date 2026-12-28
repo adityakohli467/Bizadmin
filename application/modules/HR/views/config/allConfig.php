@@ -1,7 +1,13 @@
 <div class="main-content hr-form">
             <div class="page-content">
                 <div class="container-fluid">
-                    <h1 class="hr-title">Settings</h1>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h1 class="hr-title mb-0">Settings</h1>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="/HR/sites" class="btn btn-primary"><i class="ri-map-pin-line me-1"></i> Manage Sites</a>
+                            <a href="/HR/prep" class="btn btn-primary"><i class="ri-restaurant-line me-1"></i> Manage Prep Areas</a>
+                        </div>
+                    </div>
                    <div class="row">
                        <div class="col-md-3 col-lg-2 col-xl-2">
                          <div class="card h-100">
@@ -121,52 +127,44 @@
                                                    
                               </div>
                              <div class="tab-pane fade" id="docsSettings" role="tabpanel" aria-labelledby="docsSettings-tab">
-                               
-                               <div class="row">
-                             <div class="col-lg-6 col-md-12">
-                                  <small>* choose pdf,jpeg,jpg file and click upload button</small>
-                               <form role="form" id="policiesForm" method="post" action="" enctype="multipart/form-data">
-                                   <input type="hidden" name="file_type" value="policy">
-                                 <label class="label-control">Policies</label>  
-        				        <input type="file" id="policyfile" name="userfile[]" class="form-control" multiple>
-        				       
-	 <input type="button" class="btn btn-success uploadConfigFile" value="Upload" data-formId="policiesForm" data-inputId="policyfile">
-	 
-	 <?php if(isset($uploadedFiles) && !empty($uploadedFiles)){  ?>
-    <?php foreach($uploadedFiles as $uploadedFile) {  ?>
-  <?php if($uploadedFile['metaData'] == 'policy') { $attachment = unserialize($uploadedFile['data']);  ?>   
-    <a href="<?php echo base_url().'uploaded_files/'.$this->tenantIdentifier.'/HR/OtherFiles/'.$attachment[0] ?>" target="_blank" class="btn btn-orange my-3">View Policy File</a>
-     <?php } ?>
-     <?php } ?>
-   <?php } ?>
-                				 </form>
-                			 </div>
-                			 
-                			  <div class="col-lg-6 col-md-12">
-                			       <small>* choose pdf,jpeg,jpg file and click upload button</small>
-                               <form role="form" id="inductionFileForm" method="post" action="" enctype="multipart/form-data">
-                                 <input type="hidden" name="file_type" value="induction">
-                                 <label class="label-control">Induction File</label>  
-        				        <input type="file" id="inductionfile" name="userfile[]" class="form-control" multiple>
-						        <input type="button" data-formId="inductionFileForm" data-inputId="inductionfile" class="btn btn-success uploadConfigFile" value="Upload">
-                				 
-   <?php if(isset($uploadedFiles) && !empty($uploadedFiles)){ ?>
-    <?php foreach($uploadedFiles as $uploadedFile) {  ?>
-  <?php if($uploadedFile['metaData'] == 'induction') { $attachment = unserialize($uploadedFile['data']);  ?>   
-  <?php if(isset($attachment) && !empty($attachment)){ ?>
-    <a href="<?php echo base_url().'uploaded_files/'.$this->tenantIdentifier.'/HR/OtherFiles/'.$attachment[0] ?>" target="_blank" class="btn  btn-orange my-3">View Induction File</a>
-     <?php } ?>
-     <?php } ?>
-     <?php } ?>
-   <?php }else { ?>
-    <p><small>Refresh page to view already upladed document</small></p>
-    <?php } ?> 
-    </form>
-                			 </div>
-                				 
-                				 </div>
-                                                   
-                              </div>   
+                                <h5 class="mb-1 text-black">Onboarding Documents</h5>
+                                <p class="settings-help">Upload the documents every new employee must read. They appear on the <strong>Policies</strong> step of the employee onboarding form, where the employee ticks that they have read and agreed. Uploading a new file replaces the current one.</p>
+                                <div class="row g-3">
+                                <?php
+                                $onboardingDocs = [
+                                    'induction' => ['Staff Induction Manual', 'Your welcome and training guide for new staff.', 'inductionFileForm', 'inductionfile'],
+                                    'policy'    => ['Company Policies and Procedures', 'Workplace rules, e.g. code of conduct, health and safety.', 'policiesForm', 'policyfile'],
+                                ];
+                                foreach ($onboardingDocs as $docType => $doc) :
+                                    $currentFile = '';
+                                    foreach ((array) (isset($uploadedFiles) ? $uploadedFiles : []) as $uploadedFile) {
+                                        if ($uploadedFile['metaData'] == $docType) {
+                                            $attachment = @unserialize($uploadedFile['data']);
+                                            if (!empty($attachment[0])) { $currentFile = $attachment[0]; }
+                                        }
+                                    }
+                                ?>
+                                    <div class="col-lg-6">
+                                        <form class="doc-card" id="<?php echo $doc[2]; ?>" method="post" enctype="multipart/form-data">
+                                            <input type="hidden" name="file_type" value="<?php echo $docType; ?>">
+                                            <h6 class="doc-card-title"><?php echo $doc[0]; ?></h6>
+                                            <p class="settings-help"><?php echo $doc[1]; ?></p>
+                                            <div class="doc-current">
+                                                <?php if ($currentFile !== '') : ?>
+                                                    <span><i class="ri-file-text-line me-1"></i> <?php echo htmlspecialchars($currentFile); ?></span>
+                                                    <a href="<?php echo base_url().'uploaded_files/'.$this->tenantIdentifier.'/HR/OtherFiles/'.rawurlencode($currentFile); ?>" target="_blank" class="btn btn-sm btn-primary">View</a>
+                                                <?php else : ?>
+                                                    <span>No file uploaded yet</span>
+                                                <?php endif; ?>
+                                            </div>
+                                            <label class="form-label" for="<?php echo $doc[3]; ?>">Choose a file (PDF, JPG or PNG, up to 8 MB)</label>
+                                            <input type="file" id="<?php echo $doc[3]; ?>" name="userfile[]" class="form-control mb-3" accept=".pdf,.jpg,.jpeg,.png">
+                                            <button type="button" class="btn btn-primary uploadConfigFile" data-formid="<?php echo $doc[2]; ?>" data-inputid="<?php echo $doc[3]; ?>">Upload</button>
+                                        </form>
+                                    </div>
+                                <?php endforeach; ?>
+                                </div>
+                              </div>
                              <div class="tab-pane fade" id="leaveSettings" role="tabpanel" aria-labelledby="leaveSettings-tab">
                             <div class="row">
                             <div class="col"></div>  
@@ -209,7 +207,8 @@
                              <form  method="post" class="form-horizontal" id="positionSettingsForm">
                             <div class="row">       
                           <div class="col-md-6 col-sm-12">
-                         <label for="sort_order" class="form-label fw-semibold">Add Position Name</label>
+                         <h5 class="mb-1 text-black">Positions</h5>
+                         <p class="settings-help">Positions are the job roles in your business, such as Barista or Chef. Mark each one as BOH (back of house) or FOH (front of house). Once saved, they can be picked on an employee's profile (primary position and pay rates), in rosters when assigning shifts, when sending memos and on contractor records.</p>
                  
                       <table class="table table-bordered mt-3" id="notificationMailTable">
                      <tbody>
@@ -261,7 +260,8 @@
                              <form  method="post" class="form-horizontal" id="payrollTypeSettingsForm">
                             <div class="row">       
                           <div class="col-md-6 col-sm-12">
-                         <label for="sort_order" class="form-label fw-semibold">Add Payroll Type</label>
+                         <h5 class="mb-1 text-black">Payroll Types</h5>
+                         <p class="settings-help">A payroll type is a name for a pay rate, such as "Level 1 Weekend". Once saved, it appears in the <strong>Payroll Type</strong> dropdown beside each pay rate on an employee's profile. It is only a label and does not change the rate or how pay is calculated.</p>
                  
                       <table class="table table-bordered mt-3" id="notificationMailTable">
                      <tbody>
@@ -279,9 +279,11 @@
                <?php }  else {   ?>
                  <tr>
                     <td class="gap-2 d-flex">
-                    <input type="text" name="name[]" class="form-control" placeholder="Enter payroll type name" autocomplete="off" required />
+                    <input type="hidden" name="id[]" value="">
+                    <input type="text" name="name[]" class="form-control" placeholder="Enter payroll type name" autocomplete="off" />
                     </td>
                     <td><button class="btn btn-success add-Payrolltyperow" type="button">+</button></td>
+                    <td><button type="button" class="btn btn-danger remove-Payrolltyperow">-</button></td>
                 </tr>  
                <?php  } ?>
                
@@ -351,6 +353,19 @@
            id="customSwitchsizesm" 
            data-config-key="location_capture_toggle" 
            <?php echo (isset($generalConfigData['location_capture_toggle']) && $generalConfigData['location_capture_toggle'] === '1') ? 'checked' : ''; ?>>
+</div>    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Enable tier</br>
+                                                <small>Shows the Tier field on the employee profile and Add Employee form. When disabled the field is hidden; saved tiers are kept.</small>
+                                                </td>
+                                                <td>
+                                               <div class="form-check form-switch mb-3" dir="ltr">
+    <input type="checkbox" 
+           class="form-check-input config-toggle" 
+           data-config-key="tier_toggle" 
+           <?php echo !empty($tierEnabled) ? 'checked' : ''; ?>>
 </div>    
                                                 </td>
                                             </tr>
@@ -591,7 +606,7 @@
                                                            
                                                         </div>
                                                         <div class="modal-footer">
-                                                            <a href="javascript:void(0);" class="btn btn-link link-success shadow-none fw-medium" data-bs-dismiss="modal"><i class="ri-close-line me-1 align-middle"></i> Close</a>
+                                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
                                                             <button type="button" class="btn btn-primary createStressProfileBtn" onclick="createStressProfile()">Create</button>
                                                             <button type="button" class="btn btn-primary updateStressProfileBtn d-none" onclick="updateStressProfile(this)">Update</button>
                                                         </div>
@@ -602,7 +617,7 @@
                                                 <div class="modal-dialog modal-xl">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
-                                                           <h5 class="modal-title text-black fw-bold">Add Leave Type</h5>
+                                                           <h5 class="modal-title text-black fw-bold leaveModalTitle">Add Leave Type</h5>
                                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                         </div>
                                                         <div class="modal-body">
@@ -618,14 +633,14 @@
                                             </div>
                                             
                                             <div class="col-xxl-3 col-md-6">
-                                                <div class="form-check mb-3">
+                                                <div>
                                                 <label for="entitlements" class="form-label">Number of entitlements</label>
                                                  <input class="form-control" type="text" id="entitlements" name="entitlements">
                                             </div>
                                             </div>
 
                                             <div class="col-xxl-3 col-md-6">
-                                                <div class="form-check mb-3">
+                                                <div class="form-check settings-inline-check">
                                                  <input class="form-check-input" type="checkbox" id="is_paid" name="is_paid">
                                                  <label class="form-check-label" for="is_paid">Paid Leave</label>
                                             </div>
@@ -634,7 +649,7 @@
                                            </form>
                                            </div>
                                           <div class="modal-footer">
-                                          <a href="javascript:void(0);" class="btn btn-link link-success shadow-none fw-medium" data-bs-dismiss="modal"><i class="ri-close-line me-1 align-middle"></i> Close</a>
+                                          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
                                           <button type="button" class="btn btn-primary addLeaveTypeBtn" onclick="addLeaveType()">Create</button>
                                           <button type="button" class="btn btn-primary updateLeaveTypeBtn d-none" onclick="updateLeaveType(this)">Update</button>
                                              </div>
@@ -688,7 +703,7 @@
      $('form').on('click', '.remove-row, .remove-Positionrow,.remove-Payrolltyperow', function () {
      const row = $(this).closest('tr');
      // keep one position row on screen, otherwise there is no "+" left to add with
-     if ($(this).hasClass('remove-Positionrow') && row.siblings('tr').length === 0) {
+     if ($(this).is('.remove-Positionrow, .remove-Payrolltyperow') && row.siblings('tr').length === 0) {
          row.find('input').val('');
          return;
      }
@@ -711,7 +726,7 @@
             
              $('form').on('click', '.add-Payrolltyperow', function () {
              let newRow = '<tr>';
-             newRow +='<td class="gap-2 d-flex"><input type="text" name="name[]" class="form-control " placeholder="Enter payroll type name" autocomplete="off"  />';
+             newRow +='<td class="gap-2 d-flex"><input type="hidden" name="id[]" value=""><input type="text" name="name[]" class="form-control " placeholder="Enter payroll type name" autocomplete="off"  />';
              newRow +='</td><td><button type="button" class="btn btn-success add-Payrolltyperow">+</button></td><td><button type="button" class="btn btn-danger remove-Payrolltyperow">-</button></td></tr>';
                 $(this).closest('tr').after(newRow);
             });
@@ -748,43 +763,40 @@
       }, 2500);
    }
    
-  $('.uploadConfigFile').click(function(e){
-     let err=0;
-     let formId = $(this).data('formid');
-     let fileInputId = $(this).data('inputid');
+  $('.uploadConfigFile').click(function(){
      let self = $(this);
-     console.log("id","#"+fileInputId)
-     if($("#"+fileInputId).val() == "") { err=1; }
-     
-    if(err == '0'){
-        $(this).val("Uploading..."); 
-       let formData = new FormData($("#"+formId)[0]);
-           $.ajax({
-            type: "POST",
-            url: '/HR/uploadConfigFiles',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response){
-        	    let res = JSON.parse(response)
-        	     console.log("res=",res)
-        	    if(res?.status=='success'){
-        	        console.log("res",res)
-		         self.val("File Uploaded"); 
-		        }
-		        else{
-		        alert("Some error occured,Please refresh page and try again.")
-		        } 
-        	},
-            error: function (xhr, status, error) {
-                console.error(error);
+     if($("#"+self.data('inputid')).val() == "") { alert('Please select a file to upload'); return; }
+     self.prop('disabled', true).text('Uploading...');
+     $.ajax({
+        type: "POST",
+        url: '/HR/uploadConfigFiles',
+        data: new FormData($("#"+self.data('formid'))[0]),
+        processData: false,
+        contentType: false,
+        dataType: 'json',
+        success: function(res){
+            if(res.status == 'success'){
+                window.location.hash = 'docsSettings';
+                window.location.reload();
+                return;
             }
-        });
-        e.preventDefault();
-    }
-    else{ alert('Please select file to upload'); return false; }
-	}); 
-	
+            alert(res.message);
+            self.prop('disabled', false).text('Upload');
+        },
+        error: function(){
+            alert('Some error occurred, please refresh the page and try again.');
+            self.prop('disabled', false).text('Upload');
+        }
+     });
+  });
+  // come back to the same tab after a reload
+  $(function(){
+      if(window.location.hash){
+          let tabLink = document.querySelector('#v-pills-tab a[href="' + window.location.hash + '"]');
+          if(tabLink){ bootstrap.Tab.getOrCreateInstance(tabLink).show(); }
+      }
+  });
+
 	function addLeaveType(){
        if($("#leaveTypeName").val() ==''){
          alert("Please enter leave type name");
@@ -869,8 +881,17 @@
            "url" : "/HR/Config/addPayrollType",
            "method" :"post",
            "data" :formData,
+           "dataType" :"json",
            "success" :function(response){
-             $(".savePayrollSettingsBtn").html('Save');;
+             $('#payrollTypeSettingsForm input[name="id[]"]').each(function(i){
+                 $(this).val(response.ids[i]);
+             });
+             $(".savePayrollSettingsBtn").html('Saved');
+             setTimeout(function(){ $(".savePayrollSettingsBtn").html('Save'); }, 1500);
+           },
+           "error" :function(){
+             $(".savePayrollSettingsBtn").html('Save');
+             alert('Payroll types could not be saved. Please try again.');
            }
        });  
   }
@@ -884,11 +905,14 @@
     } else {
         $("#is_paid").prop('checked', false); // Remove attr checked
     }
+     $('.leaveModalTitle').text('Edit Leave Type');
      $('.updateLeaveTypeBtn').removeClass('d-none');
      $('.addLeaveTypeBtn').addClass('d-none');
     $('.addEditLeaveModal').modal('show');
 }
 function addNewLeave(){
+$('.leaveModalTitle').text('Add Leave Type');
+$("#leaveId").val('');
 $("#leaveForm")[0].reset();    
 $('.updateLeaveTypeBtn').addClass('d-none');
 $('.addLeaveTypeBtn').removeClass('d-none');    

@@ -272,6 +272,23 @@ class Employee_model extends CI_Model{
         $this->tenantDb->query($sql);
         return  $this->tenantDb->insert_id();
 	}
+
+	// HR > Settings > General Config > Enable tier. Until the switch is first
+	// saved it follows tier-based payroll, so those sites keep the field.
+	public function isTierEnabled($locationId)
+	{
+		$settings = array();
+		foreach (array('tier_toggle', 'superannuation') as $key) {
+			$row = $this->tenantDb->select('data')
+				->where(array('configureFor' => $key, 'location' => $locationId))
+				->get('HR_configuration')->row_array();
+			$settings[$key] = !empty($row['data']) ? json_decode($row['data'], true) : null;
+		}
+		if (isset($settings['tier_toggle']['value'])) {
+			return $settings['tier_toggle']['value'] == '1';
+		}
+		return !empty($settings['superannuation']['enable_tier_payroll']);
+	}
 }
 	
 	?>

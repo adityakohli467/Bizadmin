@@ -155,7 +155,7 @@ body .flatpickr-current-month .flatpickr-monthDropdown-months { background:var(-
 
 /* Save / Cancel / Back */
 body .emp-form-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid #e5e7eb; }
-body .hr-form .emp-form-footer .btn, body .hr-form .emp-page-head .btn, body .modal .modal-footer .btn {
+body .hr-form .emp-form-footer .btn:not(.d-none), body .hr-form .emp-page-head .btn:not(.d-none), body .modal .modal-footer .btn:not(.d-none) {
     display:inline-flex !important; align-items:center; justify-content:center; gap:4px;
     float:none; width:auto; max-width:none; min-width:120px; min-height:42px; margin:0;
     padding:9px 22px !important; border-radius:10px !important; font-size:13px !important; font-weight:600 !important;
@@ -237,3 +237,11 @@ body .modal .modal-content .modal-header.bg-white { background-color:#fff !impor
 body .modal .modal-content .modal-header.bg-white .btn-close { filter:none !important; }
 body #datePickerModal h3 { margin-top:-20px !important; }
 body #datePickerModal > div > div { margin-top:0 !important; }
+
+/* ---------- Settings page ---------- */
+body .settings-help { color:#6b7280; font-size:13px; line-height:1.55; margin-bottom:14px; }
+body .doc-card { height:100%; border:1px solid #e5e7eb; background:#F4F1FA; padding:18px 20px; }
+body .doc-card-title { font-size:15px; font-weight:700; color:#1a2f52; margin-bottom:4px; }
+body .doc-current { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#fff; border:1px dashed #cfc3ee; padding:10px 12px; margin-bottom:14px; font-size:13px; word-break:break-all; }
+@media (min-width:768px) { body .modal .settings-inline-check { margin-top:36px; } }
+body .hr-form #v-pills-tabContent .table thead th { color:#fff !important; }

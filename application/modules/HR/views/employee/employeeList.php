@@ -126,7 +126,7 @@
                         <label class="form-check-label"><i class="bx bx-chevron-down"></i></label>
                       </div>
                     </th>
-                    <td><a class="first_name" href="/HR/Employee/edit/<?php echo $empList['emp_id']; ?>"><?php echo $empList['name']; ?></a><?php if (!empty($empList['tier'])) { ?> <span class="badge bg-info-subtle text-info">(Tier <?php echo htmlspecialchars($empList['tier']); ?>)</span><?php } ?></td>
+                    <td><a class="first_name" href="/HR/Employee/edit/<?php echo $empList['emp_id']; ?>"><?php echo $empList['name']; ?></a><?php if (!empty($tierEnabled) && !empty($empList['tier'])) { ?> <span class="badge bg-info-subtle text-info">(Tier <?php echo htmlspecialchars($empList['tier']); ?>)</span><?php } ?></td>
                     <!-- removing this line wont send onboarding mail so do not remove this or modify send onboaridng mail code in JS at bottom of this page -->
                     <td><a class="email" href="/HR/Employee/edit/<?php echo $empList['emp_id']; ?>"><?php echo $empList['email']; ?></a></td>
                     <td><?php
@@ -437,6 +437,7 @@
                                
                                     
                                     
+                                                <?php if (!empty($tierEnabled)) { ?>
                                                 <div class="mb-3 col-lg-6 col-md-6 col-sm-12">
                                                     <label for="tier" class="form-label">Tier</label>
                                                     <select class="form-select" name="tier" id="tier">
@@ -444,6 +445,7 @@
                                                         <option value="2">Tier 2</option>
                                                     </select>
                                                 </div>
+                                                <?php } ?>
                                           
                                             
                                     

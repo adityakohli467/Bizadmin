@@ -170,6 +170,7 @@ class Employees extends MY_Controller {
 // 	  echo "<pre>"; print_r($data['activeContractorLists']); exit;
 	 
       $this->load->view('general/header');
+	  $data['tierEnabled'] = $this->employee_model->isTierEnabled($this->location_id);
 	  $this->load->view('employee/employeeList',$data);
 	  $this->load->view('general/footer');    
 	  }
@@ -272,7 +273,8 @@ class Employees extends MY_Controller {
         ? json_decode($onboardingTabsCfg[0]['data'], true) : [];
     $data['onboardingTabsConfig'] = is_array($onbTabsDecoded) ? $onbTabsDecoded : [];
     
-    // echo "<pre>"; print_r($employee); exit;
+    $data['tierEnabled'] = $this->employee_model->isTierEnabled($locationId);
+
 
     // ---------- Prep Areas ----------
     $data['prepAreaLists'] = $this->common_model

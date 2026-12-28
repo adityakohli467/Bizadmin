@@ -79,7 +79,8 @@ if(isset($superConfig[0]['data']) && $superConfig[0]['data'] !='') {
         
        
        
-    //  echo "<pre>"; print_r($data['uploadedFiles']); exit;
+      $data['tierEnabled'] = $this->employee_model->isTierEnabled($this->location_id);
+
       $this->load->view('general/header');
 	  $this->load->view('config/allConfig',$data);
 	  $this->load->view('general/footer');  
@@ -98,22 +99,31 @@ if(isset($superConfig[0]['data']) && $superConfig[0]['data'] !='') {
     // Documents Tab
     function uploadConfigFiles(){
         
-        $uploaded_files = [];
         $uploadPath='./uploaded_files/'.$this->tenantIdentifier.'/HR/OtherFiles';
         $uploadedFileName = $this->common_model->uploadAttachment($_FILES,$uploadPath);
-        
-          $data['configureFor'] = 'documents';
-          $data['created_date'] = date('Y-m-d');
-          $data['location'] = $this->location_id;
-          $data['data'] = $uploadedFileName;
-          $data['metaData'] = $_POST['file_type'];
-          $this->common_model->commonRecordDelete('HR_configuration',$_POST['file_type'],'metaData'); 
-          $this->common_model->commonRecordCreate('HR_configuration',$data);
-          
-          $response['status'] = 'success';
-          $response['message'] = "File Uploaded";
-          echo json_encode($response); exit; 
-	     
+        $type = $this->input->post('file_type');
+
+        // the upload helper returns an error string instead of the file list when it fails
+        $files = @unserialize($uploadedFileName);
+        if (!in_array($type, array('policy', 'induction'), true) || empty($files)) {
+            $message = trim(strip_tags((string) $uploadedFileName));
+            echo json_encode(array('status' => 'error', 'message' => ($files === false && $message !== '') ? $message : 'File could not be uploaded'));
+            exit;
+        }
+
+        // replace this location's file only
+        $this->tenantDb->where(array('configureFor' => 'documents', 'metaData' => $type, 'location' => $this->location_id))
+                       ->delete('HR_configuration');
+        $this->common_model->commonRecordCreate('HR_configuration', array(
+            'configureFor' => 'documents',
+            'created_date' => date('Y-m-d'),
+            'location'     => $this->location_id,
+            'data'         => $uploadedFileName,
+            'metaData'     => $type
+        ));
+
+        echo json_encode(array('status' => 'success', 'message' => 'File Uploaded'));
+        exit;
     }
     
     // Leave Tab
@@ -226,36 +236,39 @@ if(isset($superConfig[0]['data']) && $superConfig[0]['data'] !='') {
     }
     
      function addPayrollType(){
-     $data = []; 
-    // fetch all existing position , to compare & match if some position has been deleted in recent ajax post , if yes, than mark that id as deleted in Database
-     $conditions = array('status' => '1', 'is_deleted' => '0','location_id' => $this->location_id);
-     $fieldsToFetch = array('id');
-     $positionConfigData = $this->common_model->fetchRecordsDynamically('HR_payroll_type',$fieldsToFetch,$conditions);
-     if(isset($positionConfigData) && isset($_POST['id'])){
-         $existingPids = array_column($positionConfigData,'id');
-         $postedPids  = $_POST['id'];
-         $positiontoDelete = array_diff($existingPids, $postedPids);
-         if(isset($positiontoDelete) && !empty($positiontoDelete)){
-       $this->common_model->commonBulkRecordDelete('HR_payroll_type',$positiontoDelete,'id');       
-         }
-        
-     }
-   $this->common_model->commonRecordDelete('HR_payroll_type','location_id',$this->location_id); 
-   
-     foreach($_POST['name'] as $key=> $position_name){
-         if (isset($_POST['position_id'][$key])) { 
-         $position_id = $_POST['position_id'][$key];
-         $data['name'] = $position_name; 
-       $this->common_model->commonRecordUpdate('HR_payroll_type','id',$position_id,$data);
-         }else{
-      $data['location_id'] = $this->location_id; $data['date_added'] = date('Y-m-d');$data['status'] = 1; $data['name'] = $position_name;
-      $this->common_model->commonRecordCreate('HR_payroll_type',$data);      
-         }
-         
-     }
-       echo "success";
-     
-        
+        $names = (array) $this->input->post('name');
+        $ids   = (array) $this->input->post('id');   // one per row, '' for a new row
+
+        $conditions = array('status' => '1', 'is_deleted' => '0', 'location_id' => $this->location_id);
+        $existing = $this->common_model->fetchRecordsDynamically('HR_payroll_type', array('id'), $conditions);
+
+        // Types removed from the form are soft deleted. Ids must stay the same
+        // on every save because employee pay rates point at them.
+        $toDelete = array_diff(array_column((array) $existing, 'id'), $ids);
+        if (!empty($toDelete)) {
+            $this->tenantDb->where_in('id', array_values($toDelete))
+                           ->update('HR_payroll_type', array('is_deleted' => 1));
+        }
+
+        $savedIds = array();
+        foreach ($names as $key => $name) {
+            $id   = isset($ids[$key]) ? (int) $ids[$key] : 0;
+            $name = trim($name);
+
+            if ($name !== '') {
+                if ($id) {
+                    $this->common_model->commonRecordUpdate('HR_payroll_type', 'id', $id, array('name' => $name));
+                } else {
+                    $id = $this->common_model->commonRecordCreate('HR_payroll_type', array(
+                        'name' => $name, 'location_id' => $this->location_id,
+                        'date_added' => date('Y-m-d'), 'status' => 1
+                    ));
+                }
+            }
+            $savedIds[] = $id ? $id : '';
+        }
+
+        echo json_encode(array('status' => 'success', 'ids' => $savedIds));
     }
     
       public function saveGeneralConfig() {

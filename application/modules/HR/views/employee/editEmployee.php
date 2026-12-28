@@ -573,6 +573,7 @@
 
                                             <!-- Fields visible to Admin only -->
                                             <?php if($this->roleId == 1) { ?>
+                                                <?php if (!empty($tierEnabled)) { ?>
                                                 <div class="col-lg-3 col-md-6">
                                                     <label for="tier" class="form-label">Tier</label>
                                                     <select class="form-select" name="tier" id="tier">
@@ -581,6 +582,7 @@
                                                         <option value="4" <?php echo (isset($employee['tier']) && $employee['tier'] == '4') ? 'selected' : ''; ?>>Tier 4 (Flat Rate)</option>
                                                     </select>
                                                 </div>
+                                                <?php } ?>
                                                 
                                                 <div class="col-lg-3 col-md-6">
                                                     <label for="tier" class="form-label">Primary position</label>
