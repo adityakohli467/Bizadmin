@@ -20,12 +20,16 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
             <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
               <h5 class="card-title mb-0 text-black">Memos</h5>
               <div class="d-flex gap-2">
+                <?php if ($canManageMemos) { ?>
                 <button type="button" class="btn btn-danger d-none" id="deleteSelectedBtn" data-bs-toggle="modal" data-bs-target="#removeItemModal">
                   <i class="ri-delete-bin-5-line"></i> Delete Selected
                 </button>
+                <?php } ?>
+                <?php if ($canManageMemos) { ?>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#composemodal">
                   <i class="ri-add-line"></i> New Memo
                 </button>
+                <?php } ?>
               </div>
             </div>
 
@@ -34,10 +38,14 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                 <table id="memoList" class="table nowrap table-striped align-middle" style="width:100%">
                   <thead class="table-light">
                     <tr>
+                      <?php if ($canManageMemos) { ?>
                       <th style="width:10px;"><div class="form-check"><input class="form-check-input fs-15" type="checkbox" id="checkall"></div></th>
+                      <?php } ?>
                       <th>Subject</th>
                       <th>Message</th>
+                      <?php if ($canManageMemos) { ?>
                       <th>Sent To</th>
+                      <?php } ?>
                       <th>Date</th>
                       <th>Action</th>
                     </tr>
@@ -64,12 +72,15 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                       $hasDate = $ts !== false && strpos((string) $memo['date_added'], '0000-00-00') !== 0;
                   ?>
                     <tr>
+                      <?php if ($canManageMemos) { ?>
                       <td><div class="form-check"><input class="form-check-input fs-15 memo-check" type="checkbox" value="<?php echo $id; ?>"></div></td>
+                      <?php } ?>
                       <td>
                         <a href="#" class="memo-subject memo-view" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#viewMemoModal"><?php echo htmlspecialchars((string) $memo['subject'] !== '' ? $memo['subject'] : '(No subject)'); ?></a>
                         <template class="memo-message"><?php echo $memo['message']; ?></template>
                       </td>
                       <td><div class="memo-preview"><?php echo htmlspecialchars($preview); ?></div></td>
+                      <?php if ($canManageMemos) { ?>
                       <td title="<?php echo htmlspecialchars($sentToText); ?>">
                         <?php
                         if (empty($sentTo)) { echo '-'; }
@@ -79,15 +90,18 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                         }
                         ?>
                       </td>
+                      <?php } ?>
                       <td data-order="<?php echo $hasDate ? date('Y-m-d', $ts) : ''; ?>"><?php echo $hasDate ? date('d-m-Y', $ts) : '-'; ?></td>
                       <td>
                         <ul class="list-inline hstack gap-2 mb-0">
                           <li class="list-inline-item">
                             <a href="#" class="text-success d-inline-block memo-view" title="View" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#viewMemoModal"><i class="ri-eye-fill fs-16"></i></a>
                           </li>
+                          <?php if ($canManageMemos) { ?>
                           <li class="list-inline-item">
                             <a href="#" class="text-danger d-inline-block memo-delete" title="Remove" data-id="<?php echo $id; ?>" data-bs-toggle="modal" data-bs-target="#removeItemModal"><i class="ri-delete-bin-5-fill fs-16"></i></a>
                           </li>
+                          <?php } ?>
                         </ul>
                       </td>
                     </tr>
@@ -112,6 +126,7 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                 </div>
                 <div class="modal-body">
                     <div class="memoBody text-body mb-3"></div>
+                    <?php if ($canManageMemos) { ?>
                     <form class="memoCommentsForm">
                         <input type="hidden" class="selectedMemoId" name="memo_id">
                         <label for="memoComments" class="form-label">Comments:</label>
@@ -120,11 +135,13 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                             <button type="button" class="btn btn-success" onclick="addMemoComments(this)"><i class="ri-send-plane-2-fill align-bottom"></i> Reply</button>
                         </div>
                     </form>
+                    <?php } ?>
                 </div>
             </div>
         </div>
     </div>
 
+    <?php if ($canManageMemos) { ?>
     <div class="modal fade" id="composemodal" tabindex="-1" role="dialog" aria-labelledby="composemodalTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
@@ -186,6 +203,7 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
             </div>
         </div>
     </div>
+    <?php } ?>
 
     <div id="removeItemModal" class="modal fade zoomIn" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -215,6 +233,7 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
 <script>
 let editor;
 
+<?php if ($canManageMemos) { ?>
 ClassicEditor
     .create(document.querySelector('#email-editor'))
     .then(newEditor => {
@@ -222,11 +241,12 @@ ClassicEditor
         editor.ui.view.editable.element.style.height = '200px';
     })
     .catch(error => { console.error(error); });
+<?php } ?>
 
 $(function () {
     const table = $('#memoList').DataTable({
-        order: [[4, 'desc']],
-        columnDefs: [{ orderable: false, targets: [0, 5] }],
+        order: [[<?php echo $canManageMemos ? 4 : 2; ?>, 'desc']],
+        columnDefs: [{ orderable: false, targets: <?php echo $canManageMemos ? '[0, 5]' : '[3]'; ?> }],
         language: { emptyTable: 'No memos yet' }
     });
     let idsToDelete = [];

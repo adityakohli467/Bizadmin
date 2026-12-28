@@ -13,6 +13,41 @@ class Memo extends MY_Controller {
         $this->location_id = $this->session->userdata('location_id') ? $this->session->userdata('location_id') : ($this->session->userdata('User_location_ids') ? $this->session->userdata('User_location_ids')[0] : null);
         $this->tenantIdentifier = $this->session->userdata('tenantIdentifier');
         $this->roleId = get_logged_in_user_role($this->ion_auth,'id');
+
+        // Employees can only read memos; sending and deleting is for admin/manager.
+        // Method names are case-insensitive in PHP.
+        if (!$this->canManageMemos() && !in_array(strtolower($this->router->fetch_method()), ['memolist', 'fetchmemolist'], true)) {
+            show_error('You do not have permission to perform this action.', 403);
+        }
+    }
+
+    private function canManageMemos()
+    {
+        return $this->ion_auth->is_admin() || $this->ion_auth->in_group(['manager']);
+    }
+
+    // Keep only the memos addressed to the logged-in employee: sent to everyone,
+    // to one of their positions, or to them personally.
+    private function memosForCurrentEmployee($memos)
+    {
+        $employee = $this->common_model->fetchRecordsDynamically('HR_employee', ['emp_id', 'primary_position'], ['userId' => $this->ion_auth->get_user_id()]);
+        if (empty($employee)) {
+            return [];
+        }
+        $empId = $employee[0]['emp_id'];
+
+        $positionIds = array_column((array) $this->common_model->fetchRecordsDynamically('HR_emp_to_position', ['position_id'], ['emp_id' => $empId]), 'position_id');
+        $positionIds[] = $employee[0]['primary_position'];
+        $positionIds = array_filter(array_map('intval', $positionIds));
+
+        $ownMemoIds = array_column((array) $this->common_model->fetchRecordsDynamically('HR_memo_to_employee', ['memo_id'], ['emp_id' => $empId]), 'memo_id');
+
+        return array_values(array_filter($memos, function ($memo) use ($positionIds, $ownMemoIds) {
+            $memoPositions = array_map('intval', explode(',', (string) $memo['position_ids']));
+            return !empty($memo['sendToAllEmp'])
+                || in_array($memo['memo_id'], $ownMemoIds)
+                || count(array_intersect($memoPositions, $positionIds)) > 0;
+        }));
     }
     
     function memoList(){
@@ -24,6 +59,12 @@ class Memo extends MY_Controller {
       // Newest first, with the recipients of individually addressed memos.
       $memos = $this->common_model->fetchRecordsDynamically('HR_memo','',$conditions);
       $data['memoLists'] = !empty($memos) ? $memos : [];
+      $data['canManageMemos'] = $this->canManageMemos();
+      if (!$data['canManageMemos']) {
+          $data['memoLists'] = $this->memosForCurrentEmployee($data['memoLists']);
+          // the compose form is not rendered, so no staff list is needed
+          $data['empLists'] = [];
+      }
       usort($data['memoLists'], function ($a, $b) { return $b['memo_id'] <=> $a['memo_id']; });
 
       $data['memoRecipients'] = [];
@@ -77,6 +118,9 @@ class Memo extends MY_Controller {
     function fetchMemoList(){
       $conditions = array('location_id' => $this->location_id, 'is_deleted' => '0');    
       $memoLists = $this->common_model->fetchRecordsDynamically('HR_memo','',$conditions); 
+      if (!$this->canManageMemos() && !empty($memoLists)) {
+          $memoLists = $this->memosForCurrentEmployee($memoLists);
+      }
       echo (isset($memoLists) && !empty($memoLists) ? json_encode($memoLists) : '');
     }
     
