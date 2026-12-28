@@ -53,6 +53,7 @@
         [data-layout=horizontal] .page-content{ margin-top:0 !important; padding-top:var(--hr-top) !important; }
         .hr-top{ margin-top:0 !important; padding-top:var(--hr-top) !important; }
     </style>
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url('application/modules/HR/assets/css/hr-theme.css'); ?>?v=<?php echo filemtime(APPPATH . 'modules/HR/assets/css/hr-theme.css'); ?>" />
 </head>
 <body data-base-url="<?php echo base_url(); ?>">
 

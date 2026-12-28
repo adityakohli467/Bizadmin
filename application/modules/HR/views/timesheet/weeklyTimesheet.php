@@ -91,6 +91,7 @@
                     <!-- Mobile Overlay -->
                     <div class="mobile-overlay-timesheet" id="mobile-overlay-timesheet"></div>
                     
+                    <h1 class="hr-title px-4">Weekly Timesheet</h1>
                     <div class="flex h-screen overflow-hidden">
                         <!-- Sidebar -->
                         <aside id="employee-sidebar-timesheet" class="w-72 bg-white border-r border-gray-200 overflow-y-auto">
@@ -989,7 +990,7 @@
 
     <style>
         .editable-time-input {
-            border: 2px solid #3b82f6;
+            border: 2px solid #4C38B3;
             padding: 4px 8px;
             border-radius: 4px;
             min-width: 80px;

@@ -7,6 +7,7 @@
     <div class="page-content">
                 
     <div class="container-fluid"> 
+        <h1 class="hr-title">Edit Timesheet</h1>
      <div class="row"> 
         <div class="col-lg-12">
             <div class="page-content-inner">

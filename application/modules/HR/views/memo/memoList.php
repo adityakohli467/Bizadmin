@@ -195,7 +195,7 @@ foreach ((!empty($positionLists) ? $positionLists : []) as $p) { $positionNames[
                 </div>
                 <div class="modal-body">
                     <div class="mt-2 text-center">
-                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#f7b84b,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
+                        <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop" colors="primary:#7C5CC4,secondary:#f06548" style="width:100px;height:100px"></lord-icon>
                         <div class="mt-4 pt-2 fs-14 mx-4 mx-sm-5">
                             <h4>Are you Sure ?</h4>
                             <p class="text-black mx-4 mb-0">Are you Sure You want to Remove this Record ?</p>

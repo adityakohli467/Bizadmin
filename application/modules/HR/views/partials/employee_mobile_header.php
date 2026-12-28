@@ -56,14 +56,14 @@ if (!isset($ehAvatarUrl) || $ehAvatarUrl === '') {
     .emp-mhead .bell{color:rgba(255,255,255,.7);font-size:17px;position:relative;display:flex;}
     .emp-mhead .notif-dot{width:7px;height:7px;background:#ef4444;border-radius:50%;position:absolute;top:-1px;right:-1px;border:1.5px solid #1a2f52;}
     .emp-mhead .av-link{display:inline-flex;text-decoration:none;}
-    .emp-mhead .av-sm{width:30px;height:30px;border-radius:50%;border:2px solid #25A69A;background:#0F6E56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;position:relative;flex-shrink:0;}
+    .emp-mhead .av-sm{width:30px;height:30px;border-radius:50%;border:2px solid #4C38B3;background:#4C38B3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;position:relative;flex-shrink:0;}
     .emp-mhead .av-sm .online-dot{width:8px;height:8px;bottom:0;right:0;border-width:1.5px;}
     .emp-mhead .profile-strip{background:#1a2f52;padding:0 16px 14px;display:flex;align-items:center;gap:12px;}
-    .emp-mhead .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #25A69A;background:#0F6E56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
-    .emp-mhead .online-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
+    .emp-mhead .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #4C38B3;background:#4C38B3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
+    .emp-mhead .online-dot{width:9px;height:9px;background:#4C38B3;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
     .emp-mhead .p-name{color:#fff;font-size:13px;font-weight:500;}
     .emp-mhead .p-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;}
-    .emp-mhead .present-badge{margin-left:auto;background:#0F6E56;color:#9FE1CB;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;}
+    .emp-mhead .present-badge{margin-left:auto;background:#4C38B3;color:#C5BCEF;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;}
     .emp-mhead .present-badge.absent{background:#7f1d1d;color:#fca5a5;}
 </style>
 <div class="emp-mhead">

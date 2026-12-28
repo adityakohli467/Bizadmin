@@ -1,6 +1,7 @@
 <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
+                    <h1 class="hr-title">Add Contractor</h1>
                 <div class="card">
             <div class="card-body">  
             <ul class="nav nav-tabs nav-justified mb-3 d-flex" role="tablist">

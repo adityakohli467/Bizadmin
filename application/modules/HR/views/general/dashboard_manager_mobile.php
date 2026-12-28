@@ -49,14 +49,14 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
         .nav-right{display:flex;align-items:center;gap:10px;}
         .bell{color:rgba(255,255,255,.7);font-size:17px;position:relative;}
         .notif-dot{width:7px;height:7px;background:#ef4444;border-radius:50%;position:absolute;top:-1px;right:-1px;border:1.5px solid #1a2f52;}
-        .av-sm{width:28px;height:28px;border-radius:50%;background:#25A69A;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;}
+        .av-sm{width:28px;height:28px;border-radius:50%;background:#4C38B3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;}
 
         .profile-strip{background:#1a2f52;padding:0 16px 14px;display:flex;align-items:center;gap:12px;}
-        .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #25A69A;background:#0F6E56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
-        .online-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
+        .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #4C38B3;background:#4C38B3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
+        .online-dot{width:9px;height:9px;background:#4C38B3;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
         .p-name{color:#fff;font-size:13px;font-weight:500;}
         .p-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;}
-        .role-badge{margin-left:auto;background:#0F6E56;color:#9FE1CB;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;}
+        .role-badge{margin-left:auto;background:#4C38B3;color:#C5BCEF;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;}
 
         .content{padding:12px 12px 28px;display:flex;flex-direction:column;gap:10px;}
 
@@ -75,25 +75,25 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
         .card{background:#fff;border-radius:12px;border:.5px solid #e2e8f0;padding:14px;}
         .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
         .card-title{font-size:12px;font-weight:600;color:#1e293b;}
-        .card-link{font-size:11px;color:#25A69A;font-weight:500;cursor:pointer;text-decoration:none;}
-        .hdr-btn{display:inline-flex;align-items:center;gap:4px;background:#25A69A;border:none;border-radius:6px;padding:4px 9px;font-size:10px;line-height:1.5;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;}
-        .hdr-btn:hover,.hdr-btn:active{background:#0F6E56;color:#fff;}
+        .card-link{font-size:11px;color:#4C38B3;font-weight:500;cursor:pointer;text-decoration:none;}
+        .hdr-btn{display:inline-flex;align-items:center;gap:4px;background:#4C38B3;border:none;border-radius:6px;padding:4px 9px;font-size:10px;line-height:1.5;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;}
+        .hdr-btn:hover,.hdr-btn:active{background:#3D2C91;color:#fff;}
 
         .qs-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:.5px solid #f8fafc;}
         .qs-row:last-child{border-bottom:none;}
         .qs-label{font-size:11px;color:#64748b;}
         .qs-val{font-size:11px;font-weight:600;color:#1e293b;}
-        .qs-val.green{color:#0F6E56;}
+        .qs-val.green{color:#4C38B3;}
         .qs-val.orange{color:#c2410c;}
 
         .feed-item{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:9px;border-left:3px solid #cbd5e1;background:#f8fafc;margin-bottom:7px;}
         .feed-item:last-child{margin-bottom:0;}
         .feed-item.red{background:#fef2f2;border-left-color:#ef4444;}
-        .feed-item.orange{background:#fff7ed;border-left-color:#f97316;}
+        .feed-item.orange{background:#fff7ed;border-left-color:#4C38B3;}
         .feed-item.purple{background:#faf5ff;border-left-color:#a855f7;}
         .feed-item i{margin-top:2px;font-size:12px;}
         .feed-item.red i{color:#ef4444;}
-        .feed-item.orange i{color:#f97316;}
+        .feed-item.orange i{color:#4C38B3;}
         .feed-item.purple i{color:#a855f7;}
         .feed-t{font-size:11px;font-weight:600;color:#1e293b;}
         .feed-s{font-size:10px;color:#94a3b8;margin-top:2px;}
@@ -109,9 +109,10 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
 
         .act-btn{display:flex;align-items:center;gap:9px;width:100%;background:#f8fafc;border:.5px solid #e2e8f0;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:600;color:#1e293b;text-decoration:none;margin-bottom:7px;}
         .act-btn:last-child{margin-bottom:0;}
-        .act-btn i{width:18px;text-align:center;color:#25A69A;}
+        .act-btn i{width:18px;text-align:center;color:#4C38B3;}
         .act-btn.danger i{color:#ef4444;}
     </style>
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url('application/modules/HR/assets/css/hr-theme.css'); ?>?v=<?php echo filemtime(APPPATH . 'modules/HR/assets/css/hr-theme.css'); ?>" />
 </head>
 <body>
 
@@ -138,6 +139,7 @@ $feedCount = count($incident_reports) + count($injury_reports) + count($pending_
     </div>
 
     <div class="content">
+        <h1 class="hr-title">Dashboard</h1>
 
         <!-- Quick glance stats -->
         <div class="stat-grid">

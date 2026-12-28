@@ -120,14 +120,14 @@ $empId = $empId ?? '';
         .nav-right{display:flex;align-items:center;gap:10px;}
         .bell{color:rgba(255,255,255,.7);font-size:17px;position:relative;}
         .notif-dot{width:7px;height:7px;background:#ef4444;border-radius:50%;position:absolute;top:-1px;right:-1px;border:1.5px solid #1a2f52;}
-        .av-sm{width:28px;height:28px;border-radius:50%;background:#25A69A;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;}
+        .av-sm{width:28px;height:28px;border-radius:50%;background:#4C38B3;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:500;}
 
         .profile-strip{background:#1a2f52;padding:0 16px 14px;display:flex;align-items:center;gap:12px;}
         .avatar-ring{width:44px;height:44px;border-radius:50%;border:2px solid #B9A3EA;background:#E4DAF8;display:flex;align-items:center;justify-content:center;color:#4B2E83;font-size:13px;font-weight:500;flex-shrink:0;position:relative;}
-        .online-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
+        .online-dot{width:9px;height:9px;background:#4C38B3;border-radius:50%;border:2px solid #1a2f52;position:absolute;bottom:1px;right:1px;}
         .p-name{color:#fff;font-size:13px;font-weight:500;}
         .p-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:2px;}
-        .present-badge{margin-left:auto;background:#0F6E56;color:#9FE1CB;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;}
+        .present-badge{margin-left:auto;background:#4C38B3;color:#C5BCEF;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap;}
         .present-badge.absent{background:#7f1d1d;color:#fca5a5;}
 
         .content{padding:12px 12px 28px;display:flex;flex-direction:column;gap:10px;}
@@ -140,33 +140,33 @@ $empId = $empId ?? '';
         .stat-card.tint-hours{background:#EFF5FB;}
         .stat-num{font-size:20px;font-weight:500;color:#1a2f52;line-height:1.2;}
         .stat-label{font-size:10px;font-weight:600;color:#64748b;margin-bottom:4px;line-height:1.3;}
-        .stat-present{font-size:13px;font-weight:500;color:#0F6E56;}
+        .stat-present{font-size:13px;font-weight:500;color:#4C38B3;}
         .stat-present.off{color:#94a3b8;}
 
         .card{background:#fff;border-radius:12px;border:.5px solid #e2e8f0;padding:14px;}
         .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
         .card-title{font-size:12px;font-weight:500;color:#1e293b;}
-        .card-link{font-size:11px;color:#25A69A;font-weight:500;cursor:pointer;text-decoration:none;}
+        .card-link{font-size:11px;color:#4C38B3;font-weight:500;cursor:pointer;text-decoration:none;}
 
         .sched-time{font-size:13px;font-weight:500;color:#1e293b;}
         .sched-sub{font-size:11px;color:#64748b;margin-top:3px;}
         .clocked-pill{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;border:.5px solid #bbf7d0;border-radius:20px;padding:4px 10px;font-size:11px;color:#15803d;margin-top:8px;}
-        .c-dot{width:5px;height:5px;border-radius:50%;background:#22c55e;flex-shrink:0;}
+        .c-dot{width:5px;height:5px;border-radius:50%;background:#4C38B3;flex-shrink:0;}
 
         .tl-cols{display:flex;justify-content:space-between;margin-bottom:7px;}
         .tl-col{text-align:center;}
         .tl-lbl{font-size:10px;color:#94a3b8;}
-        .tl-v{font-size:12px;font-weight:500;color:#25A69A;margin-top:2px;}
+        .tl-v{font-size:12px;font-weight:500;color:#4C38B3;margin-top:2px;}
         .tl-v.dim{color:#94a3b8;}
         .prog-track{height:6px;background:#f1f5f9;border-radius:10px;overflow:hidden;margin-bottom:7px;}
-        .prog-fill{height:100%;background:#25A69A;border-radius:10px;}
+        .prog-fill{height:100%;background:#4C38B3;border-radius:10px;}
         .tl-foot{display:flex;justify-content:space-between;}
 
         .ts-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:.5px solid #f1f5f9;}
         .ts-row:last-child{border-bottom:none;padding-bottom:0;}
         .ts-dates{font-size:12px;color:#1e293b;}
         .ts-range{font-size:10px;color:#94a3b8;margin-top:2px;}
-        .view-btn{background:#E1F5EE;color:#0F6E56;border:none;border-radius:7px;padding:5px 12px;font-size:11px;font-weight:500;cursor:pointer;}
+        .view-btn{background:#4C38B3;color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:11px;font-weight:500;cursor:pointer;}
         .ts-empty{font-size:11px;color:#94a3b8;text-align:center;padding:6px 0;}
 
         .avail-sub{font-size:10px;color:#94a3b8;margin-top:-6px;margin-bottom:8px;}
@@ -176,14 +176,14 @@ $empId = $empId ?? '';
         .time-sel{flex:1;background:#f8fafc;border:.5px solid #e2e8f0;border-radius:7px;padding:5px 7px;font-size:11px;color:#1e293b;appearance:none;-webkit-appearance:none;cursor:pointer;}
         .to-txt{font-size:10px;color:#94a3b8;flex-shrink:0;}
         .off-tag{flex:1;background:#f1f5f9;border-radius:7px;padding:5px 8px;font-size:11px;color:#94a3b8;text-align:center;}
-        .save-avail-btn{width:100%;background:#25A69A;border:none;border-radius:8px;padding:9px;font-size:12px;color:#fff;font-weight:500;margin-top:10px;cursor:pointer;}
-        .add-unavail{font-size:11px;color:#25A69A;font-weight:500;margin-top:6px;display:block;cursor:pointer;}
+        .save-avail-btn{width:100%;background:#4C38B3;border:none;border-radius:8px;padding:9px;font-size:12px;color:#fff;font-weight:500;margin-top:10px;cursor:pointer;}
+        .add-unavail{font-size:11px;color:#4C38B3;font-weight:500;margin-top:6px;display:block;cursor:pointer;}
         .avail-msg{font-size:11px;margin-top:8px;display:none;}
         .same-all-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
         .same-all-toggle input{display:none;}
         .same-all-toggle .sat-slider{width:32px;height:18px;background:#cbd5e1;border-radius:20px;position:relative;transition:background .2s;flex-shrink:0;}
         .same-all-toggle .sat-slider::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform .2s;}
-        .same-all-toggle input:checked + .sat-slider{background:#25A69A;}
+        .same-all-toggle input:checked + .sat-slider{background:#4C38B3;}
         .same-all-toggle input:checked + .sat-slider::after{transform:translateX(14px);}
         .same-all-toggle .sat-txt{font-size:10px;color:#64748b;font-weight:500;white-space:nowrap;}
 
@@ -191,11 +191,11 @@ $empId = $empId ?? '';
         .qs-row:last-child{border-bottom:none;}
         .qs-label{font-size:11px;color:#64748b;}
         .qs-val{font-size:11px;font-weight:500;color:#1e293b;}
-        .qs-val.green{color:#0F6E56;}
+        .qs-val.green{color:#4C38B3;}
 
         .portal-links{display:flex;gap:8px;}
-        .portal-links a{flex:1;text-align:center;background:#E4DAF8;color:#4B2E83;border:1px solid #B9A3EA;border-radius:8px;padding:9px 6px;font-size:12px;font-weight:600;text-decoration:none;}
-        .portal-links a:hover{background:#D6C8F4;color:#4B2E83;}
+        .portal-links a{flex:1;text-align:center;background:#4C38B3;color:#fff;border:1px solid #4C38B3;border-radius:8px;padding:9px 6px;font-size:12px;font-weight:600;text-decoration:none;}
+        .portal-links a:hover{background:#3D2C91;color:#fff;}
         .leave-card{background:#E4DAF8;border-radius:12px;padding:14px;}
         .lc-title{color:#4B2E83;font-size:12px;font-weight:500;margin-bottom:10px;}
         .lc-row{margin-bottom:9px;}
@@ -205,11 +205,11 @@ $empId = $empId ?? '';
         .lc-val{font-size:11px;color:#4B2E83;font-weight:500;}
         .lc-track{height:4px;background:#fff;border-radius:10px;overflow:hidden;}
         .lc-fill{height:100%;background:#7C5CC4;border-radius:10px;}
-        .apply-btn{width:100%;background:#fff;border:.5px solid #B9A3EA;border-radius:8px;padding:8px;font-size:11px;color:#4B2E83;font-weight:500;margin-top:10px;text-align:center;cursor:pointer;}
+        .apply-btn{width:100%;background:#4C38B3;border:.5px solid #4C38B3;border-radius:8px;padding:8px;font-size:11px;color:#fff;font-weight:500;margin-top:10px;text-align:center;cursor:pointer;}
 
         .offcanvas-nav .offcanvas-header{background:#1a2f52;color:#fff;}
         .offcanvas-nav .nav-link{color:#1e293b;font-size:14px;padding:12px 4px;border-bottom:.5px solid #f1f5f9;display:flex;align-items:center;gap:10px;}
-        .offcanvas-nav .nav-link i{color:#25A69A;width:18px;text-align:center;}
+        .offcanvas-nav .nav-link i{color:#4C38B3;width:18px;text-align:center;}
 
         /* Timesheet details modal - matched to dashboard UI */
         #timesheetDetailsModal .modal-content{border:none;border-radius:16px;overflow:hidden;font-family:'Inter',sans-serif;}
@@ -218,11 +218,11 @@ $empId = $empId ?? '';
         #timesheetDetailsModal .modal-body{padding:16px 18px;background:#f8fafc;}
         #timesheetDetailsModal .modal-footer{border-top:.5px solid #e2e8f0;padding:10px 18px;background:#fff;}
         .ts-loading{text-align:center;padding:40px 0;}
-        .ts-loading .spinner-border{color:#25A69A;}
+        .ts-loading .spinner-border{color:#4C38B3;}
         .ts-loading p{margin-top:12px;font-size:12px;color:#94a3b8;}
-        .ts-week-banner{background:#E1F5EE;border:.5px solid #9FE1CB;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#0F6E56;}
+        .ts-week-banner{background:#F4F1FA;border:.5px solid #C5BCEF;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#4C38B3;}
         .ts-week-banner span{font-weight:600;text-transform:uppercase;letter-spacing:.4px;font-size:11px;margin-right:4px;}
-        .ts-week-banner strong{color:#0F6E56;font-weight:600;}
+        .ts-week-banner strong{color:#4C38B3;font-weight:600;}
         .ts-table-wrap{background:#fff;border:.5px solid #e2e8f0;border-radius:12px;overflow:hidden;}
         .ts-detail-tbl{width:100%;border-collapse:collapse;}
         .ts-detail-tbl thead th{background:#f8fafc;color:#64748b;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:10px 12px;border-bottom:.5px solid #e2e8f0;}
@@ -236,6 +236,7 @@ $empId = $empId ?? '';
         .btn-close-soft{background:#f1f5f9;border:none;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:500;color:#475569;cursor:pointer;}
         .btn-close-soft:hover{background:#e2e8f0;}
     </style>
+    <link rel="stylesheet" type="text/css" href="<?php echo base_url('application/modules/HR/assets/css/hr-theme.css'); ?>?v=<?php echo filemtime(APPPATH . 'modules/HR/assets/css/hr-theme.css'); ?>" />
 </head>
 <body>
 
@@ -253,6 +254,7 @@ $empId = $empId ?? '';
     ?>
 
     <div class="content">
+        <h1 class="hr-title">Dashboard</h1>
         <div class="portal-links">
          <a href="<?= base_url('HR/Employee/employeeprofile') ?>">My Profile</a>
          <a href="<?= base_url('HR/myRoster') ?>">My Roster</a>
@@ -427,7 +429,7 @@ include(APPPATH . 'views/general/mobile_nav_offcanvas.php');
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn text-white" style="background:#25A69A;" id="submitLeaveRequest">
+                <button type="button" class="btn text-white" style="background:#4C38B3;" id="submitLeaveRequest">
                     <span class="btn-text">Submit Request</span>
                     <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                 </button>

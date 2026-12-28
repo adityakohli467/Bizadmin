@@ -15,7 +15,7 @@
     <div id="timesheet-container" class="max-w-7xl mx-auto bg-white rounded-lg shadow-md p-6">
         
         <div id="page-header" class="mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">TIMESHEETS</h1>
+            <h1 class="hr-title text-2xl font-bold text-gray-800">Timesheets</h1>
         </div>
         
         <div id="toolbar-section" class="flex items-center justify-end space-x-4 mb-6">

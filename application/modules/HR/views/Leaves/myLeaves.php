@@ -33,7 +33,7 @@ foreach ($leaves as $lv) {
     <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-3">
             <i class="fa-solid fa-calendar-check text-xl" style="color:#111827;"></i>
-            <h1 class="text-2xl font-bold" style="color:#111827;">My Leaves</h1>
+            <h1 class="hr-title text-2xl font-bold" style="color:#111827;">My Leaves</h1>
         </div>
     </div>
 

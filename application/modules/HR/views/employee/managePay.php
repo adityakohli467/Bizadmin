@@ -45,9 +45,9 @@ $mpData = [
 <style>
     #managePay {
         --mp-navy: #1a2f52;
-        --mp-green: #1D9E75;
-        --mp-green-dark: #0F6E56;
-        --mp-green-soft: #E1F5EE;
+        --mp-green: #3D2C91;
+        --mp-green-dark: #4C38B3;
+        --mp-green-soft: #F4F1FA;
         --mp-red: #ef4444;
         --mp-border: #e5e7eb;
         --mp-text: #1f2937;
@@ -249,7 +249,7 @@ $mpData = [
 
     /* Colorful dummy user-icon avatar. */
     #managePay .mp-avatar-lg {
-        background: linear-gradient(135deg, #1D9E75 0%, #0F6E56 100%);
+        background: linear-gradient(135deg, #3D2C91 0%, #4C38B3 100%);
         color: #fff;
     }
 
@@ -498,7 +498,7 @@ $mpData = [
 
         <div class="d-flex justify-content-between align-items-center mb-3">
           <div>
-            <h5 class="mb-0" style="color:#1a2f52;font-weight:700;">Manage Pay</h5>
+            <h5 class="hr-title mb-0" style="color:#1a2f52;font-weight:700;">Manage Pay</h5>
             <small class="text-muted">Set employee pay rates for different days and conditions.</small>
           </div>
           <a href="/HR/employees" class="mp-btn mp-btn-light"><i class="ri-arrow-left-line"></i> Back to Employees</a>

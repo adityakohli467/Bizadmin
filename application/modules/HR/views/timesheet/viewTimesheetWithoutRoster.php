@@ -32,6 +32,7 @@
 
 
 <main class="max-w-7xl mx-auto px-4 py-20 hr-top">
+    <h1 class="hr-title">View Timesheet</h1>
 
     <!-- Search Filter -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-6 no-print">

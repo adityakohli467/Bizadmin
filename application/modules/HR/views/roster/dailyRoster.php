@@ -25,7 +25,7 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 ?>
 <div id="dailyRoster" class="dr-wrap hr-top">
 <style>
-.dr-wrap{--dr-teal:#25A69A;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
+.dr-wrap{--dr-teal:#4C38B3;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
 .dr-loader{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;z-index:9999;}
 .dr-loader.show{display:flex;}
 .dr-spin{width:46px;height:46px;border:4px solid #d7eee9;border-top-color:var(--dr-teal);border-radius:50%;animation:drspin .8s linear infinite;}
@@ -54,7 +54,7 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 .dr-clear{height:38px;flex:0 0 auto;white-space:nowrap;border:1px solid #e2e8f0;background:#fff;color:#475569;border-radius:8px;padding:0 13px;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
 .dr-clear:hover{border-color:var(--dr-teal);color:var(--dr-teal);}
 .dr-hint{font-size:.76rem;color:#94a3b8;margin-top:5px;}
-.dr-hint b{color:#25A69A;font-weight:700;}
+.dr-hint b{color:#4C38B3;font-weight:700;}
 
 /* select2 multi-select, dressed to match the rest of the toolbar */
 .dr-wrap .select2-container--default .select2-selection--multiple{min-height:38px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:1px 6px;}
@@ -70,7 +70,7 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 /* The dropdown panel is appended to <body>, so it cannot be scoped to .dr-wrap */
 .dr-dd{border-color:#e2e8f0!important;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(16,40,80,.10);}
 .dr-dd .select2-results__option{font-size:.86rem;padding:8px 12px;}
-.dr-dd .select2-results__option--highlighted[aria-selected]{background:#25A69A!important;}
+.dr-dd .select2-results__option--highlighted[aria-selected]{background:#4C38B3!important;}
 .dr-dd .select2-results__option[aria-selected=true]{background:#e6f5f3;color:#155d55;font-weight:600;}
 
 .dr-legend{display:flex;align-items:center;gap:18px;margin-bottom:12px;font-size:.85rem;color:#475569;}

@@ -37,14 +37,14 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
     <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-3">
             <i class="fa-solid fa-plane-departure text-xl" style="color:#111827;"></i>
-            <h1 class="text-2xl font-bold" style="color:#111827;">Leave Management</h1>
+            <h1 class="hr-title text-2xl font-bold" style="color:#111827;">Leave Management</h1>
         </div>
     </div>
     <div id="stats-section" class="mb-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
                 <div class="flex items-center justify-between mb-1">
-                    <h3 id="pending_count" class="text-3xl font-bold" style="color:#ea580c;"><?php echo $pending_count; ?></h3>
+                    <h3 id="pending_count" class="text-3xl font-bold" style="color:#4C38B3;"><?php echo $pending_count; ?></h3>
                     <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-2 py-1 rounded-full">Awaiting</span>
                 </div>
                 <p class="text-sm text-gray-600">Pending Requests</p>
@@ -52,7 +52,7 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
 
             <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
                 <div class="flex items-center justify-between mb-1">
-                    <h3 id="approved_count" class="text-3xl font-bold" style="color:#16a34a;"><?php echo $approved_count; ?></h3>
+                    <h3 id="approved_count" class="text-3xl font-bold" style="color:#4C38B3;"><?php echo $approved_count; ?></h3>
                     <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full">Total</span>
                 </div>
                 <p class="text-sm text-gray-600">Approved Leaves</p>
@@ -68,7 +68,7 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
 
             <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
                 <div class="flex items-center justify-between mb-1">
-                    <h3 id="upcoming_count" class="text-3xl font-bold" style="color:#4f46e5;"><?php echo $upcoming_count; ?></h3>
+                    <h3 id="upcoming_count" class="text-3xl font-bold" style="color:#4C38B3;"><?php echo $upcoming_count; ?></h3>
                     <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-full">Next 30 Days</span>
                 </div>
                 <p class="text-sm text-gray-600">Upcoming Leaves</p>

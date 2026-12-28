@@ -35,7 +35,7 @@
         <section class="mb-8">
             <div class="flex justify-between items-center">
                 <div>
-                    <h1 class="text-3xl font-bold text-navy mb-1 mt-5">Payroll & Superannuation Calculation</h1>
+                    <h1 class="hr-title text-3xl font-bold text-navy mb-1 mt-5">Payroll & Superannuation Calculation</h1>
                     <p class="text-gray-700">
                         Week: <?= date('jS F', strtotime($timesheet['date_from'])) ?> – <?= date('jS F Y', strtotime($timesheet['date_to'])) ?>
                     </p>

@@ -31,7 +31,7 @@ tfoot {
   <?php $date_text = $monday->format('d M') . ' - ' . $monday->modify('+6 days')->format('d M'); ?>  
    <!-- PAGE HEADING -->
 <div class="mb-6">
-    <h1 class="text-2xl font-extrabold text-gray-800 tracking-tight">
+    <h1 class="hr-title text-2xl font-extrabold text-gray-800 tracking-tight">
         Manage Employees Timesheet
     </h1>
     <p class="text-sm text-gray-500 mt-1">

@@ -1,6 +1,7 @@
 <div class="main-content">
             <div class="page-content">
                 <div class="container-fluid">
+                    <h1 class="hr-title">Settings</h1>
                    <div class="row">
                        <div class="col-md-3 col-lg-2 col-xl-2">
                          <div class="card h-100">
@@ -645,7 +646,7 @@
                                             <div class="modal-content">
                                                 <div class="modal-body p-5 text-center">
                                                     <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json"
-                                                        trigger="loop" colors="primary:#405189,secondary:#f06548"
+                                                        trigger="loop" colors="primary:#4C38B3,secondary:#f06548"
                                                         style="width:90px;height:90px"></lord-icon>
                                                     <div class="mt-4 text-center">
                                                         <h4 class="text-black">You are about to delete a record ?</h4>

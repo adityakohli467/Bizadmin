@@ -1,12 +1,12 @@
 <style>
     /* ===== BizAdmin Employee Details — Brand palette =====
        Blue:  #1a2f52  (headings, active steps, primary)
-       Green: #25A69A  (save / primary actions, success)
+       Green: #4C38B3  (save / primary actions, success)
        NOTE: page header/topbar is intentionally NOT restyled. */
     :root{
         --bz-blue:   #1a2f52;
         --bz-blue-2: #25406f;
-        --bz-green:  #25A69A;
+        --bz-green:  #4C38B3;
         --bz-green-d:#1f8f85;
         --bz-line:   #e5e7eb;
         --bz-muted:  #6b7280;
@@ -807,7 +807,7 @@
 
                                         .custom-tabs .nav-link:hover {
                                             background: #eef2ff;
-                                            color: #4f46e5;
+                                            color: #4C38B3;
                                             transform: translateY(-2px);
                                         }
 

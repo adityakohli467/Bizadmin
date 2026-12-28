@@ -58,7 +58,7 @@
                                             <div class="modal-content">
                                                 <div class="modal-body p-5 text-center">
                                                     <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json"
-                                                        trigger="loop" colors="primary:#405189,secondary:#f06548"
+                                                        trigger="loop" colors="primary:#4C38B3,secondary:#f06548"
                                                         style="width:90px;height:90px"></lord-icon>
                                                     <div class="mt-4 text-center">
                                                         <h4 class="text-black">You are about to delete a incident report ?</h4>

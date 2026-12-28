@@ -22,6 +22,7 @@
     </style>
 </head>
 <body class="bg-gray-50 font-sans hr-top">
+    <h1 class="hr-title px-4">Roster View</h1>
     <div class="flex h-screen overflow-hidden">
         <div class="flex-1 flex flex-col overflow-hidden">
             <!-- Header -->

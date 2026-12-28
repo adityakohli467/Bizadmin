@@ -1,0 +1,118 @@
+/* =====================================================================
+ * HR theme: one font, one heading style, one button size and a palette of
+ * violet, light purple and light blue on every HR page. Red is kept only
+ * for delete actions and errors.
+ * ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    --hr-violet: #4C38B3;
+    --hr-violet-dark: #3D2C91;
+    --hr-purple: #E4DAF8;
+    --hr-purple-light: #F4F1FA;
+    --hr-blue-light: #EFF5FB;
+    --hr-ink: #1a2f52;
+    /* theme variables: links, checkboxes, text-/bg- helpers */
+    --vz-primary: #4C38B3;  --vz-primary-rgb: 76,56,179;
+    --vz-success: #4C38B3;  --vz-success-rgb: 76,56,179;
+    --vz-info: #4C38B3;     --vz-info-rgb: 76,56,179;
+    --vz-warning: #7C5CC4;  --vz-warning-rgb: 124,92,196;
+    --vz-link-color: #4C38B3; --vz-link-color-rgb: 76,56,179;
+    --vz-link-hover-color: #3D2C91;
+}
+
+/* ---------- Font ---------- */
+body, body h1, body h2, body h3, body h4, body h5, body h6, body p, body a, body label, body input,
+body select, body textarea, body button, body table, body .btn {
+    font-family: 'Inter', sans-serif !important;
+}
+body .table td, body table.dataTable td { font-size: 13px; }
+body .table th, body table.dataTable th { font-size: 12px; font-weight: 600; }
+body .form-control, body .form-select, body label { font-size: 13px; }
+
+/* ---------- Page heading ---------- */
+body .hr-title, body .pageTitle, body .dr-title, body .mr-title, body .page-title-box h4,
+body .main-content .card-header > .card-title, body .main-content .card-header > div > .card-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--hr-ink) !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+body h1.hr-title { margin: 0 0 14px !important; }
+
+/* ---------- Button size (matches the Manage Employees page) ---------- */
+body .btn:not(.btn-icon):not(.btn-close):not(.btn-sm):not(.btn-link),
+body button[class*="bg-"][class*="px-"], body a[class*="bg-"][class*="px-"][class*="rounded"],
+body .hdr-btn, body .save-btn, body .save-avail-btn, body .view-btn, body .apply-btn, body .portal-links a, body .mr-actions .btn {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    padding: 8px 14px !important;
+    border-radius: 4px !important;
+}
+
+/* ---------- Button colours ---------- */
+body .btn-primary, body .btn-success, body .btn-info, body .btn-warning, body .btn-orange, body .btn.bg-orange,
+body button.bg-orange, body a.bg-orange {
+    background-color: var(--hr-violet) !important;
+    border-color: var(--hr-violet) !important;
+    color: #fff !important;
+}
+body .btn-primary:hover, body .btn-success:hover, body .btn-info:hover, body .btn-warning:hover, body .btn-orange:hover,
+body button.bg-orange:hover, body a.bg-orange:hover {
+    background-color: var(--hr-violet-dark) !important;
+    border-color: var(--hr-violet-dark) !important;
+    color: #fff !important;
+}
+body .btn-secondary, body .btn-light, body .btn-cancel, body .btn-soft-primary, body .btn-soft-secondary, body .btn-soft-dark {
+    background-color: var(--hr-purple-light) !important;
+    border-color: var(--hr-purple) !important;
+    color: var(--hr-violet) !important;
+}
+body .btn-secondary:hover, body .btn-light:hover, body .btn-cancel:hover, body .btn-soft-primary:hover,
+body .btn-soft-secondary:hover, body .btn-soft-dark:hover { background-color: var(--hr-purple) !important; }
+body .btn-outline-primary, body .btn-outline-success, body .btn-outline-secondary, body .btn-outline-info {
+    background-color: #fff !important;
+    border-color: var(--hr-violet) !important;
+    color: var(--hr-violet) !important;
+}
+body .btn-outline-primary:hover, body .btn-outline-success:hover, body .btn-outline-secondary:hover,
+body .btn-outline-info:hover { background-color: var(--hr-purple-light) !important; }
+
+/* ---------- Badges, text and backgrounds ---------- */
+body .text-primary, body .text-success, body .text-info, body .text-warning, body .text-orange { color: var(--hr-violet) !important; }
+body .bg-primary:not(.btn), body .bg-success:not(.btn) { background-color: var(--hr-violet) !important; color: #fff; }
+body .bg-info:not(.btn), body .bg-warning:not(.btn), body .bg-orange:not(.btn):not(button):not(a) {
+    background-color: var(--hr-blue-light) !important;
+    color: var(--hr-ink) !important;
+}
+body .bg-primary-subtle, body .bg-success-subtle, body .bg-soft-secondary, body .badge-soft-success, body .badge-soft-primary {
+    background-color: var(--hr-purple-light) !important;
+    color: var(--hr-violet) !important;
+}
+body .bg-info-subtle, body .bg-soft-info, body .badge-soft-warning {
+    background-color: var(--hr-blue-light) !important;
+    color: var(--hr-ink) !important;
+}
+body .form-check-input:checked { background-color: var(--hr-violet) !important; border-color: var(--hr-violet) !important; }
+body .nav-pills .nav-link.active, body .page-item.active .page-link {
+    background-color: var(--hr-violet) !important;
+    border-color: var(--hr-violet) !important;
+    color: #fff !important;
+}
+
+/* ---------- Utility colour classes used by HR views ---------- */
+body .bg-amber-100, body .bg-amber-50, body .bg-blue-100, body .bg-blue-50, body .bg-orange-100, body .bg-orange-25, body .bg-orange-300, body .bg-orange-50, body .hover\:bg-blue-50:hover, body .hover\:bg-orange-200:hover, body .hover\:bg-orange-25:hover, body .hover\:bg-orange-50:hover { background-color:#EFF5FB !important; }
+body .bg-amber-500, body .bg-amber-600, body .bg-blue-500, body .bg-blue-600, body .bg-green-500, body .bg-green-600, body .bg-indigo-500, body .bg-indigo-600, body .bg-indigo-700, body .bg-orange-500, body .bg-orange-600, body .bg-purple-500, body .bg-purple-600 { background-color:#4C38B3 !important; }
+body .bg-green-100, body .bg-green-50, body .bg-indigo-100, body .bg-indigo-50, body .bg-purple-100, body .bg-purple-50, body .hover\:bg-green-100:hover, body .hover\:bg-green-200:hover, body .hover\:bg-green-50:hover, body .hover\:bg-indigo-50:hover, body .hover\:bg-purple-200:hover { background-color:#F4F1FA !important; }
+body .border-amber-200, body .border-blue-200, body .border-blue-300, body .border-green-200, body .border-green-300, body .border-indigo-200, body .border-indigo-300, body .border-orange-100, body .border-orange-200, body .border-orange-300, body .border-purple-200, body .border-purple-300, body .hover\:border-blue-300:hover, body .hover\:border-green-300:hover { border-color:#E4DAF8 !important; }
+body .border-blue-500, body .border-green-400, body .border-indigo-500, body .hover\:border-orange-500:hover { border-color:#4C38B3 !important; }
+body .from-indigo-500 { --tw-gradient-from:#4C38B3 !important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,#E4DAF8) !important; }
+body .from-sky-200 { --tw-gradient-from:#EFF5FB !important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,#E4DAF8) !important; }
+body .hover\:bg-blue-600:hover, body .hover\:bg-blue-700:hover, body .hover\:bg-green-600:hover, body .hover\:bg-green-700:hover, body .hover\:bg-indigo-600:hover, body .hover\:bg-indigo-700:hover, body .hover\:bg-orange-600:hover, body .hover\:bg-purple-600:hover { background-color:#3D2C91 !important; }
+body .hover\:text-blue-700:hover, body .hover\:text-blue-800:hover, body .hover\:text-green-800:hover, body .hover\:text-indigo-700:hover, body .hover\:text-indigo-800:hover, body .hover\:text-orange-500:hover, body .text-amber-600, body .text-amber-700, body .text-amber-800, body .text-blue-500, body .text-blue-600, body .text-blue-700, body .text-green-500, body .text-green-600, body .text-green-700, body .text-green-800, body .text-indigo-500, body .text-indigo-600, body .text-indigo-700, body .text-indigo-800, body .text-orange-600, body .text-orange-700, body .text-orange-800, body .text-purple-600, body .text-purple-700, body .text-purple-800 { color:#4C38B3 !important; }
+body .ring-blue-500, body .ring-indigo-500, body .ring-orange-500 { --tw-ring-color:#4C38B3 !important; }
+body .to-amber-100, body .to-blue-200 { --tw-gradient-to:#EFF5FB !important; }
+body .to-indigo-600 { --tw-gradient-to:#3D2C91 !important; }

@@ -11,21 +11,21 @@
     .mgrv3 .profile-block{text-align:center;padding-bottom:16px;border-bottom:.5px solid #f1f5f9;}
     .mgrv3 .av-wrap{position:relative;width:64px;height:64px;margin:0 auto 10px;}
     .mgrv3 .av-circle{width:64px;height:64px;border-radius:50%;border:2.5px solid #B9A3EA;background:#E4DAF8;display:flex;align-items:center;justify-content:center;color:#4B2E83;font-size:18px;font-weight:600;}
-    .mgrv3 .online-dot{width:12px;height:12px;background:#22c55e;border-radius:50%;border:2.5px solid #fff;position:absolute;bottom:2px;right:2px;}
+    .mgrv3 .online-dot{width:12px;height:12px;background:#4C38B3;border-radius:50%;border:2.5px solid #fff;position:absolute;bottom:2px;right:2px;}
     .mgrv3 .p-name{font-size:15px;font-weight:600;color:#1e293b;}
     .mgrv3 .p-sub{font-size:12px;color:#94a3b8;margin-top:3px;}
-    .mgrv3 .role-pill{display:inline-flex;align-items:center;gap:5px;background:#E1F5EE;border:.5px solid #9FE1CB;border-radius:20px;padding:4px 12px;font-size:11px;color:#0F6E56;margin-top:8px;font-weight:600;}
+    .mgrv3 .role-pill{display:inline-flex;align-items:center;gap:5px;background:#F4F1FA;border:.5px solid #C5BCEF;border-radius:20px;padding:4px 12px;font-size:11px;color:#4C38B3;margin-top:8px;font-weight:600;}
     .mgrv3 .block-title{font-size:12px;font-weight:600;color:#1e293b;margin-bottom:8px;}
     .mgrv3 .qs-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:.5px solid #f1f5f9;}
     .mgrv3 .qs-row:last-child{border-bottom:none;}
     .mgrv3 .qs-label{font-size:12px;color:#64748b;}
     .mgrv3 .qs-val{font-size:13px;font-weight:600;color:#1e293b;}
-    .mgrv3 .qs-val.green{color:#0F6E56;}
+    .mgrv3 .qs-val.green{color:#4C38B3;}
     .mgrv3 .qs-val.orange{color:#c2410c;}
     .mgrv3 .qs-val.blue{color:#1a2f52;}
     .mgrv3 .act-btn{display:flex;align-items:center;gap:10px;width:100%;background:#f8fafc;border:.5px solid #e2e8f0;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:600;color:#1e293b;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s;}
-    .mgrv3 .act-btn:hover{background:#E1F5EE;border-color:#9FE1CB;color:#0F6E56;}
-    .mgrv3 .act-btn i{width:18px;text-align:center;color:#25A69A;font-size:14px;}
+    .mgrv3 .act-btn:hover{background:#F0EDFB;border-color:#C5BCEF;color:#4C38B3;}
+    .mgrv3 .act-btn i{width:18px;text-align:center;color:#4C38B3;font-size:14px;}
     .mgrv3 .act-btn.danger i{color:#ef4444;}
     .mgrv3 .act-btn.danger:hover{background:#fef2f2;border-color:#fecaca;color:#b91c1c;}
     .mgrv3 .main{flex:1;padding:0 20px 20px 20px;display:flex;flex-direction:column;gap:16px;min-width:0;}
@@ -44,21 +44,21 @@
     .mgrv3 .card{background:#fff;border-radius:0;border:.5px solid #e2e8f0;padding:18px 20px;box-shadow:none;}
     .mgrv3 .card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;}
     .mgrv3 .card-title{font-size:13px;font-weight:600;color:#1e293b;}
-    .mgrv3 .card-link{font-size:12px;color:#25A69A;font-weight:600;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;}
+    .mgrv3 .card-link{font-size:12px;color:#4C38B3;font-weight:600;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;}
     .mgrv3 .feed{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;}
     .mgrv3 .feed-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;border-left:3px solid #cbd5e1;background:#f8fafc;}
     .mgrv3 .feed-item.red{background:#fef2f2;border-left-color:#ef4444;}
-    .mgrv3 .feed-item.orange{background:#fff7ed;border-left-color:#f97316;}
+    .mgrv3 .feed-item.orange{background:#fff7ed;border-left-color:#4C38B3;}
     .mgrv3 .feed-item.purple{background:#faf5ff;border-left-color:#a855f7;}
     .mgrv3 .feed-item i{margin-top:2px;font-size:13px;}
     .mgrv3 .feed-item.red i{color:#ef4444;}
-    .mgrv3 .feed-item.orange i{color:#f97316;}
+    .mgrv3 .feed-item.orange i{color:#4C38B3;}
     .mgrv3 .feed-item.purple i{color:#a855f7;}
     .mgrv3 .feed-t{font-size:12px;font-weight:600;color:#1e293b;}
     .mgrv3 .feed-s{font-size:11px;color:#94a3b8;margin-top:2px;}
     .mgrv3 .feed-empty{font-size:12px;color:#94a3b8;text-align:center;padding:24px 0;}
-    .mgrv3 .hdr-btn{display:inline-flex;align-items:center;gap:5px;background:#25A69A;border:none;border-radius:7px;padding:5px 11px;font-size:11px;line-height:1.5;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;}
-    .mgrv3 .hdr-btn:hover{background:#0F6E56;color:#fff;}
+    .mgrv3 .hdr-btn{display:inline-flex;align-items:center;gap:5px;background:#4C38B3;border:none;border-radius:7px;padding:5px 11px;font-size:11px;line-height:1.5;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;}
+    .mgrv3 .hdr-btn:hover{background:#3D2C91;color:#fff;}
     .mgrv3 .ts-tbl{width:100%;border-collapse:collapse;}
     .mgrv3 .ts-tbl th{font-size:11px;color:#94a3b8;font-weight:600;text-align:left;padding:0 12px 10px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
     .mgrv3 .ts-tbl th.c,.mgrv3 .ts-tbl td.c{text-align:center;}
@@ -136,6 +136,7 @@
 
     <!-- ============ MAIN ============ -->
     <div class="main">
+        <h1 class="hr-title">Dashboard</h1>
 
      <!-- Quick glance stat cards -->
      <div class="stat-row">
@@ -282,11 +283,11 @@
     box-shadow:0 18px 50px rgba(15,23,42,.30);display:none;flex-direction:column;font-family:'Inter',system-ui,sans-serif;}
   .hrbot-panel.open{display:flex;}
   .hrbot-head{background:#1a2f52;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;}
-  .hrbot-head .hrbot-av{width:34px;height:34px;border-radius:50%;background:#0F6E56;display:flex;align-items:center;
+  .hrbot-head .hrbot-av{width:34px;height:34px;border-radius:50%;background:#4C38B3;display:flex;align-items:center;
     justify-content:center;font-size:15px;overflow:hidden;}
   .hrbot-head .hrbot-av img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
   .hrbot-head .hrbot-title{font-size:14px;font-weight:600;line-height:1.2;}
-  .hrbot-head .hrbot-sub{font-size:11px;color:#9FE1CB;}
+  .hrbot-head .hrbot-sub{font-size:11px;color:#C5BCEF;}
   .hrbot-head .hrbot-close{margin-left:auto;background:none;border:none;color:#cbd5e1;font-size:18px;cursor:pointer;}
   .hrbot-body{flex:1;overflow-y:auto;padding:16px;background:#f1f5f9;display:flex;flex-direction:column;gap:12px;}
   .hrbot-msg{max-width:88%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;
@@ -294,19 +295,19 @@
   .hrbot-msg.bot{background:#fff;color:#1e293b;border:.5px solid #e2e8f0;align-self:flex-start;border-bottom-left-radius:4px;}
   .hrbot-msg.user{background:#1a2f52;color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
   .hrbot-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;background:#fff;border-radius:8px;overflow:hidden;}
-  .hrbot-tbl th{background:#E1F5EE;color:#0F6E56;text-align:left;padding:6px 8px;font-weight:600;font-size:11px;
+  .hrbot-tbl th{background:#F4F1FA;color:#4C38B3;text-align:left;padding:6px 8px;font-weight:600;font-size:11px;
     text-transform:uppercase;letter-spacing:.3px;}
   .hrbot-tbl td{padding:6px 8px;border-top:.5px solid #f1f5f9;color:#334155;}
   .hrbot-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:#f1f5f9;}
   .hrbot-chip{background:#fff;border:.5px solid #cbd5e1;color:#475569;border-radius:16px;padding:5px 11px;font-size:11px;
     cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
-  .hrbot-chip:hover{background:#E1F5EE;border-color:#9FE1CB;color:#0F6E56;}
+  .hrbot-chip:hover{background:#F4F1FA;border-color:#C5BCEF;color:#4C38B3;}
   .hrbot-foot{display:flex;gap:8px;padding:12px;background:#fff;border-top:.5px solid #e2e8f0;}
   .hrbot-input{flex:1;border:.5px solid #cbd5e1;border-radius:22px;padding:9px 14px;font-size:13px;outline:none;font-family:inherit;}
-  .hrbot-input:focus{border-color:#25A69A;box-shadow:0 0 0 2px rgba(37,166,154,.15);}
-  .hrbot-send{width:40px;height:40px;border-radius:50%;background:#25A69A;border:none;color:#fff;font-size:15px;cursor:pointer;
+  .hrbot-input:focus{border-color:#4C38B3;box-shadow:0 0 0 2px rgba(37,166,154,.15);}
+  .hrbot-send{width:40px;height:40px;border-radius:50%;background:#4C38B3;border:none;color:#fff;font-size:15px;cursor:pointer;
     flex-shrink:0;transition:background .15s;}
-  .hrbot-send:hover{background:#0F6E56;}
+  .hrbot-send:hover{background:#3D2C91;}
   .hrbot-send:disabled{background:#94a3b8;cursor:not-allowed;}
   .hrbot-typing{display:flex;gap:4px;align-items:center;padding:10px 13px;}
   .hrbot-typing span{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:hrbotBlink 1.2s infinite both;}

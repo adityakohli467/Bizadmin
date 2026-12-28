@@ -81,13 +81,13 @@
         }
         
         .dragEmployeeBox.drop-zone-active {
-            border: 2px dashed #4F46E5;
+            border: 2px dashed #4C38B3;
             background-color: rgba(79, 70, 229, 0.05);
             border-radius: 6px;
         }
         
         .dragEmployeeBox.drop-zone-hover {
-            border: 2px solid #4F46E5;
+            border: 2px solid #4C38B3;
             background-color: rgba(79, 70, 229, 0.1);
             border-radius: 6px;
         }
@@ -192,6 +192,7 @@
     <!-- Mobile Overlay -->
     <div class="mobile-overlay" id="mobile-overlay"></div>
     
+    <h1 class="hr-title px-4">Roster Builder</h1>
     <div class="flex h-screen overflow-hidden">
     <!-- Left Sidebar (Employee List) -->
     <?php if(!isset($roleId) || $roleId != 4) { ?>
