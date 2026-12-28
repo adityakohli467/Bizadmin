@@ -690,6 +690,11 @@ $response = [
         ($value !='' && !in_array($key,$excludedValues) ? $data_user[$key] = $value : '');   
         }
 
+        // the loop above skips blanks, so choosing "Select Stress Profile" must be saved here
+        if (isset($_POST['stress_profile'])) {
+            $data_user['stress_profile'] = $_POST['stress_profile'];
+        }
+
         // ---------- Works At : assign one or more locations to the employee (admin/manager) ----------
         if (isset($_POST['locationIds']) && is_array($_POST['locationIds'])) {
             $locationIdsPosted = array_values(array_filter(array_map('trim', $_POST['locationIds']), function ($v) { return $v !== ''; }));

@@ -273,6 +273,29 @@ class Employee_model extends CI_Model{
         return  $this->tenantDb->insert_id();
 	}
 
+	// Limits of each employee's stress profile, keyed by emp_id, for roster warnings
+	public function stressLimits()
+	{
+		$rows = $this->tenantDb
+			->select('e.emp_id, e.first_name, e.last_name, sp.stressProfileName, sp.maxHrsPWeek, sp.maxHrsPDay, sp.maxDaysPWeek')
+			->from('HR_employee e')
+			->join('HR_stressProfile sp', 'sp.id = e.stress_profile')
+			->where(array('e.is_deleted' => 0, 'sp.is_deleted' => 0, 'sp.status' => 1))
+			->get()->result_array();
+
+		$limits = array();
+		foreach ($rows as $row) {
+			$limits[$row['emp_id']] = array(
+				'name'    => trim($row['first_name'] . ' ' . $row['last_name']),
+				'profile' => $row['stressProfileName'],
+				'week'    => (float) $row['maxHrsPWeek'],
+				'day'     => (float) $row['maxHrsPDay'],
+				'shift'   => (float) $row['maxDaysPWeek']   // column name is historic: it holds hours per shift
+			);
+		}
+		return $limits;
+	}
+
 	// HR > Settings > General Config > Enable tier. Until the switch is first
 	// saved it follows tier-based payroll, so those sites keep the field.
 	public function isTierEnabled($locationId)

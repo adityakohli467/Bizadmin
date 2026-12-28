@@ -59,7 +59,7 @@
                                                 <td><?php echo $stresprofile['maxDaysPWeek'] ?></td>
                                                 <td>
                                               <div class="d-inline-block">
-                                                <button type="button" class="btn btn-success btn-icon waves-effect waves-light" onclick="editStressProfile(<?php echo $stresprofile['id'] ?>,'<?php echo $stresprofile['stressProfileName'] ?>',<?php echo $stresprofile['maxHrsPWeek'] ?>,<?php echo $stresprofile['maxHrsPDay'] ?>,<?php echo $stresprofile['maxDaysPWeek'] ?>)"><i class="ri-edit-box-line"></i></button>  
+                                                <button type="button" class="btn btn-success btn-icon waves-effect waves-light" onclick="editStressProfile(<?php echo htmlspecialchars(implode(',', array_map('json_encode', array((int) $stresprofile['id'], (string) $stresprofile['stressProfileName'], (string) $stresprofile['maxHrsPWeek'], (string) $stresprofile['maxDaysPWeek'], (string) $stresprofile['maxHrsPDay']))), ENT_QUOTES); ?>)"><i class="ri-edit-box-line"></i></button>  
                                                 <button type="button" class="btn btn-danger btn-icon waves-effect waves-light" onclick="deleteRow(<?php echo $stresprofile['id'] ?>,'HR_stressProfile')"><i class="ri-delete-bin-5-line"></i></button>
                                                </div>
                                                 </td>
@@ -574,8 +574,8 @@
                                             <div class="col-xxl-3 col-md-6">
                                                 <div>
                                                     <label for="maxHrsPWeek" class="form-label">Maximum hours per week</label>
-                                                    <input type="text" name="maxHrsPWeek" class="form-control" id="maxHrsPWeek">
-                                                    <small>The maximum number of hours that an employee should be expected to work within a week</small>
+                                                    <input type="number" min="0" name="maxHrsPWeek" class="form-control" id="maxHrsPWeek">
+                                                    <small>The maximum number of hours that an employee should be expected to work within a week. Leave a limit blank for no limit. The roster warns when a limit is exceeded.</small>
                                                 </div>
                                             </div>
 
@@ -587,7 +587,7 @@
                                                     <input type="number" name="maxDaysPWeek" class="form-control form-control-icon" id="maxDaysPWeek">
                                                      
                                                     </div>
-                                                    <small>The maximum number of days that an employee should be expected to work per shift.</small>
+                                                    <small>The maximum number of hours that an employee should be expected to work in one shift.</small>
                                                 </div>
                                             </div>
                                             
@@ -751,14 +751,11 @@
            "method" :"post",
            "data" :formData,
            "success" :function(response){
-             $(".createStressProfileBtn").html('Stress Profile Created');
+             location.reload();
            }
        });
        
-       setTimeout(function () {
-        $(".createStressProfileBtn").html('Create');
-        $('.createStressProfileModal').modal('hide');
-      }, 2500);
+
    }
    
   $('.uploadConfigFile').click(function(){
@@ -930,7 +927,8 @@ function updateLeaveType(obj){
 }
 
 function addNewStressProfile(){
-$("#leaveForm")[0].reset();    
+$("#stressProfileForm")[0].reset();
+$("#stressProfileId").val('');
 $('.updateStressProfileBtn').addClass('d-none');
 $('.createStressProfileBtn').removeClass('d-none');    
 $('.createStressProfileModal').modal('show');    

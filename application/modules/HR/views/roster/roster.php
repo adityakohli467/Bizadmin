@@ -1714,6 +1714,7 @@ function exportRosterToPDF() {
 }
 </script>
 
+<?php if (!isset($roleId) || $roleId != 4) { $this->load->view('roster/stressWarning'); } ?>
 <?php $this->load->view('components/scroll_to_top'); ?>
 </body>
 </html>
