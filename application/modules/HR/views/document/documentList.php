@@ -11,24 +11,20 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="card">
-                        <div class="card-header">
-                            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                                <h4 class="mb-sm-0 text-black">Manage Documents</h4>
-                                <div class="page-title-right">
-                                    <div class="d-flex justify-content-sm-end">
-                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#flipModal">
-                                            <i class="ri-add-line fs-14 align-bottom me-1"></i>Add Document
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+  <h5 class="card-title mb-0 text-black">Manage Documents</h5>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#flipModal">
+                                            <i class="ri-add-line"></i> Add Document
                                         </button>
-                                        <button type="button" class="btn btn-primary" id="editModal" data-bs-toggle="modal" data-bs-target="#flipEditModal" style="display:none"></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+    <button type="button" class="btn btn-primary" id="editModal" data-bs-toggle="modal" data-bs-target="#flipEditModal" style="display:none"></button>
+  </div>
+</div>
 
-                        <div class="card-body">
+<div class="card-body">
                             <div id="siteList">
-                                <div class="table-responsive table-card mb-1">
-                                    <table class="table align-middle table-nowrap" id="docListDatatable">
+                                <div class="table-responsive">
+                                    <table class="table nowrap table-striped align-middle" id="docListDatatable">
                                         <thead class="table-light">
                                             <tr>
                                                 <th class="sort" data-sort="document_name">Document Name</th>
@@ -191,7 +187,9 @@
             });
             
       $('#docListDatatable').DataTable({
-                 lengthChange: false,
+                 paging: false,
+    lengthChange: false,
+    info: false,
                  ordering: false,
                 "columnDefs": [ {
                   "targets"  : 'no-sort',

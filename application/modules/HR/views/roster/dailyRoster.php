@@ -95,7 +95,8 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 .dr-track{flex:1 1 auto;position:relative;min-width:0;}
 
 .dr-hours{display:flex;height:100%;}
-.dr-hours .h{flex:1 1 0;min-width:0;border-left:1px solid #eef2f6;padding:12px 0;text-align:center;font-size:.78rem;color:#64748b;font-weight:600;}
+.dr-hours .h{flex:1 1 0;min-width:0;border-left:1px solid #eef2f6;padding:12px 0;text-align:left;padding-left:5px;font-size:.78rem;color:#64748b;font-weight:600;white-space:nowrap;}
+.dr-hours .h:last-child{display:flex;justify-content:space-between;padding-right:5px;}
 .dr-hours .h:first-child{border-left:0;}
 
 .dr-lane{position:relative;height:72px;}
@@ -103,9 +104,9 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 .dr-lane .cols span{flex:1 1 0;min-width:0;border-left:1px solid #f2f5f9;}
 .dr-lane .cols span:first-child{border-left:0;}
 
-.dr-bar{position:absolute;top:18px;height:36px;background:#bfdbfe;border:1px solid #93c5fd;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:.8rem;font-weight:600;color:#1e3a5f;white-space:nowrap;overflow:hidden;z-index:1;}
+.dr-bar{position:absolute;top:18px;height:36px;background:#bfdbfe;border:1px solid #93c5fd;border-radius:6px;display:flex;align-items:center;padding:0 6px;font-size:.8rem;font-weight:600;color:#1e3a5f;white-space:nowrap;overflow:hidden;z-index:1;}
 .dr-break{position:absolute;top:18px;height:36px;background:#fed7aa;border:1px solid #fdba74;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;color:#7c4a11;z-index:2;overflow:hidden;}
-.dr-nobreak{margin-left:8px;font-weight:500;color:#1e3a5f;opacity:.75;}
+.dr-nobreak{margin-left:3px;font-weight:500;color:#1e3a5f;opacity:.75;}
 
 .dr-empty{padding:40px 16px;text-align:center;color:#94a3b8;font-size:.92rem;}
 
@@ -198,7 +199,10 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
                 <div class="dr-track">
                     <div class="dr-hours">
                         <?php for ($h = $gridStartHour; $h < $gridEndHour; $h++) { ?>
-                            <div class="h"><?php echo dr_hour_label($h); ?></div>
+                            <div class="h">
+                                <span><?php echo dr_hour_label($h); ?></span>
+                                <?php if ($h === $gridEndHour - 1) { ?><span class="end"><?php echo dr_hour_label($gridEndHour); ?></span><?php } ?>
+                            </div>
                         <?php } ?>
                     </div>
                 </div>

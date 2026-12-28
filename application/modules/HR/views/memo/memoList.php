@@ -245,6 +245,9 @@ ClassicEditor
 
 $(function () {
     const table = $('#memoList').DataTable({
+        paging: false,
+        lengthChange: false,
+        info: false,
         order: [[<?php echo $canManageMemos ? 4 : 2; ?>, 'desc']],
         columnDefs: [{ orderable: false, targets: <?php echo $canManageMemos ? '[0, 5]' : '[3]'; ?> }],
         language: { emptyTable: 'No memos yet' }

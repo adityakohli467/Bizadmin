@@ -14,180 +14,126 @@ foreach ($leaves as $lv) {
     elseif ($st === 3) { $rejected_leaves++; }
 }
 ?>
-<?php /* My Leaves: rendered inside the shared Velzon layout (header > content > footer). Page-specific assets only. */ ?>
-<link rel="stylesheet" href="<?php echo base_url(""); ?>theme-assets/css/tailwind.min.css">
-<?php $this->load->view('general/tailwind_common_assets'); ?>
-<style>
-    .my-leaves .text-gray-900 { color:#111827 !important; }
-    .my-leaves .text-gray-800 { color:#1f2937 !important; }
-    .my-leaves .text-gray-700 { color:#374151 !important; }
-    .my-leaves .text-gray-600 { color:#4b5563 !important; }
-    .my-leaves .text-gray-500 { color:#6b7280 !important; }
-    .my-leaves { font-family:'Inter', sans-serif; }
-</style>
-
-<main class="my-leaves w-full pb-8 hr-top" style="padding-top:90px; padding-bottom:60px;">
-  <div class="px-8">
-
-    <!-- Page header -->
-    <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-            <i class="fa-solid fa-calendar-check text-xl" style="color:#111827;"></i>
-            <h1 class="hr-title text-2xl font-bold" style="color:#111827;">My Leaves</h1>
-        </div>
-    </div>
-
-    <!-- Summary stats -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
-            <h3 class="text-3xl font-bold mb-1" style="color:#111827;"><?php echo $total_leaves; ?></h3>
-            <p class="text-sm text-gray-600">Total Requests</p>
-        </div>
-        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
-            <h3 class="text-3xl font-bold mb-1" style="color:#111827;"><?php echo $pending_leaves; ?></h3>
-            <p class="text-sm text-gray-600">Pending</p>
-        </div>
-        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
-            <h3 class="text-3xl font-bold mb-1" style="color:#111827;"><?php echo $approved_leaves; ?></h3>
-            <p class="text-sm text-gray-600">Approved</p>
-        </div>
-        <div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
-            <h3 class="text-3xl font-bold mb-1" style="color:#111827;"><?php echo $rejected_leaves; ?></h3>
-            <p class="text-sm text-gray-600">Rejected</p>
-        </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Leave history -->
-        <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 shadow-sm">
-            <div class="p-6 border-b border-gray-200 flex items-center justify-between">
-                <h3 class="text-lg font-bold text-gray-900">Leave History</h3>
-                <button type="button" id="openApplyLeave" class="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700">
-                    <i class="fa-solid fa-calendar-plus mr-2"></i>Apply for Leave
-                </button>
+<div class="main-content">
+  <div class="page-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h5 class="card-title mb-0 text-black">My Leaves</h5>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" id="openApplyLeave" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#applyLeaveModal"><i class="ri-add-line"></i> Apply for Leave</button>
+              </div>
             </div>
-
-            <?php if (empty($leaves)): ?>
-                <div class="p-10 text-center text-gray-500">
-                    <i class="fa-solid fa-inbox text-4xl mb-3 text-gray-300"></i>
-                    <p class="text-sm">You haven't applied for any leaves yet.</p>
-                </div>
-            <?php else: ?>
-                <div class="divide-y divide-gray-200">
-                    <?php foreach ($leaves as $lv): ?>
-                        <?php
-                            $st = (int)($lv['leave_status'] ?? 0);
-                            $status_label = ($st == 1) ? 'Pending' : (($st == 2) ? 'Approved' : 'Rejected');
-                            $badge_class  = ($st == 1) ? 'bg-orange-100 text-orange-700' : (($st == 2) ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700');
-                            $days = 0;
-                            if (!empty($lv['start_date']) && !empty($lv['end_date'])) {
-                                $days = (int)round((strtotime($lv['end_date']) - strtotime($lv['start_date'])) / 86400) + 1;
-                            }
-                        ?>
-                    <div class="p-6 hover:bg-gray-50">
-                        <div class="flex items-start justify-between mb-2">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-umbrella-beach text-indigo-600"></i>
-                                <h4 class="font-semibold text-gray-900"><?php echo htmlspecialchars($lv['leaveTypeName'] ?? 'N/A'); ?></h4>
-                            </div>
-                            <span class="px-3 py-1 <?php echo $badge_class; ?> text-xs font-semibold rounded-full"><?php echo $status_label; ?></span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-6 text-sm text-gray-600 mb-2">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-calendar"></i>
-                                <span><?php echo (!empty($lv['start_date']) ? date('M d, Y', strtotime($lv['start_date'])) : '') . ' - ' . (!empty($lv['end_date']) ? date('M d, Y', strtotime($lv['end_date'])) : ''); ?></span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-clock"></i>
-                                <span><?php echo $days; ?> day<?php echo $days == 1 ? '' : 's'; ?></span>
-                            </div>
-                            <?php if (!empty($lv['date_added'])): ?>
-                            <div class="flex items-center gap-2 text-gray-400">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                <span>Applied <?php echo date('M d, Y', strtotime($lv['date_added'])); ?></span>
-                            </div>
-                            <?php endif; ?>
-                        </div>
-                        <?php if (!empty($lv['leaveComments'])): ?>
-                        <p class="text-sm text-gray-600 mb-2"><span class="font-medium">Reason:</span> <?php echo htmlspecialchars($lv['leaveComments']); ?></p>
-                        <?php endif; ?>
-                        <?php if ($st == 3 && !empty($lv['approver_comment'])): ?>
-                        <p class="text-sm text-red-600 mb-2"><span class="font-medium">Manager note:</span> <?php echo htmlspecialchars($lv['approver_comment']); ?></p>
-                        <?php elseif ($st == 2 && !empty($lv['approver_comment'])): ?>
-                        <p class="text-sm text-green-700 mb-2"><span class="font-medium">Manager note:</span> <?php echo htmlspecialchars($lv['approver_comment']); ?></p>
-                        <?php endif; ?>
-                        <?php if ($st == 1): ?>
-                        <button data-id="<?php echo $lv['id']; ?>" class="cancel-leave-btn mt-1 px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm rounded-lg hover:bg-gray-50">
-                            <i class="fa-solid fa-ban mr-2"></i>Cancel Request
-                        </button>
-                        <?php endif; ?>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-        </div>
-
-        <!-- Leave balances -->
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm">
-            <div class="p-6 border-b border-gray-200">
-                <h3 class="text-lg font-bold text-gray-900">Leave Balance</h3>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-6 col-lg-3"><div class="p-3 rounded" style="background:#F4F1FA;">
+                  <div class="text-muted fw-medium">Total Requests</div>
+                  <div class="fs-22 fw-bold text-black"><?php echo $total_leaves; ?></div>
+                </div></div>
+                <div class="col-6 col-lg-3"><div class="p-3 rounded" style="background:#EFF5FB;">
+                  <div class="text-muted fw-medium">Pending</div>
+                  <div class="fs-22 fw-bold text-black"><?php echo $pending_leaves; ?></div>
+                </div></div>
+                <div class="col-6 col-lg-3"><div class="p-3 rounded" style="background:#FBF4EE;">
+                  <div class="text-muted fw-medium">Approved</div>
+                  <div class="fs-22 fw-bold text-black"><?php echo $approved_leaves; ?></div>
+                </div></div>
+                <div class="col-6 col-lg-3"><div class="p-3 rounded" style="background:#FCF1F3;">
+                  <div class="text-muted fw-medium">Rejected</div>
+                  <div class="fs-22 fw-bold text-black"><?php echo $rejected_leaves; ?></div>
+                </div></div>
+              </div>
+              <div class="row g-3 mb-3">
+                <?php foreach ($balances as $b) {
+                    $entitlement = (float) ($b['entitlements'] ?? 0);
+                    $used        = (float) ($b['used_days'] ?? 0);
+                    $remaining   = isset($b['remaining']) ? (float) $b['remaining'] : max(0, $entitlement - $used);
+                ?>
+                <div class="col-6 col-lg-3"><div class="p-3 rounded border">
+                  <div class="fw-medium text-black"><?php echo htmlspecialchars($b['leaveTypeName'] ?? ''); ?> balance</div>
+                  <div class="text-muted"><?php echo $used; ?> / <?php echo $entitlement; ?> days used, <?php echo $remaining; ?> remaining</div>
+                </div></div>
+                <?php } ?>
+              </div>
+              <div class="table-responsive">
+                <table id="myLeavesTable" class="table nowrap table-striped align-middle" style="width:100%">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Leave Type</th>
+                      <th>Dates</th>
+                      <th>Days</th>
+                      <th>Applied</th>
+                      <th>Status</th>
+                      <th>Reason</th>
+                      <th>Manager Note</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  <?php foreach ($leaves as $lv) {
+                      $st = (int) ($lv['leave_status'] ?? 0);
+                      $status_label = ($st == 1) ? 'Pending' : (($st == 2) ? 'Approved' : 'Rejected');
+                      $badge = ($st == 1) ? 'bg-info-subtle text-info' : (($st == 2) ? 'bg-primary-subtle text-primary' : 'bg-danger-subtle text-danger');
+                      $start = !empty($lv['start_date']) ? strtotime($lv['start_date']) : null;
+                      $end   = !empty($lv['end_date']) ? strtotime($lv['end_date']) : null;
+                      $days  = ($start && $end) ? (int) round(($end - $start) / 86400) + 1 : 0;
+                      $note  = ($st == 2 || $st == 3) ? ($lv['approver_comment'] ?? '') : '';
+                  ?>
+                    <tr>
+                      <td><?php echo htmlspecialchars($lv['leaveTypeName'] ?? 'N/A'); ?></td>
+                      <td data-order="<?php echo $start ? date('Y-m-d', $start) : ''; ?>"><?php echo ($start ? date('d-m-Y', $start) : '') . ' to ' . ($end ? date('d-m-Y', $end) : ''); ?></td>
+                      <td><?php echo $days; ?></td>
+                      <td><?php echo !empty($lv['date_added']) ? date('d-m-Y', strtotime($lv['date_added'])) : '-'; ?></td>
+                      <td><span class="badge <?php echo $badge; ?>"><?php echo $status_label; ?></span></td>
+                      <td class="text-wrap"><?php echo htmlspecialchars($lv['leaveComments'] ?? ''); ?></td>
+                      <td class="text-wrap"><?php echo htmlspecialchars($note); ?></td>
+                      <td>
+                        <?php if ($st == 1) { ?>
+                        <a href="#" data-id="<?php echo $lv['id']; ?>" class="cancel-leave-btn text-danger" title="Cancel Request"><i class="ri-close-circle-fill fs-16"></i></a>
+                        <?php } ?>
+                      </td>
+                    </tr>
+                  <?php } ?>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <div class="p-6 space-y-5">
-                <?php if (empty($balances)): ?>
-                    <p class="text-sm text-gray-500">No leave types configured.</p>
-                <?php else: ?>
-                    <?php foreach ($balances as $b): ?>
-                        <?php
-                            $entitlement = (float)($b['entitlements'] ?? 0);
-                            $used        = (float)($b['used_days'] ?? 0);
-                            $remaining   = isset($b['remaining']) ? (float)$b['remaining'] : max(0, $entitlement - $used);
-                            $percent     = $entitlement > 0 ? min(100, round(($used / $entitlement) * 100)) : 0;
-                        ?>
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="text-sm font-medium text-gray-800"><?php echo htmlspecialchars($b['leaveTypeName'] ?? ''); ?></span>
-                            <span class="text-sm text-gray-600"><?php echo $used; ?> / <?php echo $entitlement; ?> days</span>
-                        </div>
-                        <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-                            <div class="h-2 bg-indigo-500 rounded-full" style="width:<?php echo $percent; ?>%"></div>
-                        </div>
-                        <p class="text-xs text-gray-500 mt-1"><?php echo $remaining; ?> day<?php echo $remaining == 1 ? '' : 's'; ?> remaining</p>
-                    </div>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </div>
+          </div>
         </div>
+      </div>
     </div>
-
   </div>
+</div>
 
-  <!-- Apply for Leave Modal -->
-  <div id="applyLeaveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-50">
-    <div class="bg-white rounded-xl w-11/12 max-w-2xl overflow-y-auto" style="max-height:90vh;">
-        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-            <h3 class="text-lg font-bold text-gray-900"><i class="fa-solid fa-calendar-plus mr-2 text-indigo-600"></i>Request Leave</h3>
-            <button type="button" id="closeApplyLeave" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
-        </div>
-        <div class="p-6">
-            <div id="applyLeaveSuccess" class="hidden mb-4 px-4 py-3 rounded-lg bg-green-50 text-green-700 text-sm"><i class="fa-solid fa-check-circle mr-2"></i>Leave request submitted successfully!</div>
-            <div id="applyLeaveError" class="hidden mb-4 px-4 py-3 rounded-lg bg-red-50 text-red-700 text-sm"></div>
+<div class="modal fade" id="applyLeaveModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header p-3 bg-light">
+        <h5 class="modal-title text-black">Request Leave</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="applyLeaveSuccess" class="alert alert-success d-none"><i class="fa-solid fa-check-circle me-1"></i>Leave request submitted successfully!</div>
+            <div id="applyLeaveError" class="alert alert-danger d-none"></div>
 
             <form id="applyLeaveForm" enctype="multipart/form-data">
                 <input type="hidden" name="emp_id" value="<?php echo htmlspecialchars($empId ?? ''); ?>">
                 <input type="hidden" name="<?php echo $csrf_name; ?>" value="<?php echo $csrf_hash; ?>">
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Start Date <span class="text-red-500">*</span></label>
-                        <input type="date" name="start_date" id="al_start_date" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Start Date <span class="text-danger">*</span></label>
+                        <input type="date" name="start_date" id="al_start_date" required class="form-control">
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">End Date <span class="text-red-500">*</span></label>
-                        <input type="date" name="end_date" id="al_end_date" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="col-md-6">
+                        <label class="form-label">End Date <span class="text-danger">*</span></label>
+                        <input type="date" name="end_date" id="al_end_date" required class="form-control">
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Leave Type <span class="text-red-500">*</span></label>
-                        <select name="leave_type" id="al_leave_type" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div class="col-md-6">
+                        <label class="form-label">Leave Type <span class="text-danger">*</span></label>
+                        <select name="leave_type" id="al_leave_type" required class="form-select">
                             <option value="">Select Leave Type</option>
                             <?php if (!empty($leaveTypes)): ?>
                                 <?php foreach ($leaveTypes as $type): ?>
@@ -196,27 +142,25 @@ foreach ($leaves as $lv) {
                             <?php endif; ?>
                         </select>
                     </div>
-                    <div id="al_cert_field" class="hidden">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Medical Certificate <span class="text-red-500">*</span></label>
-                        <input type="file" name="userfile[]" id="al_cert" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" multiple class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900">
-                        <p class="text-xs text-gray-500 mt-1">Required for sick leave (PDF, JPG, PNG, DOC).</p>
+                    <div id="al_cert_field" class="col-md-6 d-none">
+                        <label class="form-label">Medical Certificate <span class="text-danger">*</span></label>
+                        <input type="file" name="userfile[]" id="al_cert" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" multiple class="form-control">
+                        <p class="text-muted fs-12 mt-1 mb-0">Required for sick leave (PDF, JPG, PNG, DOC).</p>
                     </div>
-                    <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Comments</label>
-                        <textarea name="leaveComments" rows="3" placeholder="Enter reason for leave..." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    <div class="col-12">
+                        <label class="form-label">Comments</label>
+                        <textarea name="leaveComments" rows="3" placeholder="Enter reason for leave..." class="form-control"></textarea>
                     </div>
                 </div>
             </form>
-        </div>
-        <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-200">
-            <button type="button" id="cancelApplyLeave" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm rounded-lg hover:bg-gray-50">Cancel</button>
-            <button type="button" id="submitApplyLeave" class="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700">
-                <i class="fa-solid fa-paper-plane mr-2"></i><span class="btn-label">Submit Request</span>
-            </button>
-        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" id="submitApplyLeave" class="btn btn-primary"><i class="ri-send-plane-fill"></i> <span class="btn-label">Submit Request</span></button>
+      </div>
     </div>
   </div>
-</main>
+</div>
 
 <script>
 const leaveBaseUrl = '<?php echo site_url('HR/Leave'); ?>';
@@ -226,6 +170,7 @@ const leaveCsrfHash = '<?php echo $csrf_hash; ?>';
 document.addEventListener('click', function (e) {
     const cancelEl = e.target.closest('.cancel-leave-btn');
     if (!cancelEl) return;
+    e.preventDefault();
     const id = cancelEl.dataset.id;
     if (!confirm('Cancel this leave request?')) return;
     fetch(leaveBaseUrl + '/cancelLeave', {
@@ -244,9 +189,6 @@ document.addEventListener('click', function (e) {
 
 // ---------- Apply for Leave modal ----------
 (function () {
-    const modal    = document.getElementById('applyLeaveModal');
-    const openBtn  = document.getElementById('openApplyLeave');
-    const closeEls = ['closeApplyLeave', 'cancelApplyLeave'].map(id => document.getElementById(id));
     const submitBtn = document.getElementById('submitApplyLeave');
     const form     = document.getElementById('applyLeaveForm');
     const typeSel  = document.getElementById('al_leave_type');
@@ -255,19 +197,11 @@ document.addEventListener('click', function (e) {
     const successBox = document.getElementById('applyLeaveSuccess');
     const errorBox   = document.getElementById('applyLeaveError');
 
-    function openModal() {
-        successBox.classList.add('hidden');
-        errorBox.classList.add('hidden');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    }
-    function closeModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-    }
-
-    if (openBtn) openBtn.addEventListener('click', openModal);
-    closeEls.forEach(el => el && el.addEventListener('click', closeModal));
+    // Start with a clean message area each time the form is opened
+    document.getElementById('applyLeaveModal').addEventListener('show.bs.modal', function () {
+        successBox.classList.add('d-none');
+        errorBox.classList.add('d-none');
+    });
 
     // Keep end date on or after start date
     const startInput = document.getElementById('al_start_date');
@@ -283,18 +217,18 @@ document.addEventListener('click', function (e) {
     typeSel.addEventListener('change', function () {
         const isSick = /sick/i.test(typeSel.options[typeSel.selectedIndex].text);
         if (isSick) {
-            certField.classList.remove('hidden');
+            certField.classList.remove('d-none');
             certInput.setAttribute('required', 'required');
         } else {
-            certField.classList.add('hidden');
+            certField.classList.add('d-none');
             certInput.removeAttribute('required');
             certInput.value = '';
         }
     });
 
     submitBtn.addEventListener('click', function () {
-        errorBox.classList.add('hidden');
-        successBox.classList.add('hidden');
+        errorBox.classList.add('d-none');
+        successBox.classList.add('d-none');
 
         if (!form.checkValidity()) {
             form.reportValidity();
@@ -305,14 +239,14 @@ document.addEventListener('click', function (e) {
         const endVal   = document.getElementById('al_end_date').value;
         if (startVal && endVal && endVal < startVal) {
             errorBox.textContent = 'End date must be the same as or after the start date.';
-            errorBox.classList.remove('hidden');
+            errorBox.classList.remove('d-none');
             return;
         }
 
         const isSick = /sick/i.test(typeSel.options[typeSel.selectedIndex].text);
         if (isSick && certInput.files.length === 0) {
             errorBox.textContent = 'Medical certificate is required for sick leave.';
-            errorBox.classList.remove('hidden');
+            errorBox.classList.remove('d-none');
             return;
         }
 
@@ -328,20 +262,28 @@ document.addEventListener('click', function (e) {
         }).then(r => r.json().catch(() => ({ success: true })))
           .then(res => {
               if (res === 'success' || (res && res.success)) {
-                  successBox.classList.remove('hidden');
+                  successBox.classList.remove('d-none');
                   setTimeout(function () { location.reload(); }, 1200);
               } else {
                   errorBox.textContent = (res && res.message) || 'Failed to submit leave request.';
-                  errorBox.classList.remove('hidden');
+                  errorBox.classList.remove('d-none');
                   submitBtn.disabled = false;
                   label.textContent = original;
               }
           }).catch(function () {
               errorBox.textContent = 'An error occurred. Please try again.';
-              errorBox.classList.remove('hidden');
+              errorBox.classList.remove('d-none');
               submitBtn.disabled = false;
               label.textContent = original;
           });
     });
 })();
+$('#myLeavesTable').DataTable({
+    paging: false,
+    lengthChange: false,
+    info: false,
+    columnDefs: [{ orderable: false, targets: [7] }],
+    order: [[1, 'desc']],
+    language: { emptyTable: 'You have not applied for any leave yet.' }
+});
 </script>

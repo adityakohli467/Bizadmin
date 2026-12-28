@@ -1,153 +1,62 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Timesheets</title>
-    <link rel="stylesheet" href="<?php echo base_url(""); ?>theme-assets/css/tailwind.min.css">
-    <?php $this->load->view('general/tailwind_common_assets'); ?>
-</head>
-<body class="bg-gray-100">
-
-
-
-<main id="main-content" class="px-6 py-10 hr-top">
-    <div id="timesheet-container" class="max-w-7xl mx-auto bg-white rounded-lg shadow-md p-6">
-        
-        <div id="page-header" class="mb-6">
-            <h1 class="hr-title text-2xl font-bold text-gray-800">Timesheets</h1>
-        </div>
-        
-        <div id="toolbar-section" class="flex items-center justify-end space-x-4 mb-6">
-            <a href="/HR/addTimesheetWithoutRoster" class="bg-magenta hover:bg-[#8f0f5c] px-3 py-1.5 rounded-md text-white font-medium text-xs transition">
-                <i class="fa-solid fa-plus"></i>
-                <span class="font-medium">Add Timesheet</span>
-            </a>
-
-            <button type="button" id="downloadTxtBtn" class="bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-md text-white font-medium text-xs transition">
-                <i class="fa-solid fa-download mr-1"></i>
-                <span class="font-medium">Download TXT</span>
-            </button>
-           
-
-              <button type="button" id="downloadExcelBtn" class="bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-md text-white font-medium text-xs transition">
-                <i class="fa-solid fa-download mr-1"></i>
-                <span class="font-medium">Download CSV</span>
-            </button>
-            
-            
-            <div class="relative">
-                <input 
-                    type="text" 
-                    id="search-timesheet"
-                    placeholder="Search:" 
-                    class="border border-gray-300 rounded-md px-4 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
+<div class="main-content">
+  <div class="page-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h5 class="card-title mb-0 text-black">Timesheets</h5>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" id="downloadTxtBtn" class="btn btn-outline-primary"><i class="ri-download-2-line"></i> Download TXT</button>
+                <button type="button" id="downloadExcelBtn" class="btn btn-outline-primary"><i class="ri-download-2-line"></i> Download CSV</button>
+                <a href="/HR/addTimesheetWithoutRoster" class="btn btn-primary"><i class="ri-add-line"></i> Add Timesheet</a>
+              </div>
             </div>
-        </div>
-        
-        <div id="table-section" class="overflow-x-auto">
-    <table class="min-w-full border border-gray-200 rounded-lg overflow-hidden">
-        <thead>
-            <tr class="bg-navy text-white">
-                <th class="px-4 py-4 text-center text-sm font-semibold" style="width: 50px;">
-                    <input type="checkbox" id="selectAllTimesheets" class="w-4 h-4 cursor-pointer" title="Select All">
-                </th>
-                <th class="px-6 py-4 text-left text-sm font-semibold">
-                    <div class="flex items-center space-x-2">
-                        <span>Timesheet Week</span>
-                        <i class="fa-solid fa-sort text-xs"></i>
-                    </div>
-                </th>
-                <th class="px-6 py-4 text-left text-sm font-semibold">
-                    Action
-                </th>
-            </tr>
-        </thead>
-
-        <tbody class="bg-white divide-y divide-gray-200">
-
-            <?php if (isset($timesheets) && is_array($timesheets) && count($timesheets) > 0): ?>
-                <?php foreach ($timesheets as $t): ?>
-
-                    <?php
-                        // Safe values
-                        $date_from = isset($t['date_from']) ? $t['date_from'] : '';
-                        $date_to   = isset($t['date_to']) ? $t['date_to'] : '';
-
-                        // For readable date format (17th November – 23rd November)
-                        $fromFormatted = !empty($date_from) ? date("jS F", strtotime($date_from)) : '';
-                        $toFormatted   = !empty($date_to) ? date("jS F", strtotime($date_to)) : '';
-                    ?>
-
-                    <tr class="hover:bg-gray-50 transition-colors duration-150">
-                        <td class="px-4 py-4 text-center">
-                            <input type="checkbox" class="timesheet-checkbox w-4 h-4 cursor-pointer" data-date-from="<?= htmlspecialchars($date_from) ?>" data-date-to="<?= htmlspecialchars($date_to) ?>">
-                        </td>
-                        <td class="px-6 py-4 text-sm text-gray-700">
-                            <?= $fromFormatted . ' – ' . $toFormatted ?>
-                        </td>
-
-                        <td class="px-6 py-4">
-                            <div class="flex items-center space-x-2">
-                                <?php if(isset($generalConfigData['timesheetWORoster_toggle']) && $generalConfigData['timesheetWORoster_toggle'] == 1)  { ?>
-                                <a href="/HR/viewTimesheetWithoutRoster/<?php echo  $t['id']; ?>" class="px-3 py-1.5 rounded-md text-white font-medium text-xs transition bg-green-500 hover:bg-green-600">
-                                    <i class="fa-solid fa-eye"></i>
-                                    <span>View</span>
-                                </a>
-                                
-                                  <a href="/HR/addTimesheetWithoutRoster/<?php echo  $t['id']; ?>" class="px-3 py-1.5 rounded-md text-white font-medium text-xs transition bg-red-500 hover:bg-red-600">
-                                    <i class="fa-solid fa-pencil"></i>
-                                    <span>Edit</span>
-                                </a>
-                                
-                    <button class="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-md font-medium text-xs transition shadow-sm" onclick="showTimesheetRecreateModal(<?php echo  $t['id']; ?>)">
-                        <i class="fa-solid fa-copy mr-1"></i>
-                        Recreate
-                     </button>
-                    
-                                <?php }  ?>
-
-                                <a href="/HR/viewWeeklyTimesheet/<?php echo  $date_from; ?>/<?php echo  $date_to; ?>" class="px-3 py-1.5 rounded-md text-white font-medium text-xs transition bg-blue-500 hover:bg-blue-600">
-                                    <span>Manage Timesheets</span>
-                                </a>
-                                
-                       
-
-                            <a href="/HR/Timesheet/payrollCalculation/<?php echo $t['id']; ?>" 
-   class="px-3 py-1.5 rounded-md text-white font-medium text-xs transition bg-purple-500 hover:bg-purple-600">
-    <i class="fa-solid fa-calculator"></i>
-    <span>Payroll</span>
-</a>  
-
-<a href="/HR/Timesheet/downloadWeeklyReport/<?php echo $date_from; ?>/<?php echo $date_to; ?>" 
-   class="px-3 py-1.5 rounded-md text-white font-medium text-xs transition bg-indigo-500 hover:bg-indigo-600">
-    <i class="fa-solid fa-download"></i>
-    <span>Download Report</span>
-</a>
-
-                            </div>
-                        </td>
-
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="timesheetListTable" class="table nowrap table-striped align-middle" style="width:100%">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:10px;"><div class="form-check"><input type="checkbox" class="form-check-input fs-15" id="selectAllTimesheets" title="Select All"></div></th>
+                      <th>Timesheet Week</th>
+                      <th>Action</th>
                     </tr>
-                <?php endforeach; ?>
-            <?php else: ?>
-
-                <tr>
-                    <td colspan="4" class="px-6 py-4 text-center text-gray-500">
-                        No timesheets found.
-                    </td>
-                </tr>
-
-            <?php endif; ?>
-
-        </tbody>
-    </table>
+                  </thead>
+                  <tbody>
+                  <?php foreach ((!empty($timesheets) && is_array($timesheets) ? $timesheets : []) as $t) {
+                      $date_from = isset($t['date_from']) ? $t['date_from'] : '';
+                      $date_to   = isset($t['date_to']) ? $t['date_to'] : '';
+                      $fromFormatted = !empty($date_from) ? date("jS F", strtotime($date_from)) : '';
+                      $toFormatted   = !empty($date_to) ? date("jS F", strtotime($date_to)) : '';
+                  ?>
+                    <tr>
+                      <td><div class="form-check"><input type="checkbox" class="form-check-input fs-15 timesheet-checkbox" data-date-from="<?= htmlspecialchars($date_from) ?>" data-date-to="<?= htmlspecialchars($date_to) ?>"></div></td>
+                      <td data-order="<?= htmlspecialchars($date_from) ?>"><?= $fromFormatted . ' – ' . $toFormatted ?></td>
+                      <td>
+                        <ul class="list-inline hstack gap-2 mb-0">
+                          <?php if (isset($generalConfigData['timesheetWORoster_toggle']) && $generalConfigData['timesheetWORoster_toggle'] == 1) { ?>
+                          <li class="list-inline-item"><a href="/HR/viewTimesheetWithoutRoster/<?php echo $t["id"]; ?>" class="text-success d-inline-block" title="View"><i class="ri-eye-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a href="/HR/addTimesheetWithoutRoster/<?php echo $t["id"]; ?>" class="text-success d-inline-block" title="Edit"><i class="ri-pencil-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a href="#" class="text-success d-inline-block" title="Recreate" onclick="showTimesheetRecreateModal(<?php echo $t["id"]; ?>); return false;"><i class="ri-file-copy-fill fs-16"></i></a></li>
+                          <?php } ?>
+                          <li class="list-inline-item"><a href="/HR/viewWeeklyTimesheet/<?php echo $date_from; ?>/<?php echo $date_to; ?>" class="text-success d-inline-block" title="Manage Timesheets"><i class="ri-time-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a href="/HR/Timesheet/payrollCalculation/<?php echo $t["id"]; ?>" class="text-success d-inline-block" title="Payroll"><i class="ri-calculator-fill fs-16"></i></a></li>
+                          <li class="list-inline-item"><a href="/HR/Timesheet/downloadWeeklyReport/<?php echo $date_from; ?>/<?php echo $date_to; ?>" class="text-success d-inline-block" title="Download Report"><i class="ri-download-2-fill fs-16"></i></a></li>
+                        </ul>
+                      </td>
+                    </tr>
+                  <?php } ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-        
-    </div>
-</main>
 <!-- Hidden form for bulk TXT export -->
 <form id="bulkExportForm" method="POST" action="<?php echo base_url('HR/Timesheet/exportTimesheetTXBulk'); ?>" style="display:none;"></form>
 <!-- Hidden form for bulk Excel export -->
@@ -180,8 +89,6 @@
             </div>
         </div>
     </div>
-</body>
-</html>
 
 <script>
 
@@ -190,36 +97,28 @@ function showTimesheetRecreateModal(roster_id) {
             $("#recreateTimesheetModal").modal("show");
         }
 
-// Search functionality
-$('#search-timesheet').on('input', function() {
-    var searchText = $(this).val().toLowerCase();
-    $('#table-section tbody tr').each(function() {
-        var rowText = $(this).text().toLowerCase();
-        $(this).toggle(rowText.includes(searchText));
-    });
+const timesheetTable = $('#timesheetListTable').DataTable({
+    paging: false,
+    lengthChange: false,
+    info: false,
+    columnDefs: [{ orderable: false, targets: [0, 2] }],
+    order: [[1, 'desc']],
+    language: { emptyTable: 'No timesheets found.' }
 });
 
-// Select All checkbox
+// Select All applies to the rows matching the search
 $('#selectAllTimesheets').on('change', function() {
-    var isChecked = $(this).is(':checked');
-    $('.timesheet-checkbox').each(function() {
-        // Only toggle visible rows
-        if ($(this).closest('tr').is(':visible')) {
-            $(this).prop('checked', isChecked);
-        }
-    });
+    timesheetTable.$('.timesheet-checkbox', { search: 'applied' }).prop('checked', this.checked);
 });
 
-// Update Select All state when individual checkboxes change
-$(document).on('change', '.timesheet-checkbox', function() {
-    var totalVisible = $('.timesheet-checkbox:visible').length;
-    var checkedVisible = $('.timesheet-checkbox:visible:checked').length;
-    $('#selectAllTimesheets').prop('checked', totalVisible > 0 && totalVisible === checkedVisible);
+$('#timesheetListTable').on('change', '.timesheet-checkbox', function() {
+    var shown = timesheetTable.$('.timesheet-checkbox', { search: 'applied' });
+    $('#selectAllTimesheets').prop('checked', shown.length > 0 && shown.length === shown.filter(':checked').length);
 });
 
 // Download TXT for selected timesheets
 $('#downloadTxtBtn').on('click', function() {
-    var checked = $('.timesheet-checkbox:checked');
+    var checked = timesheetTable.$('.timesheet-checkbox:checked');
     if (checked.length === 0) {
         alert('Please select at least one timesheet week to download.');
         return;
@@ -240,7 +139,7 @@ $('#downloadTxtBtn').on('click', function() {
 
 // Download Excel for selected timesheets
 $('#downloadExcelBtn').on('click', function() {
-    var checked = $('.timesheet-checkbox:checked');
+    var checked = timesheetTable.$('.timesheet-checkbox:checked');
     if (checked.length === 0) {
         alert('Please select at least one timesheet week to download.');
         return;

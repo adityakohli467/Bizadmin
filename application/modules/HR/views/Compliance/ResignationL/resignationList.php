@@ -6,7 +6,7 @@
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
               <h5 class="card-title mb-0 text-black">Resignation Letter</h5>
-              <a class="btn btn-primary" type="button" href="<?php echo base_url('/HR/resignationL/AddResignationL') ?>"><i class="ri-user-add-line"></i> Resign</a>
+              <a class="btn btn-primary" type="button" href="<?php echo base_url('/HR/resignationL/AddResignationL') ?>"><i class="ri-add-line"></i> Resign</a>
             </div>
             <div class="card-body">
              <table id="reportList" class="table dt-responsive nowrap table-striped align-middle" style="width:100%">
@@ -79,7 +79,9 @@
 
 <script>
 let table = $('#reportList').DataTable({
-    pageLength: 10,
+    paging: false,
+    lengthChange: false,
+    info: false,
 });
 
     function deleteRecord(obj, recordId){
