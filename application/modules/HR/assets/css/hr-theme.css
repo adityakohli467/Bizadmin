@@ -245,3 +245,26 @@ body .doc-card-title { font-size:15px; font-weight:700; color:#1a2f52; margin-bo
 body .doc-current { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#fff; border:1px dashed #cfc3ee; padding:10px 12px; margin-bottom:14px; font-size:13px; word-break:break-all; }
 @media (min-width:768px) { body .modal .settings-inline-check { margin-top:36px; } }
 body .hr-form #v-pills-tabContent .table thead th { color:#fff !important; }
+
+/* ---------- Leave list status filters ---------- */
+body .leave-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+body .leave-filter { background:#fff; border:1px solid #cfc3ee; color:#4C38B3; border-radius:4px; padding:7px 16px; font-size:13px; font-weight:600; }
+body .leave-filter:hover { background:#F4F1FA; }
+body .leave-filter.active { background:#4C38B3; border-color:#4C38B3; color:#fff; }
+
+/* ---------- Close / Cancel: one visible style in every popup, delete confirms included ---------- */
+body .modal [data-bs-dismiss="modal"].btn:not(.btn-danger):not(.btn-primary):not(.btn-success),
+body #requestLeaveModal.fixed button.leave-modal-close.px-4,
+body #confirmRemoveCancel,
+body :is(#commentModal,#datePickerModal) button[class*="bg-gray"] {
+    display:inline-flex !important; align-items:center; justify-content:center; min-height:42px; min-width:100px;
+    padding:9px 22px !important; border-radius:10px !important; font-size:13px !important; font-weight:600 !important;
+    background:#E4DAF8 !important; border:1px solid #cfc3ee !important; color:#3D2C91 !important;
+    text-decoration:none !important; box-shadow:none !important;
+}
+body .modal [data-bs-dismiss="modal"].btn:not(.btn-danger):not(.btn-primary):not(.btn-success):hover,
+body #requestLeaveModal.fixed button.leave-modal-close.px-4:hover,
+body #confirmRemoveCancel:hover,
+body :is(#commentModal,#datePickerModal) button[class*="bg-gray"]:hover { background:#d6c8f4 !important; }
+body .modal .modal-body .remove .btn { min-height:42px; margin:0; border-radius:10px !important; }
+body .modal .modal-body .btn.btn-danger:not(#x) { min-height:42px; margin:0; padding:9px 22px !important; border-radius:10px !important; font-size:13px !important; }

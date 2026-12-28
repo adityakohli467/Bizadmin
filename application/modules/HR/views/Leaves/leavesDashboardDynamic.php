@@ -22,6 +22,7 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
             <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
               <h5 class="card-title mb-0 text-black">Leave Management</h5>
               <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addLeaveModal"><i class="ri-add-line"></i> Add Leave</button>
               </div>
             </div>
             <div class="card-body">
@@ -42,6 +43,12 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
                   <div class="text-muted fw-medium">Upcoming (30 days)</div>
                   <div class="fs-22 fw-bold text-black" id="upcoming_count"><?php echo $upcoming_count; ?></div>
                 </div></div>
+              </div>
+              <div class="leave-filters" role="group" aria-label="Filter by status">
+                <button type="button" class="leave-filter active" data-status="" aria-pressed="true">All (<?php echo $pending_count + $approved_count + $rejected_count; ?>)</button>
+                <button type="button" class="leave-filter" data-status="Pending" aria-pressed="false">Pending (<?php echo $pending_count; ?>)</button>
+                <button type="button" class="leave-filter" data-status="Approved" aria-pressed="false">Approved (<?php echo $approved_count; ?>)</button>
+                <button type="button" class="leave-filter" data-status="Rejected" aria-pressed="false">Rejected (<?php echo $rejected_count; ?>)</button>
               </div>
               <div class="table-responsive">
                 <table id="leaveRequestsTable" class="table nowrap table-striped align-middle" style="width:100%">
@@ -113,6 +120,126 @@ $pending_requests = array_values(array_filter($recent_requests, function ($r) {
     </div>
   </div>
 </div>
+
+<div class="modal fade" id="addLeaveModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header p-3 bg-light">
+        <h5 class="modal-title">Add Leave</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted">Record leave on behalf of an employee. It is saved as approved.</p>
+        <div id="addLeaveError" class="alert alert-danger d-none"></div>
+        <form id="addLeaveForm" enctype="multipart/form-data">
+          <input type="hidden" name="added_by_manager" value="1">
+          <input type="hidden" name="<?php echo $csrf_name; ?>" value="<?php echo $csrf_hash; ?>">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="ml_emp">Employee <span class="text-danger">*</span></label>
+              <select name="emp_id" id="ml_emp" class="form-select" required>
+                <option value="">Select Employee</option>
+                <?php foreach ((array) (isset($employees) ? $employees : []) as $emp) { ?>
+                  <option value="<?php echo (int) $emp['emp_id']; ?>"><?php echo htmlspecialchars($emp['name']); ?></option>
+                <?php } ?>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="ml_type">Leave Type <span class="text-danger">*</span></label>
+              <select name="leave_type" id="ml_type" class="form-select" required>
+                <option value="">Select Leave Type</option>
+                <?php foreach ((array) (isset($leaveTypes) ? $leaveTypes : []) as $type) { ?>
+                  <option value="<?php echo (int) $type['id']; ?>"><?php echo htmlspecialchars($type['leaveTypeName']); ?></option>
+                <?php } ?>
+              </select>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="part_day" value="1" id="ml_part_day">
+                <label class="form-check-label" for="ml_part_day">Employee left part-way through the day</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="ml_start"><span id="ml_start_label">Start Date</span> <span class="text-danger">*</span></label>
+              <input type="date" name="start_date" id="ml_start" class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
+            </div>
+            <div class="col-md-6" id="ml_end_field">
+              <label class="form-label" for="ml_end">End Date <span class="text-danger">*</span></label>
+              <input type="date" name="end_date" id="ml_end" class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
+            </div>
+            <div class="col-md-6 d-none" id="ml_time_field">
+              <label class="form-label" for="ml_left_at">Left At <span class="text-danger">*</span></label>
+              <input type="time" name="left_at" id="ml_left_at" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="ml_cert">Medical Certificate (optional)</label>
+              <input type="file" name="userfile[]" id="ml_cert" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="ml_comments">Comments</label>
+              <textarea name="leaveComments" id="ml_comments" rows="3" maxlength="190" class="form-control" placeholder="Reason for leave..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submitAddLeave">Add Leave</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+    const form = document.getElementById('addLeaveForm');
+    const partDay = document.getElementById('ml_part_day');
+    const start = document.getElementById('ml_start');
+    const end = document.getElementById('ml_end');
+    const leftAt = document.getElementById('ml_left_at');
+    const errorBox = document.getElementById('addLeaveError');
+    const submitBtn = document.getElementById('submitAddLeave');
+
+    partDay.addEventListener('change', function () {
+        const on = partDay.checked;
+        document.getElementById('ml_end_field').classList.toggle('d-none', on);
+        document.getElementById('ml_time_field').classList.toggle('d-none', !on);
+        document.getElementById('ml_start_label').textContent = on ? 'Date' : 'Start Date';
+        leftAt.required = on;
+        end.required = !on;
+    });
+
+    start.addEventListener('change', function () {
+        end.min = start.value;
+        if (!end.value || end.value < start.value) end.value = start.value;
+    });
+
+    function fail(message) {
+        errorBox.textContent = message;
+        errorBox.classList.remove('d-none');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Add Leave';
+    }
+
+    submitBtn.addEventListener('click', function () {
+        errorBox.classList.add('d-none');
+        if (partDay.checked) end.value = start.value;
+        if (!form.reportValidity()) return;
+        if (end.value < start.value) { fail('End date must be the same as or after the start date.'); return; }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+        fetch('<?php echo base_url("HR/Leaves/requestLeave"); ?>', {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            body: new FormData(form)
+        }).then(r => r.json()).then(res => {
+            if (res.success) location.reload();
+            else fail(res.message || 'Could not add the leave.');
+        }).catch(() => fail('An error occurred. Please try again.'));
+    });
+})();
+</script>
 
 <script>
 const baseUrl  = '<?php echo site_url('HR/Leave'); ?>';
@@ -207,12 +334,19 @@ document.addEventListener('click', function (e) {
     }
 });
 
-$('#leaveRequestsTable').DataTable({
+const leaveTable = $('#leaveRequestsTable').DataTable({
     paging: false,
     lengthChange: false,
     info: false,
     columnDefs: [{ orderable: false, targets: [6] }],
     order: [[2, 'desc']],
-    language: { emptyTable: 'No leave requests yet.' }
+    language: { emptyTable: 'No leave requests yet.', zeroRecords: 'No leave requests match this filter.' }
+});
+
+$('.leave-filter').on('click', function () {
+    $('.leave-filter').removeClass('active').attr('aria-pressed', 'false');
+    $(this).addClass('active').attr('aria-pressed', 'true');
+    const status = $(this).data('status');
+    leaveTable.column(4).search(status ? '^' + status + '$' : '', true, false).draw();
 });
 </script>

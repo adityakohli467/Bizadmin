@@ -491,7 +491,7 @@
                                                         trigger="loop" colors="primary:#4C38B3,secondary:#f06548"
                                                         style="width:90px;height:90px"></lord-icon>
                                                     <div class="mt-4 text-center">
-                                                        <h4 class="text-black">You are about to delete a employee ?</h4>
+                                                        <h4 class="text-black">You are about to delete an employee?</h4>
                                                         <p class="text-black fs-15 mb-4">Deleting an employee will make the employee profile inactive.  </p>
                                                         <div class="hstack gap-2 justify-content-center remove">
                                                             <button

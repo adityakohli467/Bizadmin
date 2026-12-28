@@ -48,11 +48,14 @@ class Leaves extends MY_Controller {
 	  $location_id = $this->session->userdata('location_id') ?: null;
 
         $summary = $this->Leave_model->get_leave_summary($location_id);
-        $recent = $this->Leave_model->get_leave_requests($location_id, null, 50, 0);
+        $recent = $this->Leave_model->get_leave_requests($location_id, null, 2000, 0);
 
         $data = [
             'summary' => $summary,
             'recent_requests' => $recent,
+            // for the manager's "Add Leave" form
+            'employees' => $this->employee_model->employeeList('', '0'),
+            'leaveTypes' => $this->common_model->fetchRecordsDynamically('HR_leaves', ['id', 'leaveTypeName'], [], 'leaveTypeName ASC'),
             'csrf_name' => $this->security->get_csrf_token_name(),
             'csrf_hash' => $this->security->get_csrf_hash()
         ];
@@ -211,13 +214,29 @@ class Leaves extends MY_Controller {
           return;
       }
 
+      // A manager recording leave for someone (Leave Management > Add Leave) is
+      // approved straight away. A part day records when the employee left.
+      $addedByManager = $this->canManageLeaves() && $this->input->post('added_by_manager');
+      $comments = trim((string) $this->input->post('leaveComments'));
+      if ($addedByManager && $this->input->post('part_day')) {
+          $leftAt = strtotime((string) $this->input->post('left_at'));
+          if (!$leftAt) {
+              $this->output
+                  ->set_content_type('application/json')
+                  ->set_output(json_encode(['success' => false, 'message' => 'Please enter the time the employee left.']));
+              return;
+          }
+          $endDate = $startDate;
+          $comments = trim('Left early at ' . date('g:i A', $leftAt) . '. ' . $comments);
+      }
+
       // Prepare data for insert
       $data = [
           'emp_id' => $empId,
           'leave_type' => $this->input->post('leave_type'),
           'start_date' => $startDate,
           'end_date' => $endDate,
-          'leaveComments' => $this->input->post('leaveComments'),
+          'leaveComments' => mb_substr($comments, 0, 222),
           'medical_certificate' => $uploadedFileName,
           'leave_status' => 1, // Pending
           'location_id' => $this->location_id,
@@ -227,6 +246,14 @@ class Leaves extends MY_Controller {
       // Insert leave request using common_model
       $leaveId = $this->common_model->commonRecordCreate('HR_leave_management', $data);
       
+      if ($leaveId && $addedByManager) {
+          $this->Leave_model->approve_leave($leaveId, $this->session->userdata('user_id') ?: 0);
+          $this->output
+              ->set_content_type('application/json')
+              ->set_output(json_encode(['success' => true, 'message' => 'Leave added']));
+          return;
+      }
+
       if ($leaveId) {
           // Send email notification to managers
           $conditionsMail = ['location' => $this->location_id, 'configureFor' => 'emails'];
