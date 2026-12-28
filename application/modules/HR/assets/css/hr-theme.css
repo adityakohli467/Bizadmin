@@ -164,7 +164,6 @@ body .btn.btn-cancel, body .modal .modal-footer .btn-light {
     background:#fff !important; border:1px solid #e5e7eb !important; color:var(--hr-ink) !important; box-shadow:none !important;
 }
 body .btn.btn-cancel:hover, body .modal .modal-footer .btn-light:hover { background:#f3f4f6 !important; }
-body .modal .modal-content { border-radius:16px; }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 991.98px) {
@@ -192,3 +191,49 @@ body .hr-form .card-body:has(> div > .validation_text) { padding-bottom:0; paddi
         content:'Dashboard'; display:block; padding:12px 20px; font-size:18px; font-weight:700; color:var(--hr-ink);
     }
 }
+
+/* custom.min.css turns .text-muted white in light mode, which hides labels on light panels */
+body .main-content .text-muted, body .modal .text-muted { color:#6b7280 !important; }
+
+/* ---------- Modals & popups: square corners, one header / body / footer style ---------- */
+body .modal .modal-content,
+body .modal .modal-content > .modal-header,
+body .modal .modal-content > .modal-body,
+body .modal .modal-content > .modal-footer,
+body .swal2-popup { border-radius:0 !important; }
+
+/* navy header for every variant (bg-light, bg-soft-info, bg-primary ...); delete confirms keep the white one */
+body .modal .modal-content .modal-header:not(.bg-white) {
+    background-color:#172153 !important; background-image:none !important; color:#fff !important;
+    border:0; padding:14px 20px !important; align-items:center;
+}
+body .modal .modal-content .modal-header:not(.bg-white) :is(.modal-title,h1,h2,h3,h4,h5,h6) {
+    color:#fff !important; font-size:17px; font-weight:700; margin:0;
+}
+body .modal .modal-content .modal-header:not(.bg-white) .btn-close { filter:invert(1) grayscale(1) brightness(2) !important; opacity:.9; }
+body .modal .modal-content .modal-body { padding:20px; }
+body .modal .modal-content .modal-footer { padding:14px 20px; border-top:1px solid #e5e7eb; gap:10px; }
+body .modal .modal-content .modal-footer > * { margin:0; }
+
+/* popups that are not Bootstrap modals */
+body .fixed:is(#requestLeaveModal,#add-task-modal,#help-modal,#confirmRemoveModal) > div,
+body .fixed:is(#requestLeaveModal,#add-task-modal,#help-modal,#confirmRemoveModal) > div > div:first-child,
+body :is(#commentModal,#datePickerModal) > div { border-radius:0 !important; }
+
+body .fixed:is(#requestLeaveModal,#add-task-modal,#help-modal,#confirmRemoveModal) > div > div:first-child {
+    background:#172153 !important; color:#fff !important; border:0; padding:14px 20px !important;
+}
+body #commentModal > div > div:first-child,
+body #datePickerModal h3 { background:#172153; margin:-20px -20px 16px !important; padding:14px 20px; }
+body #datePickerModal > div > div { margin-top:0; }
+
+body .fixed:is(#requestLeaveModal,#add-task-modal,#help-modal,#confirmRemoveModal) > div > div:first-child :is(h2,h3,h3 i,button,button i),
+body #commentModal > div > div:first-child :is(h3,button),
+body #datePickerModal h3 { color:#fff !important; }
+body .fixed:is(#requestLeaveModal,#add-task-modal,#help-modal,#confirmRemoveModal) > div > div:first-child :is(h2,h3),
+body #commentModal h3, body #datePickerModal h3 { font-size:17px !important; font-weight:700; }
+body #commentModal > div, body #datePickerModal > div { padding:20px !important; }
+body .modal .modal-content .modal-header.bg-white { background-color:#fff !important; border:0; }
+body .modal .modal-content .modal-header.bg-white .btn-close { filter:none !important; }
+body #datePickerModal h3 { margin-top:-20px !important; }
+body #datePickerModal > div > div { margin-top:0 !important; }

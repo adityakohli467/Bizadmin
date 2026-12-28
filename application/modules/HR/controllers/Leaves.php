@@ -17,11 +17,34 @@ class Leaves extends MY_Controller {
         $this->location_id = $this->session->userdata('location_id') ? $this->session->userdata('location_id') : ($this->session->userdata('User_location_ids') ? $this->session->userdata('User_location_ids')[0] : null);
         $this->tenantIdentifier = $this->session->userdata('tenantIdentifier');
         $this->roleId = get_logged_in_user_role($this->ion_auth,'id');
+
+        // Employees may only see, apply for and cancel their own leave. The dashboard
+        // route sends them to My Leaves. Method names are case-insensitive in PHP.
+        $selfService = ['leavedashbaord', 'myleaves', 'requestleave', 'cancelleave'];
+        if (!$this->canManageLeaves() && !in_array(strtolower($this->router->fetch_method()), $selfService, true)) {
+            show_error('You do not have permission to perform this action.', 403);
+        }
         // $this->form_validation->set_error_delimiters($this->config->item('error_start_delimiter', 'ion_auth'), $this->config->item('error_end_delimiter', 'ion_auth'));
      
     }
     
+    private function canManageLeaves()
+    {
+        return $this->ion_auth->is_admin() || $this->ion_auth->in_group(['manager']);
+    }
+
+    private function currentEmpId()
+    {
+        $emp = $this->common_model->fetchRecordsDynamically('HR_employee', ['emp_id'], ['userId' => $this->ion_auth->get_user_id()]);
+        return isset($emp[0]['emp_id']) ? $emp[0]['emp_id'] : '';
+    }
+
     function leaveDashbaord(){
+	  // Leave Management is for admin/manager; employees get their own leave page
+	  if (!$this->canManageLeaves()) {
+	      redirect('HR/myLeaves');
+	      return;
+	  }
 	  $location_id = $this->session->userdata('location_id') ?: null;
 
         $summary = $this->Leave_model->get_leave_summary($location_id);
@@ -179,9 +202,18 @@ class Leaves extends MY_Controller {
           return;
       }
 
+      // Employees can only apply for themselves, whatever id was posted
+      $empId = $this->canManageLeaves() ? $this->input->post('emp_id') : $this->currentEmpId();
+      if (empty($empId)) {
+          $this->output
+              ->set_content_type('application/json')
+              ->set_output(json_encode(['success' => false, 'message' => 'No employee record found for your account.']));
+          return;
+      }
+
       // Prepare data for insert
       $data = [
-          'emp_id' => $this->input->post('emp_id'),
+          'emp_id' => $empId,
           'leave_type' => $this->input->post('leave_type'),
           'start_date' => $startDate,
           'end_date' => $endDate,
@@ -210,7 +242,7 @@ class Leaves extends MY_Controller {
                   'location_id' => $this->location_id,
                   'tenantIdentifier' => $this->tenantIdentifier,
                   'id' => $leaveId,
-                  'emp_id' => $this->input->post('emp_id'),
+                  'emp_id' => $empId,
                   'mail_from' => $this->session->userdata('mail_from'),
                   'username' => $this->session->userdata('username'),
                   'mail_protocol' => $this->session->userdata('mail_protocol'),
@@ -253,6 +285,15 @@ class Leaves extends MY_Controller {
     }
     
     function cancelLeave(){
+        // Employees can only cancel their own request while it is still pending
+        if (!$this->canManageLeaves()) {
+            $empId = $this->currentEmpId();
+            $own = empty($empId) ? [] : $this->common_model->fetchRecordsDynamically('HR_leave_management', ['id'],
+                ['id' => (int) $this->input->post('id'), 'emp_id' => $empId, 'leave_status' => 1]);
+            if (empty($own)) {
+                show_error('You do not have permission to perform this action.', 403);
+            }
+        }
         $data['leave_status'] = 0;
       $this->common_model->commonRecordUpdate('HR_leave_management','id',$_POST['id'],$data);   
     }
