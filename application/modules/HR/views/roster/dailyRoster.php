@@ -18,14 +18,16 @@ if (!function_exists('dr_hour_label')) {
     }
 }
 
-$gridMinutes = max(60, ($gridEndHour - $gridStartHour) * 60);
-$gridOrigin  = $gridStartHour * 60;
-$hourCount    = max(1, $gridEndHour - $gridStartHour);
+// Every hour is a box, the closing hour included, and a shift fills the boxes
+// from its start hour through its finish hour: 6-7 PM covers "6 PM" and "7 PM".
+$hourCount    = max(1, $gridEndHour - $gridStartHour) + 1;
+$gridMinutes  = $hourCount * 60;
+$gridOrigin   = $gridStartHour * 60;
 $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 ?>
 <div id="dailyRoster" class="dr-wrap hr-top">
 <style>
-.dr-wrap{--dr-teal:#4C38B3;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;--dr-gutter:30px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
+.dr-wrap{--dr-teal:#4C38B3;--dr-navy:#1a2f52;--dr-name-w:230px;--dr-colw:78px;--dr-gutter:0px;padding:90px 24px 48px;width:100%;color:#1a1a1a;}
 .dr-loader{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;align-items:center;justify-content:center;z-index:9999;}
 .dr-loader.show{display:flex;}
 .dr-spin{width:46px;height:46px;border:4px solid #d7eee9;border-top-color:var(--dr-teal);border-radius:50%;animation:drspin .8s linear infinite;}
@@ -95,10 +97,7 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
 .dr-track{flex:1 1 auto;position:relative;min-width:0;margin:0 var(--dr-gutter);}
 
 .dr-hours{display:flex;height:100%;}
-/* each label is centred on the grid line where that hour starts, so a bar begins and ends directly under its times */
-.dr-hours .h{flex:1 1 0;min-width:0;position:relative;padding:12px 0;font-size:.78rem;color:#64748b;font-weight:600;white-space:nowrap;}
-.dr-hours .h span{display:inline-block;transform:translateX(-50%);}
-.dr-hours .h span.end{position:absolute;right:0;top:12px;transform:translateX(50%);}
+.dr-hours .h{flex:1 1 0;min-width:0;padding:12px 0;text-align:center;border-left:1px solid #eef2f6;font-size:.78rem;color:#64748b;font-weight:600;white-space:nowrap;}
 
 .dr-lane{position:relative;height:72px;}
 .dr-lane .cols{position:absolute;inset:0;display:flex;}
@@ -199,11 +198,8 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
                 <div class="dr-name">Employee (Role)</div>
                 <div class="dr-track">
                     <div class="dr-hours">
-                        <?php for ($h = $gridStartHour; $h < $gridEndHour; $h++) { ?>
-                            <div class="h">
-                                <span><?php echo dr_hour_label($h); ?></span>
-                                <?php if ($h === $gridEndHour - 1) { ?><span class="end"><?php echo dr_hour_label($gridEndHour); ?></span><?php } ?>
-                            </div>
+                        <?php for ($h = $gridStartHour; $h < $gridStartHour + $hourCount; $h++) { ?>
+                            <div class="h"><?php echo dr_hour_label($h); ?></div>
                         <?php } ?>
                     </div>
                 </div>
@@ -218,13 +214,13 @@ $empFilterIds = isset($empFilterIds) ? $empFilterIds : [];
                 <div class="dr-track">
                     <div class="dr-lane">
                         <div class="cols">
-                            <?php for ($h = $gridStartHour; $h < $gridEndHour; $h++) { ?><span></span><?php } ?>
+                            <?php for ($i = 0; $i < $hourCount; $i++) { ?><span></span><?php } ?>
                         </div>
 
                         <?php foreach ($row['shifts'] as $sh) {
                             // Position everything as a percentage of the visible hour span.
                             $left  = (($sh['start_min'] - $gridOrigin) / $gridMinutes) * 100;
-                            $width = (($sh['end_min'] - $sh['start_min']) / $gridMinutes) * 100;
+                            $width = (($sh['end_min'] - $sh['start_min'] + 60) / $gridMinutes) * 100;
                             $left  = max(0, min(100, $left));
                             $width = max(0, min(100 - $left, $width));
 
