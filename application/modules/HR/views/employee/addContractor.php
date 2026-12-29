@@ -91,7 +91,7 @@
      <tr class="positionMainRow">
                     <td class="gap-2 d-flex">
                    <div class="col-lg-3 col-md-3">
-							<label for="businessname" class="form-label">Position<span>*</span></label>
+							<label for="businessname" class="form-label">Position</label>
 							<select class="form-select" name="position_id[]" id="position_id">
 								<option value="">Select</option>
 							   <?php if(isset($positions) && !empty($positions)) {  ?>
@@ -106,28 +106,28 @@
 							</select>
 						</div>
 						<div class="col-lg-2 col-md-2">
-                							<label for="rate" class=" control-label">Weekday Rate:<span>*</span></label>
+                							<label for="rate" class=" control-label">Weekday Rate:</label>
                 							<div class="form-icon">
                 							<input type="number" id="rate" class="form-control form-control-icon" name="rate[]" value="" autocomplete="off" >
                 						    <i class="bx bx-dollar"></i>
                                             </div>
                 					       </div>  
                 	    <div class="col-lg-2 col-md-2">
-                							<label for="Saturday_rate" class=" control-label">Saturday Rate:<span>*</span></label>
+                							<label for="Saturday_rate" class=" control-label">Saturday Rate:</label>
                 							<div class="form-icon">
                 							<input type="number" id="Saturday_rate" class="form-control form-control-icon" name="Saturday_rate[]" value="" autocomplete="off" >
                 					       <i class="bx bx-dollar"></i>
                                             </div>
                 					       </div>
                 		 <div class="col-lg-2 col-md-2">
-                							<label for="Sunday_rate" class=" control-label">Sunday Rate:<span>*</span></label>
+                							<label for="Sunday_rate" class=" control-label">Sunday Rate:</label>
                 							<div class="form-icon">
                 							<input type="number" id="Sunday_rate" class="form-control form-control-icon" name="Sunday_rate[]" value="" autocomplete="off" >
                 					       <i class="bx bx-dollar"></i>
                                             </div>
                 					       </div>
                 		<div class="col-lg-2 col-md-2">
-                							<label for="holiday_rate" class=" control-label">Public Holiday:<span>*</span></label>
+                							<label for="holiday_rate" class=" control-label">Public Holiday:</label>
                 						   <div class="form-icon">	
                 							<input type="number" id="holiday_rate" class="form-control form-control-icon" name="holiday_rate[]" value="" autocomplete="off" >
                 					        <i class="bx bx-dollar"></i>
@@ -315,10 +315,19 @@
 
         // If validation fails, stop here
         if (!isValid) return;
+    const missingPosition = $('#positionTable .positionMainRow').toArray().some(function (row) {
+        return !$(row).find('select[name="position_id[]"]').val()
+            && $(row).find('input[type="number"]').toArray().some(function (i) { return i.value !== ''; });
+    });
+    if (missingPosition) { alert('Choose a position for the pay rates you entered.'); return; }
     $('#loaderContainer').show();
     $('#save_continue_personal').val("Saving...");
     
-    // Create userData object
+    $('.dangerEmployee').hide();
+
+    // the login already exists if an earlier attempt stopped after creating it
+    if ($("#lastInsertedUserId").val()) { addRecordToEmployeeTable(); return; }
+
     let userData = {
         first_name: $("#first_name").val(),
         last_name: $("#last_name").val(),
@@ -326,39 +335,36 @@
         username: $("#email").val(),
         password: $("#first_name").val() + '_contractor', // Default password
         role_id: '4',
-        locationIds: $(".locationIds").val(),
+        locationIds: ($(".locationIds").val() || []).map(function (id) { return $.trim(id); }),
         ajaxSubmit: true
     };
-    
+
     $.ajax({
         url: '/auth/create_user',
         method: 'post',
-        data: userData, // Send userData object directly
+        data: userData,
         success: function(response) {
-            try {
-                let responseData = JSON.parse(response);
-                if (responseData?.status === 'success') {
-                    $("#lastInsertedUserId").val(responseData?.user_id);
-                    addRecordToEmployeeTable();
-                } else {
-                    $('.dangerEmployee').html(responseData?.message);
-                    $('.dangerEmployee').show();
-                }
-            } catch (error) {
-                console.error("Error parsing JSON:", error);
+            let responseData = null;
+            try { responseData = JSON.parse(response); } catch (error) { console.error(error); }
+            if (responseData && responseData.status === 'success') {
+                $("#lastInsertedUserId").val(responseData.user_id);
+                addRecordToEmployeeTable();
+            } else {
+                contractorSaveFailed(responseData && responseData.message);
             }
         },
-        error: function(xhr, textStatus, errorThrown) {
-            console.error("AJAX request failed:", errorThrown);
-        }
+        error: function() { contractorSaveFailed(); }
     });
-    
-     setTimeout(function () {
-        $('.dangerEmployee').hide();
-      }, 5000);
 });
 
-	
+	// stop the spinner and say what went wrong
+	function contractorSaveFailed(message){
+	    $('#loaderContainer').hide();
+	    $('#save_continue_personal').val("Save and Continue");
+	    $('.dangerEmployee').text(message || 'The contractor could not be saved. Please try again.').show();
+	    $('.dangerEmployee')[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+
 	function addRecordToEmployeeTable(){
 	     let data1 = $('#personalDetailsForm').serialize();
         $.ajax({
@@ -366,8 +372,11 @@
         	enctype: 'multipart/form-data',
         	url: '/HR/contractors/submitContractorForm',
         	data: data1,
+        	error: function(){ contractorSaveFailed(); },
         	success: function(response){
-         let res = JSON.parse(response)
+         let res = null;
+         try { res = JSON.parse(response); } catch (error) { console.error(error); }
+         if (!res) { contractorSaveFailed(); return; }
         addHiddenInputFields(res?.positionAddedDetails);     
         localStorage.removeItem("positionIdsToRemove")
          $('#save_continue_personal').val("SAVE");	

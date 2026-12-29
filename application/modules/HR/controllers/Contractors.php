@@ -65,6 +65,7 @@ $positionResponses = array();
 
 if(isset($_POST['position_id']) && !empty($_POST['position_id'])){
  foreach($_POST['position_id'] as $index => $positionid){
+    if (empty($positionid)) { continue; }   // position is optional
     $positionRatesData = array();
     $positionRatesData['emp_id'] = $contractorId;
     $positionRatesData['position_id'] = $positionid;

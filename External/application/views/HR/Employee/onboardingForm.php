@@ -1473,12 +1473,14 @@
                             <?php } ?>
 
                             <div class="form-group mt-4">
+                                <?php if (!empty($inductionAttachment[0])) { ?>
                                 <div class="pdf-view-wrap border rounded-lg overflow-hidden shadow-sm h-[400px]">
 
                                     <iframe src="<?php echo base_url();?>uploaded_files/<?php echo $this->session->userdata('tenantIdentifier'); ?>/HR/OtherFiles/<?php echo $inductionAttachment[0]; ?>"
                                             class="w-full h-full"></iframe>
 
                                 </div>
+                                <?php } ?>
 
                                 <div class="form-check mt-3 flex items-start space-x-2">
                                     <input class="form-check-input mt-1"
@@ -1518,10 +1520,12 @@
 
                             <div class="form-group mt-4">
 
+                                <?php if (!empty($policyAttachment[0])) { ?>
                                 <div class="pdf-view-wrap border rounded-lg overflow-hidden shadow-sm h-[400px]">
                                     <iframe src="<?php echo base_url();?>uploaded_files/<?php echo $this->session->userdata('tenantIdentifier'); ?>/HR/OtherFiles/<?php echo $policyAttachment[0]; ?>"
                                             class="w-full h-full"></iframe>
                                 </div>
+                                <?php } ?>
 
                                 <div class="form-check mt-3 flex items-start space-x-2">
                                     <input class="form-check-input mt-1"

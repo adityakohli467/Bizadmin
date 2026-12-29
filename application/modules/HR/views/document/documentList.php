@@ -45,7 +45,7 @@
                                                         <td>
                                                             <div class="d-flex gap-2">
                                                                 <div class="edit">
-                                                                    <a class="btn btn-sm btn-primary edit-item-btn" onclick="showEditModal('<?php echo $documentList['doc_name']; ?>', <?php echo $documentList['role_id']; ?>, <?php echo $documentList['id']; ?>, '<?php echo $documentList['color']; ?>')">Edit</a>
+                                                                    <a class="btn btn-sm btn-primary edit-item-btn" onclick="showEditModal(<?php echo htmlspecialchars(json_encode((string) $documentList['doc_name']), ENT_QUOTES); ?>,<?php echo (int) $documentList['role_id']; ?>,<?php echo (int) $documentList['id']; ?>)">Edit</a>
                                                                 </div>
                                                                 <div class="remove">
                                                                     <a class="btn btn-sm btn-danger remove-item-btn" data-rel-id="<?php echo $documentList['id']; ?>">Delete</a>
@@ -95,7 +95,7 @@
                         </div>
                         <div class="col-md-12">
                             <h6 class="fw-semibold">Select Role</h6>
-                            <select class="form-select" name="role_id" id="edited_role_id">
+                            <select class="form-select" name="role_id" id="add_role_id">
                                 <?php if (!empty($roles)) :
                                     foreach ($roles as $role) : ?>
                                         <option value="<?php echo $role['id']; ?>"><?php echo $role['name']; ?></option>
@@ -235,7 +235,7 @@
             $.ajax({
                  type: "POST",
                  url: "/HR/document/updateDocument",
-                 data:'doc_name='+docName+'&id='+id+'&role_id='+role_id,
+                 data: { doc_name: docName, id: id, role_id: role_id },
                  success: function(data){
                     location.reload();
                 }

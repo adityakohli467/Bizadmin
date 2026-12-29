@@ -290,3 +290,6 @@ body .bg-shift-green, body .shift-cell, body .employee-row td > .space-y-1 { bac
 body .bg-shift-green.border-shift-border { border-color:#cfc3ee !important; }
 body .shift-cell { border-left-color:#4C38B3 !important; }
 body .employee-row td > .space-y-1 { padding:6px 8px; border-radius:8px; }
+
+/* validation messages take their own line instead of floating over the next heading */
+body .hr-form span.fieldError { position:static; display:block; }

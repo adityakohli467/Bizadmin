@@ -509,6 +509,15 @@
                                     </div>                                           
 
 <script>
+// header checkbox selects every row of its own table
+$(document).on('change', 'table thead #checkAll', function () {
+    $(this).closest('table').find('tbody input[name="checkAll"]').prop('checked', this.checked);
+});
+$(document).on('change', 'table tbody input[name="checkAll"]', function () {
+    const table = $(this).closest('table');
+    table.find('thead #checkAll').prop('checked', table.find('tbody input[name="checkAll"]:not(:checked)').length === 0);
+});
+
 let table = $('#employeeList').DataTable({
     paging: false,
     lengthChange: false,

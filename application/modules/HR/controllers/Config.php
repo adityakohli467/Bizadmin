@@ -126,6 +126,18 @@ if(isset($superConfig[0]['data']) && $superConfig[0]['data'] !='') {
         exit;
     }
     
+    function deleteConfigFile(){
+        $type = $this->input->post('file_type');
+        if (!in_array($type, array('policy', 'induction'), true)) {
+            echo json_encode(array('status' => 'error', 'message' => 'Unknown document'));
+            exit;
+        }
+        $this->tenantDb->where(array('configureFor' => 'documents', 'metaData' => $type, 'location' => $this->location_id))
+                       ->delete('HR_configuration');
+        echo json_encode(array('status' => 'success'));
+        exit;
+    }
+    
     // Leave Tab
     function addleaveType(){
          $data = $_POST;

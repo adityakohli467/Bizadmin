@@ -617,7 +617,7 @@
                 <div class="row g-3 align-items-end">
 
                     <div class="col-lg-2 col-md-4">
-                        <label class="form-label">Position<span>*</span></label>
+                        <label class="form-label">Position</label>
                         <select class="form-select" name="position_id[]">
                             <option value="">Select</option>
                             <?php foreach ($positions as $position) { ?>
@@ -643,25 +643,25 @@
                     </div>
 
                     <div class="col-lg-1 col-md-2">
-                        <label class="form-label">Weekday<span>*</span></label>
+                        <label class="form-label">Weekday</label>
                         <input type="number" class="form-control" name="rate[]"
                                value="<?= number_format((float)$employeePR['rate'], 2) ?>">
                     </div>
 
                     <div class="col-lg-1 col-md-2">
-                        <label class="form-label">Saturday<span>*</span></label>
+                        <label class="form-label">Saturday</label>
                         <input type="number" class="form-control" name="Saturday_rate[]"
                                value="<?= number_format((float)$employeePR['Saturday_rate'], 2) ?>">
                     </div>
 
                     <div class="col-lg-1 col-md-2">
-                        <label class="form-label">Sunday<span>*</span></label>
+                        <label class="form-label">Sunday</label>
                         <input type="number" class="form-control" name="Sunday_rate[]"
                                value="<?= number_format((float)$employeePR['Sunday_rate'], 2) ?>">
                     </div>
 
                     <div class="col-lg-2 col-md-3">
-                        <label class="form-label">Public Holiday<span>*</span></label>
+                        <label class="form-label">Public Holiday</label>
                         <input type="number" class="form-control" name="holiday_rate[]"
                                value="<?= number_format((float)$employeePR['holiday_rate'], 2) ?>">
                     </div>
@@ -703,7 +703,7 @@
         <div class="row g-3 align-items-end">
 
             <div class="col-lg-2 col-md-4">
-                <label class="form-label">Position<span>*</span></label>
+                <label class="form-label">Position</label>
                 <select class="form-select" name="position_id[]">
                     <option value="">Select</option>
                     <?php foreach ($positions as $position) { ?>
@@ -727,22 +727,22 @@
             </div>
 
             <div class="col-lg-1 col-md-2">
-                <label class="form-label">Weekday<span>*</span></label>
+                <label class="form-label">Weekday</label>
                 <input type="number" class="form-control" name="rate[]" autocomplete="off">
             </div>
 
             <div class="col-lg-1 col-md-2">
-                <label class="form-label">Saturday<span>*</span></label>
+                <label class="form-label">Saturday</label>
                 <input type="number" class="form-control" name="Saturday_rate[]" autocomplete="off">
             </div>
 
             <div class="col-lg-1 col-md-2">
-                <label class="form-label">Sunday<span>*</span></label>
+                <label class="form-label">Sunday</label>
                 <input type="number" class="form-control" name="Sunday_rate[]" autocomplete="off">
             </div>
 
             <div class="col-lg-2 col-md-3">
-                <label class="form-label">Public Holiday<span>*</span></label>
+                <label class="form-label">Public Holiday</label>
                 <input type="number" class="form-control" name="holiday_rate[]" autocomplete="off">
             </div>
 
@@ -1904,6 +1904,11 @@
                         // WorkDetail submit
 
                         $('#save_continue_work').click(function(e){
+                            const rateWithoutPosition = $('#workDetailsForm select[name="position_id[]"]').toArray().some(function (select) {
+                                const row = $(select).closest('.positionMainRow');
+                                return !select.value && row.find('input[type="number"]').toArray().some(function (i) { return i.value !== ''; });
+                            });
+                            if (rateWithoutPosition) { alert('Choose a position for the pay rates you entered.'); return; }
 
                             if($('#employee_type').val() == ''){ $('#employee_type_error').html('Please enter employee type');err=1;}
 
@@ -1934,7 +1939,16 @@
 
 // 	emergency form submit
                         $('#save_continue_emergency').click(function(e){
-                            console.log("Clicked");
+                            let missing = false;
+                            $('#emergencyDetailsForm .required').each(function () {
+                                const empty = $.trim($(this).val()) === '';
+                                $(this).parent().find('.fieldError').text(empty ? 'This field is required' : '');
+                                if (empty) missing = true;
+                            });
+                            if (missing) {
+                                $('#emergencyDetailsForm .alert').addClass('d-none');
+                                return;
+                            }
                             $('#save_continue_emergency').val("Saving...");
                             let data1 = $('#emergencyDetailsForm').serialize();
                             $.ajax({

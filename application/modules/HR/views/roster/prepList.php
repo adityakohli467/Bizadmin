@@ -39,7 +39,14 @@
                                                         <tr id="row_<?php echo  $prep['id']; ?>" >
                                                             <td class="customer_name"><?php echo $prep['prep_name']; ?></td>
                                                              <td class="customer_name"><?php echo $prep['site_name']; ?></td>
-                                                             <td class="color"><div class="<?php echo $prep['color']; ?> p-2 w-25"></div></td>
+                                                             <td class="color">
+                                                                <?php $swatch = array('bg-purple-500' => '#a855f7', 'bg-blue-500' => '#3b82f6', 'bg-green-500' => '#22c55e', 'bg-orange-500' => '#f97316', 'bg-orange-600' => '#eab308', 'bg-red-500' => '#ef4444', 'bg-blue-600' => '#1e3a8a'); ?>
+                                                                <?php if (isset($swatch[$prep['color']])) { ?>
+                                                                    <div class="p-2 w-25" style="background-color:<?php echo $swatch[$prep['color']]; ?>" title="Color code"></div>
+                                                                <?php } else { ?>
+                                                                    <span>Not set</span>
+                                                                <?php } ?>
+                                                             </td>
 
                                                             <td><div class="form-check form-switch form-switch-custom form-switch-success">
                                                     <input class="form-check-input toggle-demo" type="checkbox" role="switch" id="<?php echo  $prep['id']; ?>" <?php if(isset($prep['status']) && $prep['status']  == '1'){ echo 'checked'; }?>>
@@ -50,7 +57,7 @@
                                                             <td>
                                                              <div class="d-flex gap-2">
                                                                     <div class="edit">
-                                                                        <a class="btn btn-sm btn-primary edit-item-btn"  onclick="showEditModal('<?php echo $prep['prep_name']; ?>',<?php echo $prep['site_id']; ?>,<?php echo $prep['id']; ?>,'<?php echo $prep['color']; ?>')">Edit</a>
+                                                                        <a class="btn btn-sm btn-primary edit-item-btn"  onclick="showEditModal(<?php echo htmlspecialchars(json_encode((string) $prep['prep_name']), ENT_QUOTES); ?>,<?php echo (int) $prep['site_id']; ?>,<?php echo (int) $prep['id']; ?>,<?php echo htmlspecialchars(json_encode((string) $prep['color']), ENT_QUOTES); ?>)">Edit</a>
                                                                     </div>
                                                                     <div class="remove">
                                                                         <a class="btn btn-sm btn-danger remove-item-btn"  data-rel-id="<?php echo  $prep['id']; ?>">Delete</a>
@@ -324,7 +331,7 @@
             $.ajax({
                  type: "POST",
                  url: "Prep/updatePrep",
-                 data:'prep_name='+prepName+'&id='+id+'&site_id='+siteId+'&color='+colorClass,
+                 data: { prep_name: prepName, id: id, site_id: siteId, color: colorClass },
                  success: function(data){
                     location.reload();
                 }

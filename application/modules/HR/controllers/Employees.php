@@ -155,7 +155,7 @@ class Employees extends MY_Controller {
 	  $userId = $this->ion_auth->get_user_id();
 	  
 	  $locationId = $this->location_id ?? 0;
-	  $data['prepAreaLists'] = $this->common_model->fetchRecordsDynamically('HR_prepArea', '', ['location_id' => $locationId]) ?? [];
+	  $data['prepAreaLists'] = $this->common_model->fetchRecordsDynamically('HR_prepArea', '', ['location_id' => $locationId, 'is_deleted' => 0, 'status' => 1]) ?? [];
 	  
 	  if(!$this->canManageEmployees()){
 	    // employee logins only see their own record
@@ -277,12 +277,12 @@ class Employees extends MY_Controller {
 
 
     // ---------- Prep Areas ----------
-    $data['prepAreaLists'] = $this->common_model
-        ->fetchRecordsDynamically(
-            'HR_prepArea',
-            '',
-            ['location_id' => $locationId]
-        ) ?? [];
+    // deleted areas never show; a disabled one only if this employee is still on it
+    $prepAreas = $this->common_model
+        ->fetchRecordsDynamically('HR_prepArea', '', ['location_id' => $locationId, 'is_deleted' => 0]) ?? [];
+    $data['prepAreaLists'] = array_values(array_filter((array) $prepAreas, function ($area) use ($employee) {
+        return $area['status'] == 1 || $area['id'] == ($employee['emp_prep_area'] ?? null);
+    }));
 
     // ---------- Views ----------
     $this->load->view('general/header');
@@ -713,6 +713,7 @@ $response = [
          $positionresponse = array();
          if(isset($_POST['position_id']) && !empty($_POST['position_id'])){
            foreach($_POST['position_id'] as $index => $positionid){
+           if (empty($positionid)) { continue; }
            $positionRatesData = array();
            $positionRatesData['emp_id'] = $_POST['emp_id'];
            $positionRatesData['position_id'] = $positionid;
@@ -741,7 +742,7 @@ $response = [
            $positionResponses[] = $positionResponse;
           
         } 
-        $response['positionAddedDetails'] = $positionResponses;
+        $response['positionAddedDetails'] = isset($positionResponses) ? $positionResponses : array();
          }
         
        

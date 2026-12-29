@@ -24,8 +24,9 @@ class Document extends MY_Controller
 		}
 	public function add(){
 		
-		$data = $_POST;
-		$data['created_at'] = date('Y-m-d'); $data['location_id'] = $this->selected_location_id;
+		$name = trim((string) $this->input->post('document_name'));
+		$data = array('doc_name' => $name, 'document_name' => $name, 'role_id' => (int) $this->input->post('role_id'),
+			'date_added' => date('Y-m-d'), 'date_modified' => date('Y-m-d'), 'location_id' => $this->selected_location_id);
 	    $this->common_model->commonRecordCreate('HR_document',$data);	
 		echo "success"; exit;	
 		}
@@ -48,7 +49,15 @@ class Document extends MY_Controller
 		
 	function change_status(){
 
-		$this->prep_model->change_status($this->POST);
+		$this->common_model->commonRecordUpdate('HR_document', 'id', (int) $this->input->post('id'),
+			array('status' => $this->input->post('status') == '1' ? 1 : 0));
+	}
+
+	function updateDocument(){
+		$name = trim((string) $this->input->post('doc_name'));
+		$this->common_model->commonRecordUpdate('HR_document', 'id', (int) $this->input->post('id'), array(
+			'doc_name' => $name, 'document_name' => $name,
+			'role_id' => (int) $this->input->post('role_id'), 'date_modified' => date('Y-m-d')));
 	}
    function updatePrep(){
     //   echo "<pre>"; print_r($this->POST); exit;

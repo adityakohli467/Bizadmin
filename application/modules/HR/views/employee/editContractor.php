@@ -91,7 +91,7 @@
     <tr class="positionMainRow">
         <td class="gap-2 d-flex">
             <div class="col-lg-3 col-md-3">
-                <label for="businessname" class="form-label">Position<span>*</span></label>
+                <label for="businessname" class="form-label">Position</label>
                 <select class="form-select" name="position_id[]" id="position_id">
                     <option value="">Select</option>
                     <?php foreach ($positions as $position) { ?>
@@ -102,28 +102,28 @@
                 </select>
             </div>
             <div class="col-lg-2 col-md-2">
-                <label for="rate" class="control-label">Weekday Rate:<span>*</span></label>
+                <label for="rate" class="control-label">Weekday Rate:</label>
                 <div class="form-icon">
                     <input type="number" id="rate" class="form-control form-control-icon" name="rate[]" value="<?php echo number_format($employeePR['rate'], 2); ?>" autocomplete="off">
                     <i class="bx bx-dollar"></i>
                 </div>
             </div>
             <div class="col-lg-2 col-md-2">
-                <label for="Saturday_rate" class="control-label">Saturday Rate:<span>*</span></label>
+                <label for="Saturday_rate" class="control-label">Saturday Rate:</label>
                 <div class="form-icon">
                     <input type="number" id="Saturday_rate" class="form-control form-control-icon" name="Saturday_rate[]" value="<?php echo number_format($employeePR['Saturday_rate'], 2); ?>" autocomplete="off">
                     <i class="bx bx-dollar"></i>
                 </div>
             </div>
             <div class="col-lg-2 col-md-2">
-                <label for="Sunday_rate" class="control-label">Sunday Rate:<span>*</span></label>
+                <label for="Sunday_rate" class="control-label">Sunday Rate:</label>
                 <div class="form-icon">
                     <input type="number" id="Sunday_rate" class="form-control form-control-icon" name="Sunday_rate[]" value="<?php echo number_format($employeePR['Sunday_rate'], 2); ?>" autocomplete="off">
                     <i class="bx bx-dollar"></i>
                 </div>
             </div>
             <div class="col-lg-2 col-md-2">
-                <label for="holiday_rate" class="control-label">Public Holiday:<span>*</span></label>
+                <label for="holiday_rate" class="control-label">Public Holiday:</label>
                 <div class="form-icon">
                     <input type="number" id="holiday_rate" class="form-control form-control-icon" name="holiday_rate[]" value="<?php echo number_format($employeePR['holiday_rate'], 2); ?>" autocomplete="off">
                     <i class="bx bx-dollar"></i>
@@ -143,7 +143,7 @@
     <tr class="positionMainRow">
                     <td class="gap-2 d-flex">
                    <div class="col-lg-3 col-md-3">
-							<label for="businessname" class="form-label">Position<span>*</span></label>
+							<label for="businessname" class="form-label">Position</label>
 							<select class="form-select" name="position_id[]" id="position_id">
 								<option value="">Select</option>
 							   <?php if(isset($positions) && !empty($positions)) {  ?>
@@ -158,28 +158,28 @@
 							</select>
 						</div>
 						<div class="col-lg-2 col-md-2">
-                							<label for="rate" class=" control-label">Weekday Rate:<span>*</span></label>
+                							<label for="rate" class=" control-label">Weekday Rate:</label>
                 							<div class="form-icon">
                 							<input type="number" id="rate" class="form-control form-control-icon" name="rate[]" value="" autocomplete="off" >
                 						    <i class="bx bx-dollar"></i>
                                             </div>
                 					       </div>  
                 	    <div class="col-lg-2 col-md-2">
-                							<label for="Saturday_rate" class=" control-label">Saturday Rate:<span>*</span></label>
+                							<label for="Saturday_rate" class=" control-label">Saturday Rate:</label>
                 							<div class="form-icon">
                 							<input type="number" id="Saturday_rate" class="form-control form-control-icon" name="Saturday_rate[]" value="" autocomplete="off" >
                 					       <i class="bx bx-dollar"></i>
                                             </div>
                 					       </div>
                 		 <div class="col-lg-2 col-md-2">
-                							<label for="Sunday_rate" class=" control-label">Sunday Rate:<span>*</span></label>
+                							<label for="Sunday_rate" class=" control-label">Sunday Rate:</label>
                 							<div class="form-icon">
                 							<input type="number" id="Sunday_rate" class="form-control form-control-icon" name="Sunday_rate[]" value="" autocomplete="off" >
                 					       <i class="bx bx-dollar"></i>
                                             </div>
                 					       </div>
                 		<div class="col-lg-2 col-md-2">
-                							<label for="holiday_rate" class=" control-label">Public Holiday:<span>*</span></label>
+                							<label for="holiday_rate" class=" control-label">Public Holiday:</label>
                 						   <div class="form-icon">	
                 							<input type="number" id="holiday_rate" class="form-control form-control-icon" name="holiday_rate[]" value="" autocomplete="off" >
                 					        <i class="bx bx-dollar"></i>

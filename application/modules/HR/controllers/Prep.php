@@ -56,11 +56,17 @@ class Prep extends MY_Controller
 		
 	function change_status(){
 
-		$this->prep_model->change_status($this->POST);
+		$this->common_model->commonRecordUpdate('HR_prepArea', 'id', (int) $this->input->post('id'),
+			array('status' => $this->input->post('status') == '1' ? 1 : 0));
 	}
    function updatePrep(){
     //   echo "<pre>"; print_r($this->POST); exit;
-      $this->common_model->commonRecordUpdate('HR_prepArea','id',$this->POST['id'],$this->POST);
+      $this->common_model->commonRecordUpdate('HR_prepArea', 'id', (int) $this->input->post('id'), array(
+          'prep_name'    => trim((string) $this->input->post('prep_name')),
+          'site_id'      => (int) $this->input->post('site_id'),
+          'color'        => (string) $this->input->post('color'),
+          'updated_date' => date('Y-m-d')
+      ));
 // 		$this->prep_model->updatePrep($this->POST,$this->POST['id']);
 	}
 	

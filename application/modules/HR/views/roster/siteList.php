@@ -47,7 +47,7 @@
                                                             <td>
                                                              <div class="d-flex gap-2">
                                                                     <div class="edit">
-                                                                        <a class="btn btn-sm btn-primary edit-item-btn"  onclick="showEditModal('<?php echo $site['site_name']; ?>',<?php echo $site['site_id']; ?>,<?php echo $site['id']; ?>)">Edit</a>
+                                                                        <a class="btn btn-sm btn-primary edit-item-btn"  onclick="showEditModal(<?php echo htmlspecialchars(json_encode((string) $site['site_name']), ENT_QUOTES); ?>,<?php echo (int) $site['id']; ?>)">Edit</a>
                                                                     </div>
                                                                     <div class="remove">
                                                                         <a class="btn btn-sm btn-danger remove-item-btn"  data-rel-id="<?php echo  $site['id']; ?>">Delete</a>

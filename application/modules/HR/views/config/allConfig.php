@@ -151,8 +151,9 @@
                                             <p class="settings-help"><?php echo $doc[1]; ?></p>
                                             <div class="doc-current">
                                                 <?php if ($currentFile !== '') : ?>
-                                                    <span><i class="ri-file-text-line me-1"></i> <?php echo htmlspecialchars($currentFile); ?></span>
+                                                    <span class="me-auto"><i class="ri-file-text-line me-1"></i> <?php echo htmlspecialchars($currentFile); ?></span>
                                                     <a href="<?php echo base_url().'uploaded_files/'.$this->tenantIdentifier.'/HR/OtherFiles/'.rawurlencode($currentFile); ?>" target="_blank" class="btn btn-sm btn-primary">View</a>
+                                                    <button type="button" class="btn btn-sm btn-danger deleteConfigFile" data-type="<?php echo $docType; ?>" data-title="<?php echo htmlspecialchars($doc[0]); ?>">Delete</button>
                                                 <?php else : ?>
                                                     <span>No file uploaded yet</span>
                                                 <?php endif; ?>
@@ -783,6 +784,22 @@
             self.prop('disabled', false).text('Upload');
         }
      });
+  });
+  $('.deleteConfigFile').click(function(){
+      let type = $(this).data('type');
+      if (!confirm('Delete the ' + $(this).data('title') + '? New employees will no longer see it.')) { return; }
+      $.ajax({
+          type: "POST",
+          url: '/HR/Config/deleteConfigFile',
+          data: { file_type: type },
+          dataType: 'json',
+          success: function(res){
+              if (res.status != 'success') { alert(res.message); return; }
+              window.location.hash = 'docsSettings';
+              window.location.reload();
+          },
+          error: function(){ alert('The file could not be deleted. Please try again.'); }
+      });
   });
   // come back to the same tab after a reload
   $(function(){
